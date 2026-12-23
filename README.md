@@ -37,3 +37,5 @@ Also needs ffmpeg, Chrome or Chromium, and the Poppins font.
 - Extra `sfx`: `beeps` (until cue N) and `flat` for a heart monitor.
 - Loop option: end on a line that leads into the first one, match the last frame to the first, and set `"loop": true` in ep.json.
 - Tactile sounds in ep.json `sfx`: `tock` (add a pitch), `run` (rising tocks: count, spacing, start note), `squish`, `cork`. Time them to the action.
+- `yell(text,t,start,y)` draws a stretched shout with waving letters. In ep.json, `swoop` (seconds) and `mel` (melody) make the matching sound, `muffle` muffles a line, and `duck` (0 to 1) lowers effects under speech.
+- More `sfx`: `rumble`, `crash`, `drum` (each with a length), `buzz`, `ding`, `rustle`, `cricket`.

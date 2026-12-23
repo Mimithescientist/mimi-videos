@@ -31,10 +31,10 @@ def split(a,r,at):
     s,i=max(L,key=lambda z:(z[1]-z[0])-abs((z[0]+z[1])/2/len(q)-at)*60);return s*h,i*h
 def swoop(L):
     """Excited sliding shout. "swoop": seconds. Stretches the vowel and draws a rollercoaster melody with a wobble."""
-    a,r=k.create(L['t'],voice=V,speed=.85,lang='en-us');a=np.ascontiguousarray(a,dtype=np.float64);f,tt=pw.harvest(a,r,f0_floor=80,f0_ceil=600);f=pw.stonemask(a,f,tt,r);sp=pw.cheaptrick(a,f,tt,r);ap=pw.d4c(a,f,tt,r)
+    a,r=k.create(L['t'],voice=V,speed=L.get('speed',.85),lang='en-us');a=np.ascontiguousarray(a,dtype=np.float64);f,tt=pw.harvest(a,r,f0_floor=80,f0_ceil=600);f=pw.stonemask(a,f,tt,r);sp=pw.cheaptrick(a,f,tt,r);ap=pw.d4c(a,f,tt,r)
     v=np.where(f>0)[0];b,e=v[0],v[-1];n=int(L['swoop']*F/.005);p0=max(0,b-8);h1=int(b+(e-b)*.6);h2=int(b+(e-b)*.8)
     idx=np.concatenate([np.arange(p0,h1),np.linspace(h1,h2,max(2,n-(h1-p0)-(e-h2))),np.arange(h2,e)]);N=len(idx);i0=np.clip(idx.astype(int),0,len(f)-1);w=np.arange(N)/N
-    mel=np.interp(w,[0,.14,.42,.6,.78,1],[290,350,540,460,510,330]);mel=mel*(1+.022*np.sin(2*np.pi*6.2*w*L['swoop'])*np.clip(w*3,0,1))
+    mx,my=L.get('mel',[[0,.14,.42,.6,.78,1],[290,350,540,460,510,330]]);mel=np.interp(w,mx,my);mel=mel*(1+.022*np.sin(2*np.pi*6.2*w*L['swoop'])*np.clip(w*3,0,1))
     y=pw.synthesize(np.where(f[i0]>0,mel/F,0),sp[i0].copy(order='C'),ap[i0].copy(order='C'),r);y*=np.interp(np.arange(len(y))/len(y),[0,.01,.5,.85,1],[0,1,1,.8,0]);return y,r,1
 E=json.load(open(ep+'/ep.json'));t=.2;C=[];D=[];S=[0];last=0;full=np.zeros(R*90)
 for L in E['lines']:
@@ -44,7 +44,7 @@ for L in E['lines']:
     if L['s']!=last:S.append(round(t-.12,3));last=L['s']
     for i,(a,pause) in enumerate(P):
         sf.write(W+'/r.wav',a,r)
-        subprocess.run(['ffmpeg','-y','-v','error','-i',W+'/r.wav','-af',f'asetrate={r*F:.0f},aresample={R},highpass=f=130,equalizer=f=3000:t=q:w=1.2:g=1.5,acompressor=threshold=-18dB:ratio=1.7:attack=12:release=160','-ac','1',W+'/o.wav'],check=True)
+        subprocess.run(['ffmpeg','-y','-v','error','-i',W+'/r.wav','-af',f'asetrate={r*F:.0f},aresample={R},highpass=f=130,equalizer=f=3000:t=q:w=1.2:g=1.5,acompressor=threshold=-18dB:ratio=1.7:attack=12:release=160'+(',lowpass=f=1500' if L.get('muffle') else ''),'-ac','1',W+'/o.wav'],check=True)
         o,_=sf.read(W+'/o.wav');m=int(.03*R);o[-m:]*=np.linspace(1,0,m);o*=.85/max(.3,abs(o).max());p=int(t*R);full[p:p+len(o)]+=o
         C.append(round(t,3));D.append(round(len(o)/R,3));t+=len(o)/R+pause
     print(f"{L['t'][:34]:36} end {end:.2f}");t+=L.get('gap',.3)

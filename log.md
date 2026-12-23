@@ -5,13 +5,16 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | # | Topic | Hook style | Length | Planned post time (ET) | What it tests |
 |---|---|---|---|---|---|
 | 001 | Octopus hearts | Riddle | 33 s | Wed Dec 23, 6 PM | Baseline |
-| 002 | Wombat cubes (v2) | Gross, blunt claim | 27 s | Sat Dec 26, 11 AM | Satisfying sounds and a seamless loop. Watch retention and average watch time against 001 |
-| 003 | Immortal jellyfish | "This animal has a..." | 30 s | Mon Dec 28, 6 PM | Awe, relatable school joke |
-| 004 | Flamingo pink | Myth-busting | 28 s | Wed Dec 30, 12 PM | "You've been lied to" hook |
+| 002 | Wombat cubes (v4) | Mystery in a bush, blunt claim | 33 s | Draft, waiting for approval | Story gags that act out each fact, avalanche moment, seamless loop. Compare retention with 001 |
+| 003 | Immortal jellyfish | "This animal has a..." | 30 s | Draft, held back | Awe, relatable school joke |
+| 004 | Flamingo pink | Myth-busting | 28 s | Draft, held back | "You've been lied to" hook |
 
 ## Learned so far
 Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice that sounds less robotic (voice 1A).
 Landen especially liked the octopus "Wheeee!" (big physical moment, stretched sound, animation synced to it, then a sudden drop into "Uh oh"). Give each new video at least one moment like that.
+
+Landen asked for quality over quantity and a long polish pass (Dec 23). Wombat v4 polish checklist to reuse:
+1. Hook is a small mystery, not a label. 2. Each fact is acted out as a gag. 3. One big physical moment with `yell()` lettering, then silence and a small joke. 4. Real settings (dusk, night, hillside), not only plain backgrounds. 5. Sounds timed to the action, with `duck` so words stay clear. 6. Mimi reacts (`hop`). 7. Check frames across the whole video, the speech check and the loop seam.
 
 ## Results
 None yet.

@@ -38,6 +38,26 @@ for ev in E.get('sfx',[]):
     if kind=='beeps':[swp(q,980,980,.09,.13) for q in np.arange(C[cue]+off,C[ev[3]]-.15,1/2.2)]
     if kind=='flat':
         n=np.arange(int(1.6*R))/R;add(fx,t,.1*np.sin(2*np.pi*980*n)*np.minimum(1,(1.6-n)*8))
+    if kind=='rumble':
+        d=ev[3];n=np.arange(int(d*R))/R;y=np.convolve(rng.normal(size=len(n)),np.ones(260)/260,'same');y/=abs(y).max();add(fx,t,.75*y*(n/d)**1.3*(.7+.3*np.sin(2*np.pi*11*n)))
+    if kind=='crash':
+        d=ev[3]
+        for q in np.sort(rng.random(70))*d:tock(t+q,float(rng.uniform(150,520)),float(rng.uniform(.1,.26)))
+        n=np.arange(int((d+.4)*R))/R;y=np.convolve(rng.normal(size=len(n)),np.ones(90)/90,'same');y/=abs(y).max();add(fx,t,.6*y*np.minimum(1,n*8)*np.minimum(1,(d+.4-n)*4))
+    if kind=='drum':
+        d=ev[3]
+        for q in np.arange(0,d,.045):
+            n=np.arange(int(.06*R))/R;add(fx,t+q,(.07+.16*q/d)*(rng.normal(size=len(n))*.5+np.sin(2*np.pi*190*n))*np.exp(-60*n))
+    if kind=='buzz':
+        n=np.arange(int(.34*R))/R;add(fx,t,.13*np.sign(np.sin(2*np.pi*118*n))*np.minimum(1,(.34-n)*25))
+    if kind=='ding':add(fx,t,pl(m(88),.9,.3));add(fx,t+.09,pl(m(93),.9,.22))
+    if kind=='rustle':
+        for q in range(ev[3] if len(ev)>3 else 4):
+            n=np.arange(int(.1*R));y=np.diff(rng.normal(size=len(n)+1));add(fx,t+q*.11,.1*y*np.sin(np.pi*n/len(n)))
+    if kind=='cricket':
+        for c0 in range(ev[3] if len(ev)>3 else 2):
+            for q in range(3):
+                n=np.arange(int(.035*R))/R;add(fx,t+c0*.42+q*.055,.13*np.sin(2*np.pi*4300*n)*np.sin(np.pi*n/.035))
     if kind=='run':[tock(t+i*ev[4],m(ev[5]+[0,2,4,7,9][i%5]+12*(i//5)),.42) for i in range(ev[3])]
     if kind=='pop':swp(t,420,1100,.09,.22)
     if kind=='plop':swp(t,520,150,.14,.4)
@@ -49,4 +69,6 @@ for ev in E.get('sfx',[]):
     if kind=='tada':[add(fx,t+q*.07,pl(m(f),.5,.16)) for q,f in enumerate([76,81,88])]
     if kind=='whoosh':whoosh(t,.6,.2)
 mu=mu[:N];fx=fx[:N];w=np.convolve(np.repeat(e,h),np.ones(R//5)/(R//5),'same');w=np.pad(w,(0,N-len(w)))/w.max();mu*=E.get('music',.3)/abs(mu).max()*(1-.45*w);q=int((.08 if E.get('loop') else .6)*R);mu[-q:]*=np.linspace(1,0,q)
+dk=np.clip(np.convolve((np.abs(v)>.02).astype(float),np.ones(int(.12*R))/int(.12*R),'same')*1.6,0,1)
+fx*=1-E.get('duck',0)*dk
 sf.write(W+'/mix.wav',np.clip(v+mu+fx*E.get('fx',.55),-.99,.99),R)
