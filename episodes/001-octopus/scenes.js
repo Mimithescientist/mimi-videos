@@ -15,11 +15,18 @@ const sc=[
   if(t>a+.4&&t<b)for(const s of[-1,1])flow([cx+s*100,cy-75],[cx+s*265,cy-75],3,g,BLU);
   if(t>b)for(const e of[[-250,235],[-90,265],[90,265],[250,235]])flow([cx,cy-130],[cx+e[0],cy+e[1]],4,g,RED);
   mimi(835,1390,.68,g,'point')},
- (t,g)=>{bg('#2b6fe0','#142a7a',g);const w=C[7]-S[3],go=t>w-.25,q=P(t,w-.25,.75);
-  if(go){x.lineCap='round';for(let i=0;i<26;i++){const y=(i*173+g*2600)%2300-200,X=(i*131)%1080;x.beginPath();x.moveTo(X,y);x.lineTo(X-70,y+190);st(8,'rgba(255,255,255,.35)')}}
-  pop(P(t,.15),540,340,()=>T('When it swims…',540,340,100));if(go)pop(P(t,w,.2),540,500,()=>{x.save();x.translate(540,500);x.rotate(-.06);T('WHEEEE!',0,0,150,YEL);x.restore()});
-  const X=go?lerp(430,620,ease(q)):430-P(t,w-.7,.4)*30,Y=go?lerp(1080,930,ease(q)):1080+P(t,w-.7,.4)*50;
-  mimi(go?X-215:200,go?Y+330:1390,.62,g*(go?2:1),go?'wow':'');octo(X,Y+Math.sin(g*(go?22:3))*8,.88,g,{swim:1,sp:go?14:4,h:[1,1,1],rot:go?.38:.05,lookY:-6})},
+ (t,g)=>{bg('#2b6fe0','#142a7a',g);const w=C[7]-S[3],go=t>w-.12,L=S[4]-S[3]-w,u=cl((t-w+.12)/(L+.12)),wind=P(t,w-.75,.55)*(go?0:1);
+  if(go){x.lineCap='round';for(let i=0;i<30;i++){const y=(i*173+g*2900)%2300-200,X=(i*131)%1080;x.beginPath();x.moveTo(X,y);x.lineTo(X,y+210);st(8,'rgba(255,255,255,.32)')}}
+  if(!go)title(P(t,.15),'When it swims…',340,100);
+  const pos=v=>{if(v<=0)return[430,1110,0];const e=v<.12?v/.12:1;if(v<.12)return[430,1110-e*150,0];const q=cl((v-.12)/.7),a=q*6.283;return[430+230-230*Math.cos(a),960-230*Math.sin(a),a>6.28?0:a,q>=1?(v-.82)/.18:0]};
+  const put=v=>{const p=pos(v);return[p[0],p[1]-(p[3]||0)*260,p[2]]};
+  if(go){x.save();for(let i=1;i<16;i++){const p=put(u-i*.018);if(u-i*.018>0){x.globalAlpha=.5*(1-i/16);el(p[0],p[1],34-i*1.6,34-i*1.6,'#bfe6ff',0)}}x.restore()}
+  const m=put(u-.13),o=put(u);
+  if(go){x.save();x.translate(m[0],m[1]+(u<.13?250:60));x.rotate(m[2]*.98+Math.sin(g*16)*.1);mimi(0,0,.56,0,'wow');x.restore();
+    // open-mouthed scream drawn over the riding cat
+    x.save();x.translate(m[0],m[1]+(u<.13?250:60));x.rotate(m[2]*.98+Math.sin(g*16)*.1);x.scale(.56,.56);el(0,32,34,36+Math.sin(g*22)*5,'#8d2350',7);el(0,50,20,13,'#ff8fae',0);x.restore()}else mimi(200,1400,.62,g,'');
+  x.save();x.translate(o[0],o[1]+wind*60);x.rotate(o[2]);x.scale(1+wind*.12,1-wind*.14);octo(0,0,.74,g,{swim:1,sp:go?16:4,h:[1,1,1],shock:go,lookY:-6});x.restore();
+  if(go){const s='WHEEEEEEEE!',n=Math.min(s.length,4+Math.floor((t-w)*7));x.save();x.font='700 118px Poppins';x.textBaseline='middle';x.textAlign='left';let W0=0;for(let i=0;i<n;i++)W0+=x.measureText(s[i]).width;let X=540-W0/2;for(let i=0;i<n;i++){const y=400+Math.sin(g*13-i*.75)*26;x.lineJoin='round';x.lineWidth=22;x.strokeStyle=INK;x.strokeText(s[i],X,y);x.fillStyle=YEL;x.fillText(s[i],X,y);X+=x.measureText(s[i]).width}x.restore()}},
  (t,g)=>{const w=C[9]-S[4],k=P(t,w,.5);bg('#46507e','#14162f',g);if(k>0){x.fillStyle=`rgba(255,40,60,${.28*Math.max(0,Math.sin((t-w)*9))})`;x.fillRect(0,0,1080,1920)}
   cam(1+ease(k)*.04,540,900,sh(k,22),sh(k,14));
   if(t<w)pop(P(t,.1,.2),540,350,()=>T('UH OH.',540,360,190,YEL));else{pop(P(t,w,.2),540,340,()=>T('Big heart:',540,310,90));pop(P(t,w+.45,.2),540,460,()=>T('STOPPED',540,450,180,RED))}

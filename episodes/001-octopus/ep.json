@@ -32,18 +32,19 @@
   },
   {
    "s": 3,
-   "t": "Now, watch what happens when it swims.",
+   "t": "Now watch what happens when it swims.",
    "n": 1,
    "at": 0,
    "gap": 0.2
   },
   {
    "s": 3,
-   "t": "Wheeeee!",
+   "t": "Whee!",
    "n": 1,
    "at": 0,
-   "gap": 0.3,
-   "fix": false
+   "gap": 0.35,
+   "fix": false,
+   "swoop": 1.55
   },
   {
    "s": 4,
@@ -125,11 +126,6 @@
    -0.25
   ],
   [
-   "up",
-   7,
-   -0.25
-  ],
-  [
    "beeps",
    8,
    0,
@@ -197,6 +193,21 @@
    "pop",
    17,
    0.7
+  ],
+  [
+   "up",
+   7,
+   -0.2
+  ],
+  [
+   "whoosh",
+   7,
+   0.35
+  ],
+  [
+   "whoosh",
+   7,
+   0.95
   ]
  ]
 }

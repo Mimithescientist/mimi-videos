@@ -29,9 +29,16 @@ def split(a,r,at):
             s=None
     if not L:c=int(at*len(a));return c,c
     s,i=max(L,key=lambda z:(z[1]-z[0])-abs((z[0]+z[1])/2/len(q)-at)*60);return s*h,i*h
+def swoop(L):
+    """Excited sliding shout. "swoop": seconds. Stretches the vowel and draws a rollercoaster melody with a wobble."""
+    a,r=k.create(L['t'],voice=V,speed=.85,lang='en-us');a=np.ascontiguousarray(a,dtype=np.float64);f,tt=pw.harvest(a,r,f0_floor=80,f0_ceil=600);f=pw.stonemask(a,f,tt,r);sp=pw.cheaptrick(a,f,tt,r);ap=pw.d4c(a,f,tt,r)
+    v=np.where(f>0)[0];b,e=v[0],v[-1];n=int(L['swoop']*F/.005);p0=max(0,b-8);h1=int(b+(e-b)*.6);h2=int(b+(e-b)*.8)
+    idx=np.concatenate([np.arange(p0,h1),np.linspace(h1,h2,max(2,n-(h1-p0)-(e-h2))),np.arange(h2,e)]);N=len(idx);i0=np.clip(idx.astype(int),0,len(f)-1);w=np.arange(N)/N
+    mel=np.interp(w,[0,.14,.42,.6,.78,1],[290,350,540,460,510,330]);mel=mel*(1+.022*np.sin(2*np.pi*6.2*w*L['swoop'])*np.clip(w*3,0,1))
+    y=pw.synthesize(np.where(f[i0]>0,mel/F,0),sp[i0].copy(order='C'),ap[i0].copy(order='C'),r);y*=np.interp(np.arange(len(y))/len(y),[0,.01,.5,.85,1],[0,1,1,.8,0]);return y,r,1
 E=json.load(open(ep+'/ep.json'));t=.2;C=[];D=[];S=[0];last=0;full=np.zeros(R*90)
 for L in E['lines']:
-    a,r,end=take(L);nz=np.where(abs(a)>.004)[0];a=a[max(0,nz[0]-300):nz[-1]+int(.09*r)];P=[(a,0)]
+    a,r,end=swoop(L) if 'swoop' in L else take(L);nz=np.where(abs(a)>.004)[0];a=a[max(0,nz[0]-300):nz[-1]+int(.09*r)];P=[(a,0)]
     if L.get('n',1)==2:
         s,i=split(a,r,L.get('at',.5));P=[(a[:s+int(.04*r)],max(0,(i-s)/r/F-.04)),(a[i:],0)]
     if L['s']!=last:S.append(round(t-.12,3));last=L['s']
