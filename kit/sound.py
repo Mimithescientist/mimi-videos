@@ -35,6 +35,9 @@ for ev in E.get('sfx',[]):
     if kind=='tock':tock(t,*ev[3:])
     if kind=='squish':squish(t)
     if kind=='cork':cork(t)
+    if kind=='beeps':[swp(q,980,980,.09,.13) for q in np.arange(C[cue]+off,C[ev[3]]-.15,1/2.2)]
+    if kind=='flat':
+        n=np.arange(int(1.6*R))/R;add(fx,t,.1*np.sin(2*np.pi*980*n)*np.minimum(1,(1.6-n)*8))
     if kind=='run':[tock(t+i*ev[4],m(ev[5]+[0,2,4,7,9][i%5]+12*(i//5)),.42) for i in range(ev[3])]
     if kind=='pop':swp(t,420,1100,.09,.22)
     if kind=='plop':swp(t,520,150,.14,.4)

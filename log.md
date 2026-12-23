@@ -10,7 +10,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | 004 | Flamingo pink | Myth-busting | 28 s | Wed Dec 30, 12 PM | "You've been lied to" hook |
 
 ## Learned so far
-Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice.
+Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice that sounds less robotic (voice 1A).
 
 ## Results
 None yet.

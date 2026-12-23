@@ -33,5 +33,7 @@ Also needs ffmpeg, Chrome or Chromium, and the Poppins font.
 - Never ask people to follow. Audience is about 12 to 18, so keep it age-appropriate.
 - Check every fact against at least two reliable sources. Say "scientists think" when it isn't settled.
 - Original characters only. Mimi stays cute and kid-friendly in look, voice and tone.
+- Mimi's voice is voice "1A" in `kit/voice.py`: recorded slower and resampled, no resynthesis. `voice.py` takes a few minutes per episode, so run it in the background if needed.
+- Extra `sfx`: `beeps` (until cue N) and `flat` for a heart monitor.
 - Loop option: end on a line that leads into the first one, match the last frame to the first, and set `"loop": true` in ep.json.
 - Tactile sounds in ep.json `sfx`: `tock` (add a pitch), `run` (rising tocks: count, spacing, start note), `squish`, `cork`. Time them to the action.

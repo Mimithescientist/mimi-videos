@@ -1,0 +1,202 @@
+{
+ "title": "Octopus hearts",
+ "bpm": 124,
+ "prog": 0,
+ "seed": 3,
+ "mute": [
+  9,
+  -0.1,
+  5
+ ],
+ "lines": [
+  {
+   "s": 0,
+   "t": "What has three hearts, blue blood, and hates swimming?",
+   "n": 2,
+   "at": 0.35,
+   "gap": 0.45
+  },
+  {
+   "s": 1,
+   "t": "An octopus. Let's look inside!",
+   "n": 2,
+   "at": 0.4,
+   "gap": 0.35
+  },
+  {
+   "s": 2,
+   "t": "Two small hearts push blood to the gills. One big heart sends it everywhere else.",
+   "n": 2,
+   "at": 0.5,
+   "gap": 0.4
+  },
+  {
+   "s": 3,
+   "t": "Now, watch what happens when it swims.",
+   "n": 1,
+   "at": 0,
+   "gap": 0.2
+  },
+  {
+   "s": 3,
+   "t": "Wheeeee!",
+   "n": 1,
+   "at": 0,
+   "gap": 0.3,
+   "fix": false
+  },
+  {
+   "s": 4,
+   "t": "Uh oh.",
+   "n": 1,
+   "at": 0,
+   "gap": 0.35
+  },
+  {
+   "s": 4,
+   "t": "The big heart just stopped!",
+   "n": 1,
+   "at": 0,
+   "gap": 0.7
+  },
+  {
+   "s": 5,
+   "t": "So swimming wears it out, fast. That's why it would rather crawl.",
+   "n": 2,
+   "at": 0.52,
+   "gap": 0.55
+  },
+  {
+   "s": 6,
+   "t": "And the blue blood? That's from copper. Ours is red, because of iron.",
+   "n": 2,
+   "at": 0.58,
+   "gap": 0.4
+  },
+  {
+   "s": 7,
+   "t": "But here's the weirdest part. Most of its brain cells are in its arms!",
+   "n": 2,
+   "at": 0.4,
+   "gap": 0.9
+  },
+  {
+   "s": 8,
+   "t": "So if an octopus waves at you, it might be the arm's idea.",
+   "n": 2,
+   "at": 0.5,
+   "gap": 1.3
+  }
+ ],
+ "sfx": [
+  [
+   "pop",
+   0,
+   0
+  ],
+  [
+   "pop",
+   0,
+   0.75
+  ],
+  [
+   "pop",
+   0,
+   1.55
+  ],
+  [
+   "tada",
+   2,
+   0.05
+  ],
+  [
+   "pop",
+   4,
+   0
+  ],
+  [
+   "pop",
+   5,
+   0
+  ],
+  [
+   "whoosh",
+   7,
+   -0.25
+  ],
+  [
+   "up",
+   7,
+   -0.25
+  ],
+  [
+   "beeps",
+   8,
+   0,
+   9
+  ],
+  [
+   "flat",
+   9,
+   -0.1
+  ],
+  [
+   "down",
+   9,
+   -0.1
+  ],
+  [
+   "pop",
+   10,
+   0.58
+  ],
+  [
+   "pop",
+   11,
+   0.75
+  ],
+  [
+   "pop",
+   12,
+   0.73
+  ],
+  [
+   "pop",
+   13,
+   0.55
+  ],
+  [
+   "run",
+   15,
+   0.3,
+   8,
+   0.08,
+   72
+  ],
+  [
+   "pop",
+   15,
+   1.3
+  ],
+  [
+   "pop",
+   15,
+   1.6
+  ],
+  [
+   "pop",
+   15,
+   1.9
+  ],
+  [
+   "pop",
+   17,
+   0
+  ],
+  [
+   "pop",
+   17,
+   0.7
+  ]
+ ]
+}
