@@ -26,7 +26,8 @@ const sc=[
   wombat(300,1130,.85,g,t>c?'':'');[[600,1270],[700,1262],[650,1180]].forEach(([X,Y],i)=>{if(t>.3+i*.15)cube(X,fall(t,.3+i*.15,300,Y),56)});
   if(t>b&&t<c)pop(P(t,b+1),650,900,()=>{rr(460,850,390,110,30,W);T('MY TURF',655,907,68,INK)});
   if(t>c){const q=(t-c)*430,X=900-q;sq(X,1290+q*.093,46,0,'#8a5a34',-q/46);bub(P(t,c+.3),'byeee',Math.max(180,X),1190+q*.09,190,g)}mimi(890,1520,.62,g,t>c?'wow':'point')},
- (t,g)=>{bg('#ff6b8b','#4d2aa8',g);burst(540,1000,g,'rgba(255,255,255,.08)');title(P(t,.05),'Anyone up for',330,100);title(P(t,.8),'A BOARD GAME?',470,122,YEL);
-  const dots=r=>{x.fillStyle=W;[[-.5,.0],[-.5,.5],[-.72,.05],[-.28,.55],[.5,.28]].forEach(([a,b])=>{x.beginPath();x.ellipse(a*r,b*r,r*.09,r*.12,0,0,7);x.fill()});x.beginPath();x.ellipse(0,-.55*r,r*.14,r*.09,0,0,7);x.fill()};
-  for(const [X,s] of[[330,1.2],[560,1.45]])if(t>s){const Y=fall(t,s,200,900);x.save();x.translate(X,Y);x.rotate((1-cl((t-s)/.5))*4);cube(0,0,125,undefined,undefined,undefined,dots);x.restore()}
-  wombat(250,1330,.75,g,t>2?'':'shock');mimi(740,1320,.95,g,'point');if(t>2)bub(P(t,2),'ew.',860,960,150,g)}];
+ (t,g)=>{const L=S[7]-S[6],out=P(t,L-.42,.36),lift=out*out*2100;bg('#ffb347','#e0533d',g);burst(540,1050,g-S[7],'rgba(255,255,255,.12)');
+  if(out<.6){title(P(t,.1)*(1-out),'If anyone says',330,92);title(P(t,.6)*(1-out),'animals are BORING',460,80,INK);title(P(t,1.75)*(1-out),'just tell them…',600,96,YEL,-.02)}
+  // five-wide perfect stack, one landing per tick
+  const r=78,w=r*2;for(let n=0;n<15;n++){const s=n*.14,row=Math.floor(n/5),col=n%5,X=130+col*w*.93,Y=1330-row*r*1.6,q=cl((t-s)/.3);if(t>s-.0){const land=P(t,s+.3,.18),sq=1-Math.sin(land*3.14)*.12;x.save();x.translate(X,lerp(-200,Y,q*q)-lift*(1+.12*(n%3)));x.scale(2-sq,sq);cube(0,0,r);x.restore();if(land>0&&land<1){x.beginPath();x.arc(X,Y,r*(1+land*.7),0,7);st(6*(1-land)+1,'rgba(255,255,255,'+(1-land)+')')}}}
+  mimi(820,1390,.74,g,'point')}];

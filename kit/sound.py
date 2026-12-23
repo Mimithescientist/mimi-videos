@@ -23,8 +23,19 @@ def swp(t,a,z,d,g):
 def whoosh(t,d=.3,g=.12):
     n=np.arange(int(d*R));y=np.convolve(rng.normal(size=len(n)),np.ones(12)/12,'same');add(fx,t,g*2.5*y*np.sin(np.pi*n/len(n)))
 for s in S[1:-1]:whoosh(s-.08)
-for kind,cue,off in E.get('sfx',[]):
-    t=C[cue]+off
+def tock(t,f=520,g=.5):
+    n=np.arange(int(.16*R))/R;y=np.sin(2*np.pi*f*n)*np.exp(-38*n)+.5*np.sin(2*np.pi*f*2.76*n)*np.exp(-70*n)+.5*np.sin(2*np.pi*f*.5*n)*np.exp(-30*n);y[:220]+=rng.normal(size=220)*np.exp(-np.arange(220)/40)*.5;add(fx,t,g*y)
+def squish(t,g=.5):
+    d=.34;n=np.arange(int(d*R))/R;z=rng.normal(size=len(n));F=np.fft.rfft(z);q=np.fft.rfftfreq(len(n),1/R);y=np.fft.irfft(F*np.exp(-((q-750)/450)**2),len(n));y/=abs(y).max()
+    y*=np.sin(np.pi*n/d)**1.5*(.55+.45*np.sin(2*np.pi*(24*n+30*n*n)));add(fx,t,g*(y+.35*np.sin(2*np.pi*(170*n-120*n*n))*np.sin(np.pi*n/d)))
+def cork(t,g=.6):
+    n=np.arange(int(.12*R))/R;add(fx,t,g*np.sin(2*np.pi*(380*n+3200*n*n))*np.exp(-32*n)*np.minimum(1,n*2500))
+for ev in E.get('sfx',[]):
+    kind,cue,off=ev[:3];t=C[cue]+off
+    if kind=='tock':tock(t,*ev[3:])
+    if kind=='squish':squish(t)
+    if kind=='cork':cork(t)
+    if kind=='run':[tock(t+i*ev[4],m(ev[5]+[0,2,4,7,9][i%5]+12*(i//5)),.42) for i in range(ev[3])]
     if kind=='pop':swp(t,420,1100,.09,.22)
     if kind=='plop':swp(t,520,150,.14,.4)
     if kind=='down':swp(t,300,45,.6,.4)
@@ -34,5 +45,5 @@ for kind,cue,off in E.get('sfx',[]):
         n=np.arange(int(.5*R))/R;add(fx,t,.25*np.sin(2*np.pi*(180*n+14*np.sin(2*np.pi*9*n)/9))*np.exp(-7*n))
     if kind=='tada':[add(fx,t+q*.07,pl(m(f),.5,.16)) for q,f in enumerate([76,81,88])]
     if kind=='whoosh':whoosh(t,.6,.2)
-mu=mu[:N];fx=fx[:N];w=np.convolve(np.repeat(e,h),np.ones(R//5)/(R//5),'same');w=np.pad(w,(0,N-len(w)))/w.max();mu*=.3/abs(mu).max()*(1-.45*w);q=int(.6*R);mu[-q:]*=np.linspace(1,0,q)
-sf.write(W+'/mix.wav',np.clip(v+mu+fx*.55,-.99,.99),R)
+mu=mu[:N];fx=fx[:N];w=np.convolve(np.repeat(e,h),np.ones(R//5)/(R//5),'same');w=np.pad(w,(0,N-len(w)))/w.max();mu*=E.get('music',.3)/abs(mu).max()*(1-.45*w);q=int((.08 if E.get('loop') else .6)*R);mu[-q:]*=np.linspace(1,0,q)
+sf.write(W+'/mix.wav',np.clip(v+mu+fx*E.get('fx',.55),-.99,.99),R)

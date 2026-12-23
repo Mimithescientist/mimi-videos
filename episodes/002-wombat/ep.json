@@ -1,9 +1,193 @@
-{"title":"Wombat cubes","bpm":118,"prog":1,"seed":5,"lines":[
-{"s":0,"t":"This animal poops cubes.","gap":0.35},{"s":0,"t":"Yes. Actual cubes!","gap":0.4},
-{"s":1,"t":"It's a wombat! And it can make up to a hundred in one night.","n":2,"at":0.25,"gap":0.35},
-{"s":2,"t":"So, is its butt square?","fix":false,"gap":0.45},{"s":2,"t":"Nope. It's round!","gap":0.45},
-{"s":3,"t":"The trick is inside. Its gut is stiff in some spots, and stretchy in others.","n":2,"at":0.27,"gap":0.3},
-{"s":4,"t":"So every squeeze presses in flat sides and corners.","gap":0.4},
-{"s":5,"t":"But why? One idea is, wombats use poop to mark their turf.","n":2,"at":0.15,"gap":0.25},{"s":5,"t":"And cubes don't roll away!","gap":0.6},
-{"s":6,"t":"Anyway, who wants to play a board game?","gap":1.3}],
-"sfx":[["plop",0,0.9],["plop",0,1.2],["pop",1,0.3],["tada",2,0.1],["plop",3,0.5],["plop",3,0.8],["plop",3,1.1],["plop",3,1.4],["plop",3,1.7],["boing",5,0.2],["pop",7,0.6],["pop",7,1.9],["boing",8,0.7],["boing",8,1.6],["pop",10,0.8],["whoosh",11,0.2],["pop",12,1.2],["plop",12,2.0]]}
+{
+ "title": "Wombat cubes",
+ "bpm": 118,
+ "prog": 1,
+ "seed": 5,
+ "lines": [
+  {
+   "s": 0,
+   "t": "This animal poops cubes.",
+   "gap": 0.35
+  },
+  {
+   "s": 0,
+   "t": "Yes. Actual cubes!",
+   "gap": 0.4
+  },
+  {
+   "s": 1,
+   "t": "It's a wombat! And it can make up to a hundred in one night.",
+   "n": 2,
+   "at": 0.25,
+   "gap": 0.35
+  },
+  {
+   "s": 2,
+   "t": "So, is its butt square?",
+   "fix": false,
+   "gap": 0.45
+  },
+  {
+   "s": 2,
+   "t": "Nope. It's round!",
+   "gap": 0.45
+  },
+  {
+   "s": 3,
+   "t": "The trick is inside. Its gut is stiff in some spots, and stretchy in others.",
+   "n": 2,
+   "at": 0.27,
+   "gap": 0.3
+  },
+  {
+   "s": 4,
+   "t": "So every squeeze presses in flat sides and corners.",
+   "gap": 0.4
+  },
+  {
+   "s": 5,
+   "t": "But why? One idea is, wombats use poop to mark their turf.",
+   "n": 2,
+   "at": 0.15,
+   "gap": 0.25
+  },
+  {
+   "s": 5,
+   "t": "And cubes don't roll away!",
+   "gap": 0.6
+  },
+  {
+   "s": 6,
+   "t": "So if anyone says animals are boring, just tell them...",
+   "fix": false,
+   "gap": 0.12
+  }
+ ],
+ "sfx": [
+  [
+   "tock",
+   0,
+   1.05,
+   330
+  ],
+  [
+   "tock",
+   0,
+   1.35,
+   392
+  ],
+  [
+   "tock",
+   0,
+   1.65,
+   494
+  ],
+  [
+   "cork",
+   1,
+   0.25
+  ],
+  [
+   "run",
+   3,
+   0.72,
+   18,
+   0.08,
+   62
+  ],
+  [
+   "cork",
+   5,
+   0.1
+  ],
+  [
+   "squish",
+   6,
+   0.35
+  ],
+  [
+   "squish",
+   6,
+   0.98
+  ],
+  [
+   "squish",
+   6,
+   1.6
+  ],
+  [
+   "cork",
+   7,
+   0.5
+  ],
+  [
+   "cork",
+   7,
+   1.8
+  ],
+  [
+   "squish",
+   8,
+   0.19
+  ],
+  [
+   "squish",
+   8,
+   0.82
+  ],
+  [
+   "squish",
+   8,
+   1.45
+  ],
+  [
+   "squish",
+   8,
+   2.05
+  ],
+  [
+   "cork",
+   8,
+   2.35
+  ],
+  [
+   "tock",
+   9,
+   0.55,
+   392
+  ],
+  [
+   "tock",
+   9,
+   0.7,
+   440
+  ],
+  [
+   "tock",
+   9,
+   0.85,
+   523
+  ],
+  [
+   "whoosh",
+   11,
+   0.1
+  ],
+  [
+   "run",
+   12,
+   0.18,
+   15,
+   0.14,
+   60
+  ],
+  [
+   "up",
+   12,
+   2.75
+  ]
+ ],
+ "music": 0.17,
+ "fx": 0.8,
+ "loop": true
+}

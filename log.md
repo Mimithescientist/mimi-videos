@@ -5,7 +5,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | # | Topic | Hook style | Length | Planned post time (ET) | What it tests |
 |---|---|---|---|---|---|
 | 001 | Octopus hearts | Riddle | 33 s | Thu Dec 24, 4 PM | Baseline |
-| 002 | Wombat cubes | Gross, blunt claim | 27 s | Sat Dec 26, 11 AM | Gross-out humor, shorter |
+| 002 | Wombat cubes (v2) | Gross, blunt claim | 27 s | Sat Dec 26, 11 AM | Satisfying sounds and a seamless loop. Watch retention and average watch time against 001 |
 | 003 | Immortal jellyfish | "This animal has a..." | 30 s | Mon Dec 28, 6 PM | Awe, relatable school joke |
 | 004 | Flamingo pink | Myth-busting | 28 s | Wed Dec 30, 12 PM | "You've been lied to" hook |
 

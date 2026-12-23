@@ -32,4 +32,6 @@ Also needs ffmpeg, Chrome or Chromium, and the Poppins font.
 - Two or three real facts, a visual gag in most scenes, and a joke ending.
 - Never ask people to follow. Audience is about 12 to 18, so keep it age-appropriate.
 - Check every fact against at least two reliable sources. Say "scientists think" when it isn't settled.
-- Original characters only.
+- Original characters only. Mimi stays cute and kid-friendly in look, voice and tone.
+- Loop option: end on a line that leads into the first one, match the last frame to the first, and set `"loop": true` in ep.json.
+- Tactile sounds in ep.json `sfx`: `tock` (add a pitch), `run` (rising tocks: count, spacing, start note), `squish`, `cork`. Time them to the action.
