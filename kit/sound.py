@@ -1,0 +1,38 @@
+"""Mixes voice, music and effects. ep.json: "sfx":[[kind,cue,offset],...], "mystery":n scenes, "mute":[cue,offset,scene]"""
+import sys,json,numpy as np,soundfile as sf
+ep=sys.argv[1];W=ep+'/work';J=json.load(open(W+'/t.json'));E=json.load(open(ep+'/ep.json'));C,S=J['C'],J['S'];R=44100;v,_=sf.read(W+'/voice.wav');N=len(v);L=N/R;h=R//30
+e=np.array([np.sqrt((v[i*h:(i+1)*h]**2).mean()) for i in range(N//h)]);json.dump([round(float(min(1,z/(e.max()*.75))),3) for z in e],open(W+'/env.json','w'))
+rng=np.random.default_rng(E.get('seed',3));mu=np.zeros(N+3*R);fx=np.zeros(N+3*R)
+def add(o,t,y):
+    i=int(max(0,t)*R);y=y[:len(o)-i];o[i:i+len(y)]+=y
+m=lambda n:440*2**((n-69)/12)
+def pl(f,d,g):
+    t=np.arange(int(d*R))/R;return g*(np.sin(2*np.pi*f*t)+.2*np.sin(6*np.pi*f*t)*np.exp(-10*t))*np.exp(-t*5/d)*np.minimum(1,t*300)
+K=E.get('key',0);b=60/E.get('bpm',124);A=[[(45,[69,72,76,81]),(41,[69,72,77,81]),(48,[67,72,76,79]),(43,[67,71,74,79])],[(48,[67,72,76,79]),(43,[67,71,74,79]),(45,[69,72,76,81]),(41,[69,72,77,81])],[(50,[69,74,77,81]),(43,[71,74,79,83]),(48,[67,72,76,79]),(45,[69,72,76,81])]][E.get('prog',0)]
+mt=E.get('mute');stop,res=(C[mt[0]]+mt[1],S[mt[2]]) if mt else (1e9,1e9);myst=S[E.get('mystery',1)]
+for i in range(int(L/b)):
+    t=i*b;r,c=A[(i//4)%4];r+=K;c=[q+K for q in c]
+    if stop<=t<res:continue
+    n=np.arange(int(.2*R))/R
+    if t<myst:add(mu,t,pl(m(r-12 if i%2==0 else r-5),.4,.35));add(mu,t+b/2,pl(m(c[i%2]),.2,.07));continue
+    if i%2==0:add(mu,t,.42*np.sin(2*np.pi*(48*n+4*(1-np.exp(-30*n))))*np.exp(-16*n));add(mu,t,pl(m(r),.5,.22))
+    else:add(mu,t,.09*rng.normal(size=6000)*np.exp(-np.arange(6000)/1200))
+    for q in (0,.5):add(mu,t+q*b,pl(m(c[(i+int(q*4))%4]),.35,.1));add(mu,t+q*b,.02*rng.normal(size=1500)*np.exp(-np.arange(1500)/250))
+def swp(t,a,z,d,g):
+    n=np.arange(int(d*R))/R;f=a*(z/a)**(n/d);add(fx,t,g*np.sin(2*np.pi*np.cumsum(f)/R)*np.exp(-n*3/d)*np.minimum(1,n*400))
+def whoosh(t,d=.3,g=.12):
+    n=np.arange(int(d*R));y=np.convolve(rng.normal(size=len(n)),np.ones(12)/12,'same');add(fx,t,g*2.5*y*np.sin(np.pi*n/len(n)))
+for s in S[1:-1]:whoosh(s-.08)
+for kind,cue,off in E.get('sfx',[]):
+    t=C[cue]+off
+    if kind=='pop':swp(t,420,1100,.09,.22)
+    if kind=='plop':swp(t,520,150,.14,.4)
+    if kind=='down':swp(t,300,45,.6,.4)
+    if kind=='up':swp(t,250,1300,.5,.14)
+    if kind=='rewind':[swp(t+j*.07,1400-j*90,700-j*40,.07,.12) for j in range(12)]
+    if kind=='boing':
+        n=np.arange(int(.5*R))/R;add(fx,t,.25*np.sin(2*np.pi*(180*n+14*np.sin(2*np.pi*9*n)/9))*np.exp(-7*n))
+    if kind=='tada':[add(fx,t+q*.07,pl(m(f),.5,.16)) for q,f in enumerate([76,81,88])]
+    if kind=='whoosh':whoosh(t,.6,.2)
+mu=mu[:N];fx=fx[:N];w=np.convolve(np.repeat(e,h),np.ones(R//5)/(R//5),'same');w=np.pad(w,(0,N-len(w)))/w.max();mu*=.3/abs(mu).max()*(1-.45*w);q=int(.6*R);mu[-q:]*=np.linspace(1,0,q)
+sf.write(W+'/mix.wav',np.clip(v+mu+fx*.55,-.99,.99),R)

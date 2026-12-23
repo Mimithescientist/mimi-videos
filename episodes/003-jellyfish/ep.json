@@ -1,0 +1,10 @@
+{"title":"Immortal jellyfish","bpm":112,"prog":2,"seed":8,"lines":[
+{"s":0,"t":"This animal has a reset button.","gap":0.5},
+{"s":1,"t":"Meet the immortal jellyfish. It's smaller than your pinky nail!","n":2,"at":0.45,"gap":0.35},
+{"s":2,"t":"Most jellyfish grow up, get old, and die.","gap":0.4},
+{"s":3,"t":"But if this one gets hurt, or starts starving,","fix":false,"gap":0.25},{"s":3,"t":"it turns back into a baby!","gap":0.5},
+{"s":4,"t":"First, it shrinks into a blob. Then it becomes a polyp. That's its baby stage.","n":2,"at":0.38,"gap":0.35},
+{"s":5,"t":"Then it grows up all over again. And it can do this more than once!","n":2,"at":0.47,"gap":0.4},
+{"s":6,"t":"So, can it still die?","fix":false,"gap":0.35},{"s":6,"t":"Yep. Something can still eat it.","gap":0.6},
+{"s":7,"t":"Imagine failing a math test,","fix":false,"gap":0.2},{"s":7,"t":"and just turning into a baby.","gap":1.4}],
+"sfx":[["pop",0,1.0],["tada",1,0.1],["pop",2,0.4],["down",3,1.9],["pop",4,0.4],["rewind",5,0.1],["plop",6,0.7],["pop",7,0.6],["up",8,0.2],["pop",9,0.3],["pop",9,0.9],["pop",9,1.5],["down",11,0.6],["pop",12,0.4],["boing",13,0.6]]}

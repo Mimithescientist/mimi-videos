@@ -1,0 +1,19 @@
+# Learning log
+
+Compare videos at the same age (about 72 hours after posting). Treat patterns as guesses until there are 10 to 15 posts. Change one or two things at a time.
+
+| # | Topic | Hook style | Length | Planned post time (ET) | What it tests |
+|---|---|---|---|---|---|
+| 001 | Octopus hearts | Riddle | 33 s | Thu Dec 24, 4 PM | Baseline |
+| 002 | Wombat cubes | Gross, blunt claim | 27 s | Sat Dec 26, 11 AM | Gross-out humor, shorter |
+| 003 | Immortal jellyfish | "This animal has a..." | 30 s | Mon Dec 28, 6 PM | Awe, relatable school joke |
+| 004 | Flamingo pink | Myth-busting | 28 s | Wed Dec 30, 12 PM | "You've been lied to" hook |
+
+## Learned so far
+Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice.
+
+## Results
+None yet.
+
+## Topics used
+octopus, wombat, immortal jellyfish, flamingo

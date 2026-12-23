@@ -1,0 +1,10 @@
+{"title":"Flamingo pink","bpm":126,"prog":0,"key":2,"seed":11,"lines":[
+{"s":0,"t":"Flamingos have been lying to you.","gap":0.3},{"s":0,"t":"They're not born pink!","gap":0.4},
+{"s":1,"t":"Baby flamingos are fluffy, and gray.","gap":0.4},
+{"s":2,"t":"The pink comes from their food. They eat algae and tiny shrimp, full of color.","n":2,"at":0.38,"gap":0.35},
+{"s":3,"t":"It's the same kind of stuff that makes carrots orange!","gap":0.4},
+{"s":4,"t":"Parents even feed their chicks bright red milk. And it comes from their throats!","n":2,"at":0.55,"gap":0.45},
+{"s":5,"t":"Making it can drain the parents so much, they fade to almost white!","gap":0.5},
+{"s":6,"t":"So flamingos really are what they eat.","gap":0.45},
+{"s":7,"t":"Wait. I only eat tacos.","n":2,"at":0.25,"gap":1.5}],
+"sfx":[["pop",0,0.3],["down",1,0.7],["tada",2,0.2],["pop",3,0.4],["plop",4,0.6],["plop",4,1.1],["plop",4,1.6],["pop",5,1.2],["pop",6,1.0],["boing",7,0.5],["down",8,1.4],["tada",9,0.8],["boing",11,0.7]]}

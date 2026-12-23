@@ -1,0 +1,18 @@
+"""python3 kit/render.py EP still 1.2 5 ...   -> work/sheet.jpg     python3 kit/render.py EP video OUT.mp4"""
+import sys,os,json,base64,subprocess
+from playwright.sync_api import sync_playwright
+ep,mode=sys.argv[1:3];W=ep+'/work';J=json.load(open(W+'/t.json'))
+open(W+'/page.html','w').write('<canvas id=c width=1080 height=1920></canvas><script>'+open('kit/engine.js').read()+open(ep+'/scenes.js').read()+'</script>')
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None,args=['--no-sandbox']);g=b.new_page();g.on('pageerror',lambda e:print('ERR',e))
+    g.goto('file://'+os.path.abspath(W+'/page.html'));g.evaluate("document.fonts.load('700 40px Poppins')");g.evaluate(f"ENV={open(W+'/env.json').read()};S={J['S']};C={J['C']}")
+    fr=lambda t:base64.b64decode(g.evaluate(f"(draw({t}),c.toDataURL('image/jpeg',.92))").split(',')[1])
+    if mode=='still':
+        T=sys.argv[3:]
+        for i,t in enumerate(T):open(f'{W}/s{i}.jpg','wb').write(fr(float(t)))
+        subprocess.run(['ffmpeg','-y','-v','error','-framerate','1','-i',W+'/s%d.jpg','-frames:v','1','-vf',f'trim=end_frame={len(T)},scale=280:-1,tile={len(T)}x1',W+'/sheet.jpg'])
+    else:
+        f=subprocess.Popen(f'ffmpeg -y -v error -f image2pipe -c:v mjpeg -framerate 30 -i - -c:v libx264 -crf 20 -preset veryfast -pix_fmt yuv420p {W}/v.mp4'.split(),stdin=subprocess.PIPE)
+        for n in range(int(J['S'][-1]*30)):f.stdin.write(fr(n/30))
+        f.stdin.close();assert f.wait()==0
+        subprocess.run(['ffmpeg','-y','-v','error','-i',W+'/v.mp4','-i',W+'/mix.wav','-map','0:v','-map','1:a','-c:v','copy','-af','loudnorm=I=-15:TP=-1.5','-ar','44100','-c:a','aac','-b:a','192k','-shortest','-movflags','+faststart',sys.argv[3]],check=True)
