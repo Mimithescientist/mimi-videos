@@ -11,6 +11,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 
 ## Learned so far
 Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice that sounds less robotic (voice 1A).
+Landen especially liked the octopus "Wheeee!" (big physical moment, stretched sound, animation synced to it, then a sudden drop into "Uh oh"). Give each new video at least one moment like that.
 
 ## Results
 None yet.
