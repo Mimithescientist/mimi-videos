@@ -5,7 +5,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | # | Topic | Hook style | Length | Planned post time (ET) | What it tests |
 |---|---|---|---|---|---|
 | 001 | Octopus hearts | Riddle | 33 s | Wed Dec 23, 6 PM | Baseline |
-| 002 | Wombat cubes (v4) | Mystery in a bush, blunt claim | 33 s | Draft, waiting for approval | Story gags that act out each fact, avalanche moment, seamless loop. Compare retention with 001 |
+| 002 | Wombat cubes (v5) | Mystery in a bush, blunt claim | 36 s | Draft, waiting for approval | Story gags that act out each fact, avalanche moment, seamless loop. Compare retention with 001 |
 | 003 | Immortal jellyfish | "This animal has a..." | 30 s | Draft, held back | Awe, relatable school joke |
 | 004 | Flamingo pink | Myth-busting | 28 s | Draft, held back | "You've been lied to" hook |
 
@@ -15,6 +15,7 @@ Landen especially liked the octopus "Wheeee!" (big physical moment, stretched so
 
 Landen asked for quality over quantity and a long polish pass (Dec 23). Wombat v4 polish checklist to reuse:
 1. Hook is a small mystery, not a label. 2. Each fact is acted out as a gag. 3. One big physical moment with `yell()` lettering, then silence and a small joke. 4. Real settings (dusk, night, hillside), not only plain backgrounds. 5. Sounds timed to the action, with `duck` so words stay clear. 6. Mimi reacts (`hop`). 7. Check frames across the whole video, the speech check and the loop seam.
+Feedback on wombat v4: he likes it, but the voicing needs work and the animation needs more effort. v5 added acted line readings, the new Mimi rig, a livelier wombat and whip-pans.
 
 ## Results
 None yet.

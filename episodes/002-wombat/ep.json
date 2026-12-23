@@ -15,24 +15,32 @@
  "lines": [
   {
    "s": 0,
-   "t": "This animal poops cubes.",
-   "gap": 0.3
+   "t": "This animal... poops cubes.",
+   "act": "secret",
+   "gap": 0.35
   },
   {
    "s": 0,
    "t": "Yes. Actual cubes!",
+   "act": "proud",
    "gap": 0.35
   },
   {
    "s": 1,
-   "t": "It's a wombat! And it can make up to a hundred in one night.",
-   "n": 2,
-   "at": 0.25,
-   "gap": 0.35
+   "t": "It's a wombat!",
+   "act": "excited",
+   "gap": 0.25
+  },
+  {
+   "s": 1,
+   "t": "And it can make up to a hundred, in one night!",
+   "act": "excited",
+   "gap": 0.4
   },
   {
    "s": 1,
    "t": "Oh no.",
+   "act": "worried",
    "gap": 0.3
   },
   {
@@ -67,75 +75,68 @@
   {
    "s": 1,
    "t": "I'm okay!",
+   "act": "deadpan",
    "muffle": true,
    "gap": 0.55
   },
   {
    "s": 2,
-   "t": "So, is its butt square?",
+   "t": "Wait, is its butt square?",
+   "act": "curious",
    "fix": false,
-   "gap": 0.75
+   "gap": 0.8
   },
   {
    "s": 2,
-   "t": "Nope. It's round!",
+   "t": "Nope! It's round!",
+   "act": "excited",
    "gap": 0.5
   },
   {
    "s": 3,
-   "t": "The trick is inside. Its gut is stiff in some spots, and stretchy in others.",
-   "n": 2,
-   "at": 0.27,
-   "gap": 0.3
+   "t": "The trick is inside.",
+   "act": "proud",
+   "gap": 0.35
+  },
+  {
+   "s": 3,
+   "t": "Its gut is stiff in some spots, and stretchy in others.",
+   "act": "normal",
+   "gap": 0.35
   },
   {
    "s": 4,
-   "t": "So every squeeze presses in flat sides and corners.",
-   "gap": 0.55
+   "t": "So every squeeze presses in flat sides, and corners!",
+   "act": "proud",
+   "gap": 0.6
   },
   {
    "s": 5,
-   "t": "But why? One idea is that wombats use poop to mark their turf.",
-   "n": 2,
-   "at": 0.15,
+   "t": "But why?",
+   "act": "curious",
+   "gap": 0.3
+  },
+  {
+   "s": 5,
+   "t": "One idea is that wombats use poop to mark their turf.",
+   "act": "normal",
    "gap": 0.95
   },
   {
    "s": 5,
-   "t": "And cubes don't roll away!",
-   "gap": 0.75
+   "t": "And cubes don't roll away.",
+   "act": "deadpan",
+   "gap": 0.85
   },
   {
    "s": 6,
    "t": "So if anyone says animals are boring, just tell them...",
+   "act": "proud",
    "fix": false,
    "gap": 0.12
   }
  ],
  "sfx": [
-  [
-   "rustle",
-   0,
-   0.18,
-   3
-  ],
-  [
-   "cork",
-   0,
-   0.42
-  ],
-  [
-   "tock",
-   0,
-   1.42,
-   392
-  ],
-  [
-   "tock",
-   0,
-   1.75,
-   440
-  ],
   [
    "cork",
    1,
@@ -343,33 +344,66 @@
    1.24
   ],
   [
+   "cricket",
+   5,
+   1.45,
+   1
+  ],
+  [
+   "rustle",
+   0,
+   0.12,
+   3
+  ],
+  [
+   "pop",
+   0,
+   0.36
+  ],
+  [
+   "cork",
+   0,
+   1.32
+  ],
+  [
+   "cork",
+   0,
+   1.62
+  ],
+  [
+   "cork",
+   0,
+   1.87
+  ],
+  [
+   "tock",
+   0,
+   1.82,
+   330
+  ],
+  [
+   "tock",
+   0,
+   2.12,
+   392
+  ],
+  [
    "run",
    15,
    0.18,
    20,
-   0.095,
+   0.11,
    50
   ],
   [
    "up",
    15,
-   1.95
+   2.3
   ],
   [
    "whoosh",
    15,
-   2.1
-  ],
-  [
-   "cork",
-   0,
-   1.72
-  ],
-  [
-   "cricket",
-   5,
-   1.45,
-   1
+   2.62
   ]
  ],
  "duck": 0.72

@@ -39,3 +39,6 @@ Also needs ffmpeg, Chrome or Chromium, and the Poppins font.
 - Tactile sounds in ep.json `sfx`: `tock` (add a pitch), `run` (rising tocks: count, spacing, start note), `squish`, `cork`. Time them to the action.
 - `yell(text,t,start,y)` draws a stretched shout with waving letters. In ep.json, `swoop` (seconds) and `mel` (melody) make the matching sound, `muffle` muffles a line, and `duck` (0 to 1) lowers effects under speech.
 - More `sfx`: `rumble`, `crash`, `drum` (each with a length), `buzz`, `ding`, `rustle`, `cricket`.
+- Mimi rig: `mimi(x,y,size,g,mood,{look:[x,y],tilt,hop,sq})`. Moods are in `POSE` in engine.js: point, wow, think, shrug, cheer, proud, scared, lean, secret, wave, tube. She eases between them, so change mood with the action and give her something to look at.
+- Voice acting: every line in ep.json needs an `act`: normal, excited, deadpan, curious, secret, worried or proud. Contrast between neighbouring lines matters more than any single one.
+- `const PAN={2:'left',5:'up'}` in scenes.js turns on whip-pan transitions into those scenes.
