@@ -39,7 +39,7 @@ def take(L):
     z=min(c[:5],key=lambda z:z[0]-z[4]*1.3);L['_F']=Fl;L['_tp']=1;L['_mos']=z[4];return z[2],z[3],z[1]
 def act(L):
     """Directed line ("mood" in ep.json). Same performance recorded several ways, most natural take kept. See kit/actor.py"""
-    import actor,hashlib,pickle;b=None;ck=W+'/take_'+hashlib.md5((json.dumps({q:v for q,v in L.items() if q not in('gap','s','cap','vol','cut')},sort_keys=True)+str(actor.MOOD[L['mood']])+'v3').encode()).hexdigest()[:10]
+    import actor,hashlib,pickle;b=None;ck=W+'/take_'+hashlib.md5((json.dumps({q:v for q,v in L.items() if q not in('gap','s','cap','vol','cut')},sort_keys=True)+str(actor.MOOD[L['mood']])+('v4' if any(q in L['t'] for q in ('than a','not a','did not')) else 'v3')).encode()).hexdigest()[:10]
     if os.path.exists(ck):b=pickle.load(open(ck,'rb'));L['mixes']=[]
     for mx in L.get('mixes',[None,['af_bella',1],['af_nicole',.5]]):
         for sp in (.97,1.04):

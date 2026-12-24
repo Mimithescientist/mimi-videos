@@ -47,10 +47,11 @@ function snow(g,n=40){for(let i=0;i<n;i++){const y=((i*149+g*(90+i%5*30))%900);e
 function opening(t,g){lab(g,{clock:t>.95?6:t>.75?3:0,f1:t>.55?6:0,f2:t>.35?6:t>.2?3:0});
  const bite=Math.floor(t*7);IT(330,1330,1.75,()=>bitten(Math.min(6,1+bite),252,170,sandwich,1));for(let i=0;i<7;i++)crumbs(t,i*.14,470-i*24,1290,8);
  shrew(700-Math.min(1,t/.9)*190,1330,1.12,g,{flip:0,chew:1,full:1,open:1,rot:0});}
+function tears(X,Y,t,n=4){for(let i=0;i<n;i++)for(const d of[-1,1]){const q=(t*1.5+i/n+(d>0?.12:0))%1;x.save();x.globalAlpha=cl((1-q)*3);drop(X+d*(95+q*150),Y-60-Math.sin(q*3.14)*90+q*150,1.15);x.restore()}}
 const sc=[
  // 0 — cold open, already a disaster
- (t,g)=>{cam(1.03+t*.035,480,1250,Math.sin(t*50)*5,Math.cos(t*43)*4);lab(g,{clock:t>1.05?6:t>.85?3:0,f1:t>.7?6:t>.55?3:0,f2:t>.4?6:t>.25?3:0});IT(300,1390,1.7,()=>bitten(Math.min(6,1+Math.floor(t*6)),252,170,sandwich,1));
-  shrew(lerp(560,360,ease(P(t,0,1.1))),1385,1.15,g,{flip:1,chew:1,full:1,open:1});for(let i=0;i<9;i++)crumbs(t,i*.13-.1,440-i*20,1370,8);mimi(845,1400,.86,g,'scared',{look:[-1,.1],hop:-Math.abs(Math.sin(t*16))*22})},
+ (t,g)=>{cam(1.03+t*.035,480,1250,Math.sin(t*50)*5,Math.cos(t*43)*4);lab(g,{clock:t>1.9?6:t>1.65?3:0,f1:t>1.35?6:t>1.1?3:0,f2:t>.7?6:t>.45?3:0});IT(300,1390,1.7,()=>bitten(Math.min(6,1+Math.floor(t*2.7)),252,170,sandwich,1));
+  shrew(lerp(560,340,ease(P(t,0,2.1))),1385,1.15,g,{flip:1,chew:1,full:1,open:1});for(let i=0;i<17;i++)crumbs(t,i*.13-.1,440-i*20,1370,8);const no=t<.95?Math.sin(t*19):0;mimi(845,1400,.86,g,t<.95?'wow':'scared',{look:[-1,.1],tilt:no*.25,hop:-Math.abs(Math.sin(t*16))*22});if(t>.02)tears(845,1400,g,3)},
  // 1 — who is this guy
  (t,g)=>{bg('#ff9d4d','#e8437f',0);burst(540,1080,g,'rgba(255,255,255,.14)');const yr=1938+Math.min(88,Math.round(ease(P(t,1.0,2.4))*88));
   pop(P(t,.05,.35),430,1010,()=>{x.save();x.translate(430,1010);x.rotate(-.05+Math.sin(t*2)*.012);rr(-330,-330,660,690,14,'#fff7e6');rr(-296,-296,592,96,6,INK,0);T('NEW ANIMAL!',0,-246,72,W);x.save();x.beginPath();x.rect(-296,-180,592,330);x.clip();x.fillStyle='#bfe3ff';x.fillRect(-296,-180,592,330);shrewF(0,30,1.05,g,{big:1});x.restore();x.beginPath();x.rect(-296,-180,592,330);st(8);for(let i=0;i<4;i++)rr(-296,176+i*42,i==3?380:592,20,8,'#d8cdb8',0);x.restore()});
@@ -71,13 +72,13 @@ const sc=[
   mimi(780,980,.78,g,t<b-.3?'lean':'wow',{look:[-1,1],tilt:-.05});
   pop(P(t,.1),200,1040,()=>{limb([200,1140,200,1120,200,1090,200,1060],16,'#b98a5a');rr(80,960,240,100,14,'#ffe6b0');T('BUGS ONLY',200,1012,38,INK)})},
  // 4 — ten years of checking
- (t,g)=>{bg('#4a3ab0','#1a1550',g);burst(540,1000,g,'rgba(255,255,255,.05)');const q=ease(P(t,.15,1.55)),yr=2012+Math.floor(q*14),b=q;
+ (t,g)=>{bg('#4a3ab0','#1a1550',g);burst(540,1000,g,'rgba(255,255,255,.05)');const q=ease(P(t,.15,1.85)),yr=2012+Math.floor(q*14),b=q;
   for(let i=0;i<14;i++){const s=.2+i*.1,e=t-s;if(e>0&&e<1)x.save(),x.translate(300+e*520,1010-e*330+e*e*900),x.rotate(e*5),rr(-100,-110,200,220,12,W),T(String(2012+i),0,10,70,INK),x.restore()}
   x.save();x.translate(300,1040);rr(-170,-190,340,380,22,W);rr(-170,-190,340,90,22,RED);T(String(yr),0,40,128,INK);x.restore();
   for(let i=0;i<2;i++)shrew(300+(i?0:0),1330,.8,g,{chew:1,full:1});
   // Mimi waits. A beard happens.
-  mimi(770,1230,1.05,g,q<.99?'think':'cheer',{look:[-.6,0]});const by=1230+40+(MS?-MS.env*7:0),bl=b*320;if(b>.08){x.save();x.translate(770,by);x.rotate(Math.sin(t*4)*.03);x.beginPath();x.moveTo(-92,-8);x.quadraticCurveTo(-120,bl*.6,-40,bl*.85);x.quadraticCurveTo(-10,bl*1.04,0,bl);x.quadraticCurveTo(20,bl*1.06,46,bl*.84);x.quadraticCurveTo(120,bl*.55,92,-8);x.quadraticCurveTo(40,26,0,22);x.quadraticCurveTo(-40,26,-92,-8);x.closePath();x.fillStyle='#f4f6ff';x.fill();x.lineJoin='round';st(8);for(const X of[-44,0,44]){x.beginPath();x.moveTo(X,44);x.quadraticCurveTo(X*.9,bl*.5,X*.4,bl*.8);st(5,'#c3cae6')}x.restore();if(t<3)limb([750,by+2,762,by+12,778,by+12,790,by+2],5,'#8d2350')}
-  if(t>1.75)pop(P(t,1.75,.2),320,820,()=>{x.save();x.translate(320,820);x.rotate(-.12);rr(-215,-70,430,140,20,'#2fbf71');T('IT’S NEW!',0,4,84);x.restore()});confetti2(t-1.75,320,830)},
+  mimi(770,1230,1.05,g,q<.99?'think':'cheer',{look:[-.6,0]});const by=1230+40+(MS?-MS.env*7:0),bl=b*320;if(b>.08){x.save();x.translate(770,by);x.rotate(Math.sin(t*4)*.03);x.beginPath();x.moveTo(-92,-8);x.quadraticCurveTo(-120,bl*.6,-40,bl*.85);x.quadraticCurveTo(-10,bl*1.04,0,bl);x.quadraticCurveTo(20,bl*1.06,46,bl*.84);x.quadraticCurveTo(120,bl*.55,92,-8);x.quadraticCurveTo(40,26,0,22);x.quadraticCurveTo(-40,26,-92,-8);x.closePath();x.fillStyle='#f4f6ff';x.fill();x.lineJoin='round';st(8);for(const X of[-44,0,44]){x.beginPath();x.moveTo(X,44);x.quadraticCurveTo(X*.9,bl*.5,X*.4,bl*.8);st(5,'#c3cae6')}x.restore();if(t<4)limb([750,by+2,762,by+12,778,by+12,790,by+2],5,'#8d2350')}
+  if(t>2.05)pop(P(t,2.05,.2),320,820,()=>{x.save();x.translate(320,820);x.rotate(-.12);rr(-215,-70,430,140,20,'#2fbf71');T('IT’S NEW!',0,4,84);x.restore()});confetti2(t-2.05,320,830)},
  // 5 — everything goes
  (t,g)=>{const n=C[7]-S[5],a=C[8]-S[5],b=C[9]-S[5],w=C[10]-S[5],fell=w+.42,sh_=t>fell?Math.exp(-(t-fell)*5)*26:0;cam(1,540,960,Math.sin(t*70)*sh_,Math.cos(t*80)*sh_);
   const by=s=>Math.max(0,Math.min(6,Math.floor((t-s)*11)));lab(g,{clock:by(n+.1),f1:by(n+.55),f2:by(n+.85),plant:by(n+1.2),shelf:by(n+1.5)});
@@ -85,7 +86,7 @@ const sc=[
   // table + sandwich
   if(by(a+.75)<6)IT(300,1430,1,()=>bitten(by(a+.6),460,120,()=>{rr(-215,-70,430,36,12,'#c98146');for(const X of[-180,150])rr(X,-34,32,100,8,'#a86632')},1));if(by(a)<6)IT(300,1290,1,()=>bitten(by(a),252,170,sandwich,-1));
   const sit=t<w,dr=t<w?0:Math.pow(cl((t-w)/.42),2);if(by(b)<6)IT(790,1400,1.05,()=>bitten(by(b),180,300,chair,-1));
-  const my=sit?1250:lerp(1250,1440,dr)+hop(t,fell)*.4;x.save();x.translate(800,my);x.rotate(sit?0:dr*.12);mimi(0,0,.9,g,t<n-.1?'shrug':t<a?'wow':t<w?'scared':t<fell+.9?'wow':'proud',{look:[t<a?-.6:-1,t<a?-.6:.2],sq:t>fell&&t<fell+.25?-.22*Math.sin((t-fell)/.25*Math.PI):0});x.restore();
+  const my=sit?1250:lerp(1250,1440,dr)+hop(t,fell)*.4;x.save();x.translate(800,my);x.rotate(sit?0:dr*.12);mimi(0,0,.9,g,t<n-.1?'shrug':t<a?'wow':t<w?'scared':t<fell+.9?'wow':'proud',{look:[t<a?-.6:-1,t<a?-.6:.2],sq:t>fell&&t<fell+.25?-.22*Math.sin((t-fell)/.25*Math.PI):0});if(t>a&&t<fell)tears(0,0,g,4);x.restore();
   if(t>n-.4&&t<w+1.4){shrew(X,Y,.62,g,{flip:Bn[1]<A[1]?1:0,run:u>0&&u<1,chew:1,full:1,open:1});if(u>0&&u<1)for(let q=1;q<5;q++){x.beginPath();x.moveTo(lerp(X,A[1],q*.16),lerp(Y,A[2],q*.16)-20+q*9);x.lineTo(lerp(X,A[1],q*.16+.12),lerp(Y,A[2],q*.16+.12)-20+q*9);st(7,'rgba(255,255,255,.6)')}}
   for(const [s,X0,Y0,c] of[[n+.15,880,640,W],[n+.35,880,640,W],[n+.65,130,700,'#3aa0ff'],[n+.95,285,700,'#ff6f91'],[n+1.3,430,720,'#4fb860'],[n+1.6,300,810,'#c98146'],[a+.15,300,1270,'#e8b36b'],[a+.4,300,1270,'#6cc66a'],[a+.8,300,1390,'#c98146'],[b+.15,790,1330,'#8a5cff'],[b+.4,790,1330,'#a47bff']])crumbs(t,s,X0,Y0,10,c);
   if(t>fell)for(let i=0;i<6;i++){const z=P(t,fell,.6);el(800+(i-2.5)*62*(1+z),1590-z*30,40*(1-z)+2,30*(1-z)+2,'rgba(255,240,215,.85)',0)}
@@ -105,9 +106,9 @@ const sc=[
   mimi(880,1440,.7,g,t>b?'shrug':'point',{look:[-1,-.2]})},
  // 8 — he found the camera. The bites reveal the opening shot.
  (t,g)=>{const w=C[14]-S[8],L=S[9]-S[8],s0=L-.92;const big=ease(P(t,.35,s0-.3));bg('#5a63c9','#2a2468',0);burst(540,1000,g,'rgba(255,255,255,.06)');shrewF(540,1060+big*60,.9+big*2.1,g,{big:1,open:t>s0-.25?.55+.45*Math.sin((t-s0)*24):0});
-  if(t<s0+.1)mimi(860,1480+big*300,.74,g,'scared',{look:[-1,-1]});
+  if(t<s0+.1){mimi(860,1480+big*300,.74,g,t<1?'lean':'wow',{look:[-1,-1],tilt:t>.5?Math.sin(t*20)*.2:0});if(t>.6)tears(860,1480+big*300,g,3)}
   if(t>s0){const n=Math.floor((t-s0)/.8*15)+1,B=[[1040,300],[60,1700],[980,1500],[90,260],[540,1820],[1000,900],[60,980],[560,140],[800,520],[260,1380],[820,1240],[260,620],[560,980],[430,1500],[640,700]];x.save();x.beginPath();for(let i=0;i<Math.min(n,15);i++){const [X,Y]=B[i],r=(t-s0)>.8?1600:300;for(let j=0;j<7;j++){const a=j*.898+i;x.moveTo(X+Math.cos(a)*r*.62+r*.42,Y+Math.sin(a)*r*.62);x.arc(X+Math.cos(a)*r*.62,Y+Math.sin(a)*r*.62,r*.42,0,6.283)}x.moveTo(X+r*.7,Y);x.arc(X,Y,r*.7,0,6.283)}x.clip();const sv=MS;MS=null;sc[0](0,g-S[9]);MS=sv;x.restore()}}];
 const hop=(t,...S)=>-S.reduce((a,s)=>a+Math.sin(cl((t-s)/.34)*Math.PI)*78,0);
 function confetti2(t,cx,cy,n=26,v=900){if(t<0||t>1.6)return;for(let i=0;i<n;i++){const a=i*2.399,s=v*(.45+((i*37)%50)/90);x.save();x.translate(cx+Math.cos(a)*s*t,cy+Math.sin(a)*s*t+900*t*t);x.rotate(t*9+i);x.globalAlpha=cl(1.6-t);x.fillStyle=[YEL,'#ff9ac1','#7cf0c4','#fff','#3aa0ff'][i%5];x.fillRect(-13,-8,26,16);x.restore()}}
 // the snack counter climbs through the whole video
-function OVER(t,i,lt){const K=[[0,1],[1.4,19],[14.7,88],[16.6,97],[20.8,240],[22.8,241],[25.4,512],[30.3,733],[32.1,998],[33,999]];let j=0;while(j<K.length-2&&t>=K[j+1][0])j++;const n=Math.round(lerp(K[j][1],K[j+1][1],cl((t-K[j][0])/(K[j+1][0]-K[j][0])))),end=S[9]-t;if(end>.5)count(n)}
+function OVER(t,i,lt){const K=[[0,1],[2.1,19],[15.4,88],[17.5,97],[21.5,240],[23.9,241],[26.3,512],[30.5,733],[32.8,998],[33.4,999]];let j=0;while(j<K.length-2&&t>=K[j+1][0])j++;const n=Math.round(lerp(K[j][1],K[j+1][1],cl((t-K[j][0])/(K[j+1][0]-K[j][0])))),end=S[9]-t;if(end>.5)count(n)}

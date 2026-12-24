@@ -17,41 +17,120 @@
  "lines": [
   {
    "s": 0,
-   "t": "He's eating everything!",
-   "act": "excited",
-   "gap": 0.25
+   "t": "Hey, hey, hey! He's eating everything!",
+   "mood": "panic",
+   "w": {
+    "hey#0": [
+     1,
+     1
+    ],
+    "hey#2": [
+     2.5,
+     1.3
+    ],
+    "eating": [
+     2,
+     1.15
+    ],
+    "everything": [
+     4,
+     1.35,
+     0.25
+    ]
+   },
+   "gap": 0.2
   },
   {
    "s": 1,
-   "t": "This is the first new land mammal found in America in eighty-eight years.",
-   "cap": "This is the first new land mammal found in America in 88 years.",
-   "act": "proud",
-   "gap": 0.3
+   "t": "This is the first new land mammal found in America in eighty-eight years!",
+   "cap": "This is the first new land mammal found in America in 88 years!",
+   "mood": "gleeful",
+   "speed": 1.02,
+   "w": {
+    "first": [
+     2.5,
+     1.2
+    ],
+    "new": [
+     2,
+     1.2
+    ],
+    "eighty-eight": [
+     4,
+     1.35,
+     0.2
+    ]
+   },
+   "gap": 0.25
   },
   {
    "s": 2,
    "t": "And he weighs less than a nickel.",
-   "act": "secret",
-   "gap": 0.55
+   "mood": "awe",
+   "speed": 1.12,
+   "w": {
+    "less": [
+     2.5,
+     1.2
+    ],
+    "nickel": [
+     3,
+     1.35
+    ]
+   },
+   "gap": 0.5
   },
   {
    "s": 3,
    "t": "In twenty twelve, a scientist checked her bug trap.",
    "cap": "In 2012, a scientist checked her bug trap.",
-   "act": "normal",
+   "mood": "story",
+   "w": {
+    "scientist": [
+     2,
+     1.1
+    ],
+    "bug": [
+     2.5,
+     1.25
+    ]
+   },
    "gap": 0.35
   },
   {
    "s": 3,
    "t": "That is not a bug.",
-   "act": "deadpan",
-   "gap": 0.45
+   "mood": "flat",
+   "speed": 1.02,
+   "w": {
+    "not": [
+     3.5,
+     1.6,
+     0.1
+    ]
+   },
+   "gap": 0.4
   },
   {
    "s": 4,
    "t": "It took more than ten years to prove he was new!",
-   "act": "excited",
-   "gap": 0.4
+   "mood": "shocked",
+   "w": {
+    "ten": [
+     3.5,
+     1.35,
+     0.2
+    ],
+    "years": [
+     2,
+     1.45
+    ],
+    "new": [
+     1.5,
+     1.25
+    ]
+   },
+   "gap": 0.35
   },
   {
    "s": 5,
@@ -60,10 +139,24 @@
     "But I have a problem.",
     "He almost never stops eating."
    ],
-   "n": 2,
-   "at": 0.42,
-   "act": "worried",
-   "gap": 0.3
+   "cut": 4,
+   "mood": "nervous",
+   "w": {
+    "problem": [
+     2.5,
+     1.2
+    ],
+    "never": [
+     3.5,
+     1.35,
+     0.15
+    ],
+    "eating": [
+     -1,
+     1.2
+    ]
+   },
+   "gap": 0.25
   },
   {
    "s": 5,
@@ -72,17 +165,32 @@
     "Not my sandwich!",
     "Not my chair!"
    ],
-   "n": 2,
-   "at": 0.55,
-   "act": "excited",
-   "gap": 0.15
+   "cut": 2,
+   "mood": "panic",
+   "w": {
+    "sandwich": [
+     3.5,
+     1.3,
+     0.2
+    ],
+    "chair": [
+     4,
+     1.55,
+     0.3
+    ],
+    "not#0": [
+     2,
+     1.15,
+     0.15
+    ]
+   },
+   "gap": 0.08
   },
   {
    "s": 5,
    "t": "Waah!",
-   "swoop": 0.95,
-   "speed": 0.85,
-   "mel": [
+   "mood": "normal",
+   "curve": [
     [
      0,
      0.12,
@@ -92,21 +200,34 @@
      1
     ],
     [
-     420,
-     560,
-     520,
-     430,
-     360,
-     240
+     330,
+     415,
+     395,
+     330,
+     280,
+     190
     ]
    ],
-   "gap": 1.15
+   "speed": 0.5,
+   "vol": 1,
+   "gap": 1.1
   },
   {
    "s": 6,
    "t": "He doesn't even stop for winter.",
-   "act": "deadpan",
-   "gap": 0.7
+   "mood": "dazed",
+   "speed": 1.18,
+   "w": {
+    "even": [
+     2.5,
+     1.3
+    ],
+    "winter": [
+     1.5,
+     1.25
+    ]
+   },
+   "gap": 0.6
   },
   {
    "s": 7,
@@ -115,16 +236,49 @@
     "His name comes from a word that means tiny.",
     "His stomach did not get the message."
    ],
-   "n": 2,
-   "at": 0.55,
-   "act": "deadpan",
-   "gap": 0.45
+   "cut": 8,
+   "mood": "flat",
+   "speed": 1.08,
+   "w": {
+    "tiny": [
+     4,
+     1.4
+    ],
+    "stomach": [
+     2.5,
+     1.15
+    ],
+    "not": [
+     3,
+     1.4,
+     0.1
+    ]
+   },
+   "gap": 0.4
   },
   {
    "s": 8,
-   "t": "Wait. Not the camera!",
-   "act": "worried",
-   "fix": false,
+   "t": "Wait. Wait, wait! Not the camera!",
+   "mood": "panic",
+   "w": {
+    "wait#0": [
+     -1,
+     1.1
+    ],
+    "wait#2": [
+     2,
+     1.2
+    ],
+    "not": [
+     2,
+     1.1
+    ],
+    "camera": [
+     4,
+     1.4,
+     0.3
+    ]
+   },
    "gap": 1.0
   }
  ],
@@ -208,7 +362,7 @@
   [
    "tada",
    5,
-   1.63
+   1.93
   ],
   [
    "skitter",
@@ -344,13 +498,19 @@
   [
    "rumble",
    14,
-   0.25,
+   0.8,
    1.1
   ],
   [
    "crunch",
    14,
-   1.38,
+   1.94,
+   6
+  ],
+  [
+   "crunch",
+   0,
+   1.1,
    6
   ]
  ]

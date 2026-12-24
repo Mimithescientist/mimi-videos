@@ -38,10 +38,32 @@ def warp(v,d0,d1):
         a,b=int(a)*2,int(b)*2;s=v[p:p+a];p+=a
         if b:out.append(s if a==b else np.interp((np.arange(b)+.5)/b*a-.5,np.arange(a),s))
     return np.concatenate(out)
+def words_split(ph,t,lang):
+    """The phonemizer glues some small words together ("than a"). Cut them apart so every written word has its own sounds."""
+    from difflib import SequenceMatcher as SM;from itertools import combinations
+    bare=lambda q:''.join(c for c in q if c not in 'ˈˌ.,!?…;:');W=t.split();P=ph.split();k=len(W)-len(P)
+    if k<=0:return ' '.join(P)
+    ind=['ɐ' if w.lower()=='a' else bare(K.tokenizer.phonemize(w,lang)).strip() for w in W];best=None
+    for M_ in combinations(range(len(P)),k):  # which spoken chunks hold two written words
+        j=0;z=0
+        for i,p in enumerate(P):
+            q=ind[j]+(ind[j+1] if i in M_ else '');j+=2 if i in M_ else 1;z+=SM(None,bare(p),q).ratio()
+        if best is None or z>best[0]:best=(z,M_)
+    out=[];j=0
+    for i,p in enumerate(P):
+        if i in best[1]:
+            c=len(p);n=len(ind[j+1])
+            while n>0 and c>1:
+                c-=1
+                if p[c] not in 'ˈˌ.,!?…;:':n-=1
+            if p[c-1] in 'ˈˌ':c-=1
+            out+=[p[:c],p[c:]];j+=2
+        else:out.append(p);j+=1
+    return ' '.join(out)
 def perform(t,mood='normal',words={},pause={},voice='af_heart',speed=1,styl=0,curve=None,mix=None,lang='en-us'):
     """Returns audio, sample rate, [(word, start, end)]"""
     md=dict(MOOD[mood]) if isinstance(mood,str) else dict(mood);V=K.get_voice_style(voice)
-    ph=K.tokenizer.phonemize(t,lang).replace('ʌvðə','ʌv ðə').replace('ɪnðə','ɪn ðə').replace('ʌvɐ','ʌv ɐ');ph=''.join(c for c in ph if K.tokenizer.tokenize(c));tk=K.tokenizer.tokenize(ph);assert len(tk)==len(ph)
+    ph=words_split(K.tokenizer.phonemize(t,lang),t,lang);ph=''.join(c for c in ph if K.tokenizer.tokenize(c));tk=K.tokenizer.tokenize(ph);assert len(tk)==len(ph)
     n=int(np.clip(len(tk)+styl,0,509));sty=np.array(V[n],dtype=np.float32).reshape(1,256)
     if mix:sty[:,128:]=(1-mix[1])*sty[:,128:]+mix[1]*np.array(K.get_voice_style(mix[0])[n]).reshape(1,256)[:,128:]
     ids=np.array([[0,*tk,0]],dtype=np.int64);sp=np.array([speed*md.get('tempo',1)],np.float32)
