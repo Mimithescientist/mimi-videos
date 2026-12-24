@@ -9,6 +9,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | 003 | Immortal jellyfish | "This animal has a..." | 30 s | Draft, held back | Awe, relatable school joke |
 | 004 | Flamingo pink | Myth-busting | 28 s | Draft, held back | "You've been lied to" hook |
 | 005 | New shrew species (news) | Disaster in the first second | 33 s | Draft, waiting for approval | Trouble from the start, running counter, word-by-word captions, loop. Compare watch time with 001 |
+| 006 | Computer chip (big story) | Broke something expensive | 37 s | Draft for Tue Dec 29, 6 PM, waiting for approval | Big story explained through a disaster, running cost counter, tape-snap loop. Compare skip rate and shares with 001 and 005 |
 
 ## Learned so far
 Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice that sounds less robotic (voice 1A).
@@ -24,4 +25,4 @@ Formats to try: "animals that build better than you" cutaway series (beaver lodg
 001 octopus, about 2 hours after posting (Dec 23): 163 views, 128 viewers, 38.2% skip rate, 11 s average watch time on a 35 s video, 0 follows. Early guess: the big moment came too late (12 s) and the explaining before it was slow.
 
 ## Topics used
-octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew
+octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip
