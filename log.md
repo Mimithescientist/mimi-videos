@@ -25,6 +25,8 @@ Voice direction (Dec 23, night): Landen asked for more emotion. New method: `kit
 
 Don't repeat the big "Waaah!" yell (Landen, Dec 23: used too often). At most 1 in 4 videos. Rotate the big moment instead: silent hover then a quiet "Oh no" and a drop (used in 005 v4); a scream heard from far away; total silence and a stare at the camera; frozen frame with Mimi explaining; a scream that gets cut off; a tiny whisper during chaos.
 
+Length (Landen, Dec 23): longer videos are fine, as a test of how well we hold attention. Try 50 to 60 s on the next big story (AI and electricity), with a new problem or surprise about every 8 to 10 s and no padding. Write down what happens at each second, then match drops in the Instagram retention graph to those moments. Compare videos at the same second (for example, percent still watching at 10 s and 30 s), not only by average percent watched, because longer videos score lower on that.
+
 ## Results
 001 octopus, about 2 hours after posting (Dec 23): 163 views, 128 viewers, 38.2% skip rate, 11 s average watch time on a 35 s video, 0 follows. Early guess: the big moment came too late (12 s) and the explaining before it was slow.
 
