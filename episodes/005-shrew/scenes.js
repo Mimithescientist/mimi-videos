@@ -1,4 +1,4 @@
-const CAPS={y:360,skip:[10]};const PAN={2:'left',3:'up',4:'left',5:'left',7:'left'};
+const CAPS={y:360,skip:[]};const PAN={2:'left',3:'up',4:'left',5:'left',7:'left'};
 const fade=(t,s,d=.3)=>P(t,s,d);
 // ---------- the shrew ----------
 // side view, facing right. run: 0..1 leg speed, chew: munching, eat: cheeks full
@@ -80,17 +80,16 @@ const sc=[
   mimi(770,1230,1.05,g,q<.99?'think':'cheer',{look:[-.6,0]});const by=1230+40+(MS?-MS.env*7:0),bl=b*320;if(b>.08){x.save();x.translate(770,by);x.rotate(Math.sin(t*4)*.03);x.beginPath();x.moveTo(-92,-8);x.quadraticCurveTo(-120,bl*.6,-40,bl*.85);x.quadraticCurveTo(-10,bl*1.04,0,bl);x.quadraticCurveTo(20,bl*1.06,46,bl*.84);x.quadraticCurveTo(120,bl*.55,92,-8);x.quadraticCurveTo(40,26,0,22);x.quadraticCurveTo(-40,26,-92,-8);x.closePath();x.fillStyle='#f4f6ff';x.fill();x.lineJoin='round';st(8);for(const X of[-44,0,44]){x.beginPath();x.moveTo(X,44);x.quadraticCurveTo(X*.9,bl*.5,X*.4,bl*.8);st(5,'#c3cae6')}x.restore();if(t<4)limb([750,by+2,762,by+12,778,by+12,790,by+2],5,'#8d2350')}
   if(t>2.05)pop(P(t,2.05,.2),320,820,()=>{x.save();x.translate(320,820);x.rotate(-.12);rr(-215,-70,430,140,20,'#2fbf71');T('IT’S NEW!',0,4,84);x.restore()});confetti2(t-2.05,320,830)},
  // 5 — everything goes
- (t,g)=>{const n=C[7]-S[5],a=C[8]-S[5],b=C[9]-S[5],w=C[10]-S[5],fell=w+.42,sh_=t>fell?Math.exp(-(t-fell)*5)*26:0;cam(1,540,960,Math.sin(t*70)*sh_,Math.cos(t*80)*sh_);
+ (t,g)=>{const n=C[7]-S[5],a=C[8]-S[5],b=C[9]-S[5],w=C[10]-S[5],d=w+CD[10]+.12,fell=d+.42,sh_=t>fell?Math.exp(-(t-fell)*5)*26:0;cam(1+sh_*.0022,540,960,Math.sin(t*70)*sh_,Math.cos(t*80)*sh_);
   const by=s=>Math.max(0,Math.min(6,Math.floor((t-s)*11)));lab(g,{clock:by(n+.1),f1:by(n+.55),f2:by(n+.85),plant:by(n+1.2),shelf:by(n+1.5)});
-  const T1=[[n-.2,1250,1200],[n+.05,880,650],[n+.5,150,720],[n+.8,300,720],[n+1.15,440,730],[n+1.45,330,820],[a+.05,300,1260],[a+.75,520,1420],[b+.15,740,1400],[b+.6,820,1420],[w+.6,380,1440]];let i=0;while(i<T1.length-1&&t>=T1[i+1][0])i++;const A=T1[i],Bn=T1[Math.min(i+1,T1.length-1)],u=ease(cl((t-Bn[0]+.2)/.2)),X=lerp(A[1],Bn[1],u),Y=lerp(A[2],Bn[2],u);
+  const T1=[[n-.2,1250,1200],[n+.05,880,650],[n+.5,150,720],[n+.8,300,720],[n+1.15,440,730],[n+1.45,330,820],[a+.05,300,1260],[a+.75,520,1420],[b+.15,740,1400],[b+.45,860,1440],[b+.72,330,1450]];let i=0;while(i<T1.length-1&&t>=T1[i+1][0])i++;const A=T1[i],Bn=T1[Math.min(i+1,T1.length-1)],u=ease(cl((t-Bn[0]+.2)/.2)),X=lerp(A[1],Bn[1],u),Y=lerp(A[2],Bn[2],u);
   // table + sandwich
   if(by(a+.75)<6)IT(300,1430,1,()=>bitten(by(a+.6),460,120,()=>{rr(-215,-70,430,36,12,'#c98146');for(const X of[-180,150])rr(X,-34,32,100,8,'#a86632')},1));if(by(a)<6)IT(300,1290,1,()=>bitten(by(a),252,170,sandwich,-1));
-  const sit=t<w,dr=t<w?0:Math.pow(cl((t-w)/.42),2);if(by(b)<6)IT(790,1400,1.05,()=>bitten(by(b),180,300,chair,-1));
-  const my=sit?1250:lerp(1250,1440,dr)+hop(t,fell)*.4;x.save();x.translate(800,my);x.rotate(sit?0:dr*.12);mimi(0,0,.9,g,t<n-.1?'shrug':t<a?'wow':t<w?'scared':t<fell+.9?'wow':'proud',{look:[t<a?-.6:-1,t<a?-.6:.2],sq:t>fell&&t<fell+.25?-.22*Math.sin((t-fell)/.25*Math.PI):0});if(t>a&&t<fell)tears(0,0,g,4);x.restore();
-  if(t>n-.4&&t<w+1.4){shrew(X,Y,.62,g,{flip:Bn[1]<A[1]?1:0,run:u>0&&u<1,chew:1,full:1,open:1});if(u>0&&u<1)for(let q=1;q<5;q++){x.beginPath();x.moveTo(lerp(X,A[1],q*.16),lerp(Y,A[2],q*.16)-20+q*9);x.lineTo(lerp(X,A[1],q*.16+.12),lerp(Y,A[2],q*.16+.12)-20+q*9);st(7,'rgba(255,255,255,.6)')}}
+  const sit=t<d,dr=t<d?0:Math.pow(cl((t-d)/.42),2);if(by(b)<6)IT(800,1300,1.62,()=>bitten(by(b),180,300,chair,-1));
+  if(t>b&&t<fell+.3)el(800,1640,lerp(110,190,dr),lerp(15,28,dr),'rgba(80,40,20,.28)',0);const my=sit?1085+(t>w?Math.sin((t-w)*9)*5:0):lerp(1085,1440,dr)+hop(t,fell)*.4;x.save();x.translate(800,my);x.rotate(sit?0:dr*.12);mimi(0,0,.9,g,t<n-.1?'shrug':t<a?'wow':t<w-.05?'scared':t<d?'':t<fell+.9?'wow':'proud',{look:t>w-.05&&t<d?[0,t>w+CD[10]*.5?0:1]:[t<a?-.6:-1,t<a?-.6:.2],sq:t>fell&&t<fell+.25?-.22*Math.sin((t-fell)/.25*Math.PI):0});if(t>a&&t<w-.1)tears(0,0,g,4);x.restore();
+  if(t>n-.4&&t<d+1.4){shrew(X,Y,.62,g,{flip:Bn[1]<A[1]?1:0,run:u>0&&u<1,chew:1,full:1,open:1});if(u>0&&u<1)for(let q=1;q<5;q++){x.beginPath();x.moveTo(lerp(X,A[1],q*.16),lerp(Y,A[2],q*.16)-20+q*9);x.lineTo(lerp(X,A[1],q*.16+.12),lerp(Y,A[2],q*.16+.12)-20+q*9);st(7,'rgba(255,255,255,.6)')}}
   for(const [s,X0,Y0,c] of[[n+.15,880,640,W],[n+.35,880,640,W],[n+.65,130,700,'#3aa0ff'],[n+.95,285,700,'#ff6f91'],[n+1.3,430,720,'#4fb860'],[n+1.6,300,810,'#c98146'],[a+.15,300,1270,'#e8b36b'],[a+.4,300,1270,'#6cc66a'],[a+.8,300,1390,'#c98146'],[b+.15,790,1330,'#8a5cff'],[b+.4,790,1330,'#a47bff']])crumbs(t,s,X0,Y0,10,c);
   if(t>fell)for(let i=0;i<6;i++){const z=P(t,fell,.6);el(800+(i-2.5)*62*(1+z),1590-z*30,40*(1-z)+2,30*(1-z)+2,'rgba(255,240,215,.85)',0)}
-  if(t>w&&t<w+1.05)yell('WAAAAH!',t,w,390,140,9,4);
   if(t>fell+.95){bub(P(t,fell+.95,.18),'*burp*',330,1240,230,g)}},
  // 6 — winter, cut in half
  (t,g)=>{const G=x.createLinearGradient(0,0,0,1050);G.addColorStop(0,'#2a3a7a');G.addColorStop(1,'#9fc3ee');x.fillStyle=G;x.fillRect(0,0,1080,1920);snow(g,60);for(const [X,k] of[[120,1],[960,.85],[610,.6]]){x.save();x.translate(X,1040);x.scale(k,k);for(let i=0;i<3;i++){x.beginPath();x.moveTo(-120+i*24,-i*100);x.lineTo(0,-170-i*100);x.lineTo(120-i*24,-i*100);x.closePath();x.fillStyle='#2f7d5a';x.fill();x.lineJoin='round';st(8);x.beginPath();x.moveTo(-44+i*4,-108-i*100);x.lineTo(0,-170-i*100);x.lineTo(44-i*4,-108-i*100);x.closePath();x.fillStyle=W;x.fill()}x.restore()}
@@ -111,4 +110,4 @@ const sc=[
 const hop=(t,...S)=>-S.reduce((a,s)=>a+Math.sin(cl((t-s)/.34)*Math.PI)*78,0);
 function confetti2(t,cx,cy,n=26,v=900){if(t<0||t>1.6)return;for(let i=0;i<n;i++){const a=i*2.399,s=v*(.45+((i*37)%50)/90);x.save();x.translate(cx+Math.cos(a)*s*t,cy+Math.sin(a)*s*t+900*t*t);x.rotate(t*9+i);x.globalAlpha=cl(1.6-t);x.fillStyle=[YEL,'#ff9ac1','#7cf0c4','#fff','#3aa0ff'][i%5];x.fillRect(-13,-8,26,16);x.restore()}}
 // the snack counter climbs through the whole video
-function OVER(t,i,lt){const K=[[0,1],[2.1,19],[15.4,88],[17.5,97],[21.5,240],[23.9,241],[26.3,512],[30.5,733],[32.8,998],[33.4,999]];let j=0;while(j<K.length-2&&t>=K[j+1][0])j++;const n=Math.round(lerp(K[j][1],K[j+1][1],cl((t-K[j][0])/(K[j+1][0]-K[j][0])))),end=S[9]-t;if(end>.5)count(n)}
+function OVER(t,i,lt){const K=[[0,1],[2.1,19],[15.4,88],[17.5,97],[21.2,240],[S[6]+.2,241],[S[7]+.3,512],[S[8]+.1,733],[S[9]-.6,998],[S[9],999]];let j=0;while(j<K.length-2&&t>=K[j+1][0])j++;const n=Math.round(lerp(K[j][1],K[j+1][1],cl((t-K[j][0])/(K[j+1][0]-K[j][0])))),end=S[9]-t;if(end>.5)count(n)}

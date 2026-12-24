@@ -8,7 +8,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | 002 | Wombat cubes (v5) | Mystery in a bush, blunt claim | 36 s | Draft, waiting for approval | Story gags that act out each fact, avalanche moment, seamless loop. Compare retention with 001 |
 | 003 | Immortal jellyfish | "This animal has a..." | 30 s | Draft, held back | Awe, relatable school joke |
 | 004 | Flamingo pink | Myth-busting | 28 s | Draft, held back | "You've been lied to" hook |
-| 005 | New shrew species (news) | Disaster in the first second | 33 s | v3 (directed acting) draft for Tue Dec 29, 6 PM | Trouble from the start, running counter, word-by-word captions, loop. Compare watch time with 001 |
+| 005 | New shrew species (news) | Disaster in the first second | 33 s | v4 (directed acting, no yell) draft for Tue Dec 29, 6 PM | Trouble from the start, running counter, word-by-word captions, loop. Compare watch time with 001 |
 | 006 | Computer chip (big story) | Broke something expensive | 40 s (v2) | Sat Dec 26, 11 AM (approved) | Big story explained through a disaster, running cost counter, tape-snap loop. Compare skip rate and shares with 001 and 005 |
 
 ## Learned so far
@@ -22,6 +22,8 @@ Direction from Dec 23, evening: keep Mimi's regular voice (not the squeakier kit
 Formats to try: "animals that build better than you" cutaway series (beaver lodge first), computer chip explainer.
 
 Voice direction (Dec 23, night): Landen asked for more emotion. New method: `kit/actor.py` directs pitch, length and loudness per word before the sound is made (ep.json line fields `mood`, `w`, `cut`, `speed`, `curve`). Example: `episodes/006-chip`. Landen's verdict: "insanely good". Use it for every new video. Moods should change from line to line, faces should match (tears, sweat). Acting makes lines longer, so write shorter scripts.
+
+Don't repeat the big "Waaah!" yell (Landen, Dec 23: used too often). At most 1 in 4 videos. Rotate the big moment instead: silent hover then a quiet "Oh no" and a drop (used in 005 v4); a scream heard from far away; total silence and a stare at the camera; frozen frame with Mimi explaining; a scream that gets cut off; a tiny whisper during chaos.
 
 ## Results
 001 octopus, about 2 hours after posting (Dec 23): 163 views, 128 viewers, 38.2% skip rate, 11 s average watch time on a 35 s video, 0 follows. Early guess: the big moment came too late (12 s) and the explaining before it was slow.
