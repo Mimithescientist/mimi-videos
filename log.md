@@ -9,7 +9,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | 003 | Immortal jellyfish | "This animal has a..." | 30 s | Draft, held back | Awe, relatable school joke |
 | 004 | Flamingo pink | Myth-busting | 28 s | Draft, held back | "You've been lied to" hook |
 | 005 | New shrew species (news) | Disaster in the first second | 33 s | v4 (directed acting, no yell) draft for Tue Dec 29, 6 PM | Trouble from the start, running counter, word-by-word captions, loop. Compare watch time with 001 |
-| 006 | Computer chip (big story) | Broke something expensive | 40 s (v2) | Sat Dec 26, 11 AM (approved) | Big story explained through a disaster, running cost counter, tape-snap loop. Compare skip rate and shares with 001 and 005 |
+| 006 | Computer chip (big story) | Broke something expensive | 40 s (v3, faraway scream) | Thu Dec 24, 11 AM (approved) | Big story explained through a disaster, running cost counter, tape-snap loop. Compare skip rate and shares with 001 and 005 |
 
 ## Learned so far
 Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice that sounds less robotic (voice 1A).
