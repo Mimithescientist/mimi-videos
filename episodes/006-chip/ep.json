@@ -12,34 +12,98 @@
  "lines": [
   {
    "s": 0,
-   "t": "I just broke a thirty thousand dollar computer chip!",
-   "cap": "I just broke a $30,000 computer chip!",
-   "act": "worried",
-   "gap": 0.25
+   "t": "No, no, no! I just broke a thirty thousand dollar computer chip!",
+   "cap": "No, no, no! I just broke a $30,000 computer chip!",
+   "mood": "panic",
+   "w": {
+    "no#0": [
+     1,
+     1
+    ],
+    "no#2": [
+     3,
+     1.35
+    ],
+    "broke": [
+     3.5,
+     1.3,
+     0.2
+    ],
+    "thirty": [
+     2.5,
+     1.1,
+     0.1
+    ],
+    "chip": [
+     1.5,
+     1.25
+    ]
+   },
+   "gap": 0.2
   },
   {
    "s": 1,
-   "t": "It's okay. I'll just make a new one.",
-   "act": "proud",
-   "gap": 0.25
-  },
-  {
-   "s": 2,
-   "t": "Step one. Two hundred and eight billion tiny switches.",
-   "cap": [
-    "Step one:",
-    "208 billion tiny switches."
-   ],
-   "n": 2,
-   "at": 0.22,
-   "act": "deadpan",
+   "t": "It's fine! I'll just make a new one.",
+   "mood": "nervous",
+   "w": {
+    "fine": [
+     4,
+     1.4,
+     0.1
+    ],
+    "just": [
+     1.5,
+     1.25
+    ],
+    "new": [
+     2.5,
+     1.2
+    ]
+   },
    "gap": 0.2
   },
   {
    "s": 2,
+   "t": "Step one. Two hundred and eight billion tiny switches!",
+   "cap": [
+    "Step one:",
+    "208 billion tiny switches!"
+   ],
+   "cut": 1,
+   "mood": "shocked",
+   "w": {
+    "step": [
+     -1,
+     1
+    ],
+    "billion": [
+     4.5,
+     1.5,
+     0.3
+    ],
+    "tiny": [
+     2,
+     1.2
+    ]
+   },
+   "gap": 0.12
+  },
+  {
+   "s": 2,
    "t": "With parts about as small as a virus!",
-   "act": "worried",
-   "gap": 0.25
+   "mood": "nervous",
+   "w": {
+    "small": [
+     2,
+     1.25
+    ],
+    "virus": [
+     3.5,
+     1.3,
+     0.2
+    ]
+   },
+   "gap": 0.18
   },
   {
    "s": 3,
@@ -48,10 +112,25 @@
     "To draw that small, you need a special light.",
     "The kind from outer space."
    ],
-   "n": 2,
-   "at": 0.6,
-   "act": "curious",
-   "gap": 0.2
+   "cut": 8,
+   "mood": "awe",
+   "speed": 1.15,
+   "w": {
+    "special": [
+     3,
+     1.3,
+     0.1
+    ],
+    "outer": [
+     3,
+     1.35
+    ],
+    "space": [
+     1,
+     1.25
+    ]
+   },
+   "gap": 0.15
   },
   {
    "s": 4,
@@ -60,48 +139,102 @@
     "So you blast melted tin with a laser.",
     "50,000 times a second!"
    ],
-   "n": 2,
-   "at": 0.52,
-   "act": "excited",
-   "gap": 0.1
+   "cut": 7,
+   "mood": "gleeful",
+   "w": {
+    "blast": [
+     3.5,
+     1.35,
+     0.3
+    ],
+    "laser": [
+     2.5,
+     1.25
+    ],
+    "fifty": [
+     2.5,
+     1.1
+    ],
+    "thousand": [
+     3,
+     1.3,
+     0.2
+    ],
+    "second": [
+     1,
+     1.2
+    ]
+   },
+   "gap": 0.06
   },
   {
    "s": 4,
    "t": "Waah!",
-   "swoop": 1.05,
-   "speed": 0.85,
-   "mel": [
+   "mood": "normal",
+   "curve": [
     [
      0,
      0.12,
-     0.35,
+     0.4,
      0.6,
      0.8,
      1
     ],
     [
-     400,
-     540,
-     470,
-     560,
-     470,
-     280
+     250,
+     350,
+     410,
+     365,
+     390,
+     215
     ]
    ],
-   "gap": 0.3
+   "speed": 0.55,
+   "vol": 1,
+   "gap": 0.2
   },
   {
    "s": 5,
-   "t": "It gets hotter than the surface of the sun.",
-   "act": "deadpan",
-   "gap": 0.25
+   "t": "Ouch. It gets hotter than the surface of the sun.",
+   "mood": "dazed",
+   "speed": 1.2,
+   "w": {
+    "hotter": [
+     2.5,
+     1.25
+    ],
+    "sun": [
+     1,
+     1.35
+    ],
+    "ouch": [
+     2.5,
+     1.4
+    ]
+   },
+   "gap": 0.2
   },
   {
    "s": 5,
-   "t": "And the machine costs two hundred and fifty million dollars.",
-   "cap": "And the machine costs $250 million.",
-   "act": "worried",
-   "gap": 0.3
+   "t": "And the machine costs two hundred and fifty million dollars!",
+   "cap": "And the machine costs $250 million!",
+   "mood": "shocked",
+   "w": {
+    "costs": [
+     0.5,
+     1.25
+    ],
+    "million": [
+     4.5,
+     1.6,
+     0.3
+    ],
+    "dollars": [
+     2,
+     1.15
+    ]
+   },
+   "gap": 0.22
   },
   {
    "s": 6,
@@ -110,21 +243,64 @@
     "Only one company sells it.",
     "And one company in Taiwan makes most of the best chips."
    ],
-   "n": 2,
-   "at": 0.32,
-   "act": "normal",
-   "gap": 0.25
+   "cut": 4,
+   "mood": "story",
+   "w": {
+    "one#0": [
+     4,
+     1.4,
+     0.2
+    ],
+    "taiwan": [
+     2.5,
+     1.2
+    ],
+    "most": [
+     2.5,
+     1.25
+    ],
+    "best": [
+     1.5,
+     1.1
+    ]
+   },
+   "gap": 0.2
   },
   {
    "s": 7,
-   "t": "That's why the whole world cares about this tiny square.",
-   "act": "proud",
+   "t": "So that's why the whole world cares about this tiny square.",
+   "mood": "awe",
+   "speed": 1.15,
+   "w": {
+    "that's": [
+     3,
+     1.35
+    ],
+    "whole": [
+     2.5,
+     1.35
+    ],
+    "tiny": [
+     2.5,
+     1.3
+    ]
+   },
    "gap": 0.3
   },
   {
    "s": 8,
-   "t": "Anyway, I'm just going to tape it.",
-   "act": "deadpan",
+   "t": "Anyway. I'm just gonna tape it.",
+   "mood": "flat",
+   "w": {
+    "anyway": [
+     1.5,
+     1.25
+    ],
+    "tape": [
+     1,
+     1.2
+    ]
+   },
    "gap": 0.95
   }
  ],
@@ -392,8 +568,23 @@
   [
    "rumble",
    15,
-   1.95,
+   2.1,
    0.7
+  ],
+  [
+   "cork",
+   7,
+   2.18
+  ],
+  [
+   "plop",
+   7,
+   2.7
+  ],
+  [
+   "boing",
+   11,
+   1.55
   ]
  ]
 }

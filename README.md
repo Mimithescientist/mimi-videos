@@ -45,3 +45,6 @@ Also needs ffmpeg, Chrome or Chromium, and the Poppins font.
 - `const PAN={2:'left',5:'up'}` in scenes.js turns on whip-pan transitions into those scenes.
 - Captions: `const CAPS={y:360,skip:[cue]}` in scenes.js. Use `cap` in ep.json when the caption should differ from the spoken text (numbers).
 - `OVER(t,i,lt)` in scenes.js draws on top of every scene, for example a running counter. `bitten(n,w,h,draw)` takes bites out of a drawing. More `sfx`: `crunch` (count) and `skitter` (length).
+
+## Acting (use this for new episodes)
+Give a line `"mood"` (panic, nervous, gleeful, awe, shocked, flat, dazed, curious, proud, story) and direct key words with `"w": {"million": [4.5, 1.6, 0.3]}` = semitones up, how much longer, extra loudness. `word#1` means the second time a word appears. `"cut": 7` starts a new caption cue after word 7 (counting from 0). `"curve"` draws a shout's melody. Needs `pip install onnx`. The first run builds two model files in `~/.mimi`.
