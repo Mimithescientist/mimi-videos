@@ -33,7 +33,8 @@ Also needs ffmpeg, Chrome or Chromium, and the Poppins font.
 - Never ask people to follow. Audience is about 12 to 18, so keep it age-appropriate.
 - Check every fact against at least two reliable sources. Say "scientists think" when it isn't settled.
 - Original characters only. Mimi stays cute and kid-friendly in look, voice and tone.
-- Mimi's voice is voice "1A" in `kit/voice.py`: recorded slower and resampled, no resynthesis. `voice.py` takes a few minutes per episode, so run it in the background if needed.
+- Mimi's voice (`kit/voice.py`): one pure voice recorded at normal speed, lifted 3.4 semitones, almost no processing. Every line is recorded several ways and the most natural take is kept, scored with DNSMOS (`pip install speechmos librosa`). Do not bring back voice blends, slow recording or heavy EQ: they measured as more robotic.
+- Write related sentences as ONE line in ep.json (`"n":2`, `"cap":[first,second]`) so she says them in one breath. Avoid lots of isolated two-word lines.
 - Extra `sfx`: `beeps` (until cue N) and `flat` for a heart monitor.
 - Loop option: end on a line that leads into the first one, match the last frame to the first, and set `"loop": true` in ep.json.
 - Tactile sounds in ep.json `sfx`: `tock` (add a pitch), `run` (rising tocks: count, spacing, start note), `squish`, `cork`. Time them to the action.

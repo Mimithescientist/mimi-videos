@@ -55,25 +55,25 @@
   },
   {
    "s": 5,
-   "t": "But I have a problem.",
+   "t": "But I have a problem. He almost never stops eating.",
+   "cap": [
+    "But I have a problem.",
+    "He almost never stops eating."
+   ],
+   "n": 2,
+   "at": 0.42,
    "act": "worried",
-   "gap": 0.25
-  },
-  {
-   "s": 5,
-   "t": "He almost never stops eating.",
-   "act": "deadpan",
    "gap": 0.3
   },
   {
    "s": 5,
-   "t": "Not my sandwich!",
-   "act": "excited",
-   "gap": 0.25
-  },
-  {
-   "s": 5,
-   "t": "Not my chair!",
+   "t": "Not my sandwich! Not my chair!",
+   "cap": [
+    "Not my sandwich!",
+    "Not my chair!"
+   ],
+   "n": 2,
+   "at": 0.55,
    "act": "excited",
    "gap": 0.15
   },
@@ -110,13 +110,13 @@
   },
   {
    "s": 7,
-   "t": "His name comes from a word that means tiny.",
-   "act": "normal",
-   "gap": 0.3
-  },
-  {
-   "s": 7,
-   "t": "His stomach did not get the message.",
+   "t": "His name comes from a word that means tiny. His stomach did not get the message.",
+   "cap": [
+    "His name comes from a word that means tiny.",
+    "His stomach did not get the message."
+   ],
+   "n": 2,
+   "at": 0.55,
    "act": "deadpan",
    "gap": 0.45
   },
