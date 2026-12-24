@@ -1,0 +1,357 @@
+{
+ "title": "New shrew",
+ "bpm": 132,
+ "prog": 0,
+ "key": 2,
+ "seed": 21,
+ "music": 0.17,
+ "fx": 0.8,
+ "duck": 0.72,
+ "loop": true,
+ "mystery": 0,
+ "mute": [
+  10,
+  1.15,
+  6
+ ],
+ "lines": [
+  {
+   "s": 0,
+   "t": "He's eating everything!",
+   "act": "excited",
+   "gap": 0.25
+  },
+  {
+   "s": 1,
+   "t": "This is the first new land mammal found in America in eighty-eight years.",
+   "cap": "This is the first new land mammal found in America in 88 years.",
+   "act": "proud",
+   "gap": 0.3
+  },
+  {
+   "s": 2,
+   "t": "And he weighs less than a nickel.",
+   "act": "secret",
+   "gap": 0.55
+  },
+  {
+   "s": 3,
+   "t": "In twenty twelve, a scientist checked her bug trap.",
+   "cap": "In 2012, a scientist checked her bug trap.",
+   "act": "normal",
+   "gap": 0.35
+  },
+  {
+   "s": 3,
+   "t": "That is not a bug.",
+   "act": "deadpan",
+   "gap": 0.45
+  },
+  {
+   "s": 4,
+   "t": "It took more than ten years to prove he was new!",
+   "act": "excited",
+   "gap": 0.4
+  },
+  {
+   "s": 5,
+   "t": "But I have a problem.",
+   "act": "worried",
+   "gap": 0.25
+  },
+  {
+   "s": 5,
+   "t": "He almost never stops eating.",
+   "act": "deadpan",
+   "gap": 0.3
+  },
+  {
+   "s": 5,
+   "t": "Not my sandwich!",
+   "act": "excited",
+   "gap": 0.25
+  },
+  {
+   "s": 5,
+   "t": "Not my chair!",
+   "act": "excited",
+   "gap": 0.15
+  },
+  {
+   "s": 5,
+   "t": "Waah!",
+   "swoop": 0.95,
+   "speed": 0.85,
+   "mel": [
+    [
+     0,
+     0.12,
+     0.35,
+     0.6,
+     0.8,
+     1
+    ],
+    [
+     420,
+     560,
+     520,
+     430,
+     360,
+     240
+    ]
+   ],
+   "gap": 1.15
+  },
+  {
+   "s": 6,
+   "t": "He doesn't even stop for winter.",
+   "act": "deadpan",
+   "gap": 0.7
+  },
+  {
+   "s": 7,
+   "t": "His name comes from a word that means tiny.",
+   "act": "normal",
+   "gap": 0.3
+  },
+  {
+   "s": 7,
+   "t": "His stomach did not get the message.",
+   "act": "deadpan",
+   "gap": 0.45
+  },
+  {
+   "s": 8,
+   "t": "Wait. Not the camera!",
+   "act": "worried",
+   "fix": false,
+   "gap": 1.0
+  }
+ ],
+ "sfx": [
+  [
+   "crunch",
+   0,
+   -0.18,
+   9
+  ],
+  [
+   "pop",
+   1,
+   -0.05
+  ],
+  [
+   "run",
+   1,
+   0.88,
+   12,
+   0.2,
+   52
+  ],
+  [
+   "ding",
+   1,
+   3.3
+  ],
+  [
+   "tock",
+   2,
+   0.78,
+   120
+  ],
+  [
+   "boing",
+   2,
+   0.8
+  ],
+  [
+   "up",
+   2,
+   0.84
+  ],
+  [
+   "crunch",
+   3,
+   0.4
+  ],
+  [
+   "crunch",
+   3,
+   0.72
+  ],
+  [
+   "crunch",
+   3,
+   1.04
+  ],
+  [
+   "crunch",
+   3,
+   1.36
+  ],
+  [
+   "whoosh",
+   4,
+   -0.2
+  ],
+  [
+   "boing",
+   4,
+   0.05
+  ],
+  [
+   "skitter",
+   5,
+   0.1,
+   1.45
+  ],
+  [
+   "tada",
+   5,
+   1.63
+  ],
+  [
+   "skitter",
+   7,
+   -0.1,
+   0.3
+  ],
+  [
+   "crunch",
+   7,
+   0.1,
+   2
+  ],
+  [
+   "crunch",
+   7,
+   0.55,
+   2
+  ],
+  [
+   "crunch",
+   7,
+   0.85,
+   2
+  ],
+  [
+   "crunch",
+   7,
+   1.2,
+   2
+  ],
+  [
+   "crunch",
+   7,
+   1.55,
+   2
+  ],
+  [
+   "crunch",
+   8,
+   0.02,
+   4
+  ],
+  [
+   "crunch",
+   8,
+   0.68,
+   3
+  ],
+  [
+   "crunch",
+   9,
+   0.02,
+   4
+  ],
+  [
+   "down",
+   10,
+   0
+  ],
+  [
+   "tock",
+   10,
+   0.42,
+   110
+  ],
+  [
+   "squish",
+   10,
+   1.36
+  ],
+  [
+   "skitter",
+   11,
+   -0.05,
+   2.3
+  ],
+  [
+   "crunch",
+   11,
+   0.25
+  ],
+  [
+   "crunch",
+   11,
+   0.62
+  ],
+  [
+   "crunch",
+   11,
+   1.0
+  ],
+  [
+   "crunch",
+   11,
+   1.38
+  ],
+  [
+   "crunch",
+   11,
+   1.75
+  ],
+  [
+   "pop",
+   12,
+   0
+  ],
+  [
+   "boing",
+   13,
+   0.15
+  ],
+  [
+   "crunch",
+   13,
+   0.3
+  ],
+  [
+   "crunch",
+   13,
+   0.6
+  ],
+  [
+   "crunch",
+   13,
+   0.9
+  ],
+  [
+   "crunch",
+   13,
+   1.2
+  ],
+  [
+   "rumble",
+   14,
+   0.25,
+   1.1
+  ],
+  [
+   "crunch",
+   14,
+   1.38,
+   6
+  ]
+ ]
+}

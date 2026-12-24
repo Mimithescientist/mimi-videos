@@ -8,6 +8,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | 002 | Wombat cubes (v5) | Mystery in a bush, blunt claim | 36 s | Draft, waiting for approval | Story gags that act out each fact, avalanche moment, seamless loop. Compare retention with 001 |
 | 003 | Immortal jellyfish | "This animal has a..." | 30 s | Draft, held back | Awe, relatable school joke |
 | 004 | Flamingo pink | Myth-busting | 28 s | Draft, held back | "You've been lied to" hook |
+| 005 | New shrew species (news) | Disaster in the first second | 33 s | Draft, waiting for approval | Trouble from the start, running counter, word-by-word captions, loop. Compare watch time with 001 |
 
 ## Learned so far
 Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice that sounds less robotic (voice 1A).
@@ -16,9 +17,11 @@ Landen especially liked the octopus "Wheeee!" (big physical moment, stretched so
 Landen asked for quality over quantity and a long polish pass (Dec 23). Wombat v4 polish checklist to reuse:
 1. Hook is a small mystery, not a label. 2. Each fact is acted out as a gag. 3. One big physical moment with `yell()` lettering, then silence and a small joke. 4. Real settings (dusk, night, hillside), not only plain backgrounds. 5. Sounds timed to the action, with `duck` so words stay clear. 6. Mimi reacts (`hop`). 7. Check frames across the whole video, the speech check and the loop seam.
 Feedback on wombat v4: he likes it, but the voicing needs work and the animation needs more effort. v5 added acted line readings, the new Mimi rig, a livelier wombat and whip-pans.
+Direction from Dec 23, evening: keep Mimi's regular voice (not the squeakier kitten versions). Put Mimi in trouble instead of having her explain. Each answer should cause a new problem. Tease the big moment in the first second and keep a counter or meter running. Word-by-word captions on every video. About 1 in 4 videos can be a recent discovery from a solid source, or a big story explained (how chips work, why AI uses so much electricity). No scandals or rumors about real people.
+Formats to try: "animals that build better than you" cutaway series (beaver lodge first), computer chip explainer.
 
 ## Results
-None yet.
+001 octopus, about 2 hours after posting (Dec 23): 163 views, 128 viewers, 38.2% skip rate, 11 s average watch time on a 35 s video, 0 follows. Early guess: the big moment came too late (12 s) and the explaining before it was slow.
 
 ## Topics used
-octopus, wombat, immortal jellyfish, flamingo
+octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew

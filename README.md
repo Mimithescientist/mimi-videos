@@ -42,3 +42,5 @@ Also needs ffmpeg, Chrome or Chromium, and the Poppins font.
 - Mimi rig: `mimi(x,y,size,g,mood,{look:[x,y],tilt,hop,sq})`. Moods are in `POSE` in engine.js: point, wow, think, shrug, cheer, proud, scared, lean, secret, wave, tube. She eases between them, so change mood with the action and give her something to look at.
 - Voice acting: every line in ep.json needs an `act`: normal, excited, deadpan, curious, secret, worried or proud. Contrast between neighbouring lines matters more than any single one.
 - `const PAN={2:'left',5:'up'}` in scenes.js turns on whip-pan transitions into those scenes.
+- Captions: `const CAPS={y:360,skip:[cue]}` in scenes.js. Use `cap` in ep.json when the caption should differ from the spoken text (numbers).
+- `OVER(t,i,lt)` in scenes.js draws on top of every scene, for example a running counter. `bitten(n,w,h,draw)` takes bites out of a drawing. More `sfx`: `crunch` (count) and `skitter` (length).

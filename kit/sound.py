@@ -58,6 +58,11 @@ for ev in E.get('sfx',[]):
         for c0 in range(ev[3] if len(ev)>3 else 2):
             for q in range(3):
                 n=np.arange(int(.035*R))/R;add(fx,t+c0*.42+q*.055,.13*np.sin(2*np.pi*4300*n)*np.sin(np.pi*n/.035))
+    if kind=='crunch':
+        for c0 in range(ev[3] if len(ev)>3 else 1):
+            n=np.arange(int(.13*R))/R;y=rng.normal(size=len(n))*(rng.random(len(n))>.86);y=np.convolve(y,np.ones(7)/7,'same');y/=abs(y).max()+1e-9;add(fx,t+c0*.14,.42*y*np.exp(-15*n)+.3*np.sin(2*np.pi*(260-60*n/.13)*n)*np.exp(-34*n))
+    if kind=='skitter':
+        for q in np.arange(0,ev[3],.047):tock(t+q,float(rng.uniform(900,1500)),.09)
     if kind=='run':[tock(t+i*ev[4],m(ev[5]+[0,2,4,7,9][i%5]+12*(i//5)),.42) for i in range(ev[3])]
     if kind=='pop':swp(t,420,1100,.09,.22)
     if kind=='plop':swp(t,520,150,.14,.4)
