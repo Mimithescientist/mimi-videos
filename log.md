@@ -30,5 +30,7 @@ Length (Landen, Dec 23): longer videos are fine, as a test of how well we hold a
 ## Results
 001 octopus, about 2 hours after posting (Dec 23): 163 views, 128 viewers, 38.2% skip rate, 11 s average watch time on a 35 s video, 0 follows. Early guess: the big moment came too late (12 s) and the explaining before it was slow.
 
+006 computer chip, about 9 hours after posting (Dec 24): 135 views, 105 viewers, 30.6% skip rate, 17 s average watch time on a 40 s video, 0% share rate, 0 follows. Views jumped between hours 3 and 5.5, then went flat. Compared with 001: fewer people skip and they stay longer (about 43% of the video, was about 31%), but nobody shares it. Two videos and about 100 viewers each, so treat this as a hint, not proof. Landen wants to change the approach.
+
 ## Topics used
 octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip
