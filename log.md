@@ -8,9 +8,9 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | 002 | Wombat cubes (v5) | Mystery in a bush, blunt claim | 36 s | Draft, waiting for approval | Story gags that act out each fact, avalanche moment, seamless loop. Compare retention with 001 |
 | 003 | Immortal jellyfish | "This animal has a..." | 30 s | Draft, held back | Awe, relatable school joke |
 | 004 | Flamingo pink | Myth-busting | 28 s | Draft, held back | "You've been lied to" hook |
-| 005 | New shrew species (news) | Disaster in the first second | 33 s | v4 (directed acting, no yell) draft for Tue Dec 29, 6 PM | Trouble from the start, running counter, word-by-word captions, loop. Compare watch time with 001 |
+| 005 | New shrew species (news) | Disaster in the first second | 33 s | v4 (directed acting, no yell) ON HOLD (Landen, Dec 24): do not schedule until he asks | Trouble from the start, running counter, word-by-word captions, loop. Compare watch time with 001 |
 | 006 | Computer chip (big story) | Broke something expensive | 40 s (v3, faraway scream) | Thu Dec 24, 11 AM (approved) | Big story explained through a disaster, running cost counter, tape-snap loop. Compare skip rate and shares with 001 and 005 |
-| 007 | What an all-nighter does to you | Lit room in a dark house, clock running | 60 s | Draft (v2, 63 s) for Sat Dec 26, 11 AM, waiting for approval | Guess-the-number hook, tease at 0:24, silence before the 40% reveal. First informative video in the realistic look: textures, real light, on-screen sources, Mimi on screen only at the start, middle and end. Compare retention at 10 s and 30 s with 006 |
+| 007 | What an all-nighter does to you | Lit room in a dark house, clock running | 60 s | v2, 63 s. Fri Dec 25, 12 PM (approved) | Guess-the-number hook, tease at 0:24, silence before the 40% reveal. First informative video in the realistic look: textures, real light, on-screen sources, Mimi on screen only at the start, middle and end. Compare retention at 10 s and 30 s with 006 |
 
 ## Learned so far
 Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice that sounds less robotic (voice 1A).
