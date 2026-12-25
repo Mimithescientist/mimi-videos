@@ -10,6 +10,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | 004 | Flamingo pink | Myth-busting | 28 s | Draft, held back | "You've been lied to" hook |
 | 005 | New shrew species (news) | Disaster in the first second | 33 s | v4 (directed acting, no yell) draft for Tue Dec 29, 6 PM | Trouble from the start, running counter, word-by-word captions, loop. Compare watch time with 001 |
 | 006 | Computer chip (big story) | Broke something expensive | 40 s (v3, faraway scream) | Thu Dec 24, 11 AM (approved) | Big story explained through a disaster, running cost counter, tape-snap loop. Compare skip rate and shares with 001 and 005 |
+| 007 | What an all-nighter does to you | Lit room in a dark house, clock running | 60 s | Draft for Sat Dec 26, 11 AM, waiting for approval | First informative video in the realistic look: textures, real light, on-screen sources, Mimi on screen only at the start, middle and end. Compare retention at 10 s and 30 s with 006 |
 
 ## Learned so far
 Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice that sounds less robotic (voice 1A).
@@ -27,10 +28,12 @@ Don't repeat the big "Waaah!" yell (Landen, Dec 23: used too often). At most 1 i
 
 Length (Landen, Dec 23): longer videos are fine, as a test of how well we hold attention. Try 50 to 60 s on the next big story (AI and electricity), with a new problem or surprise about every 8 to 10 s and no padding. Write down what happens at each second, then match drops in the Instagram retention graph to those moments. Compare videos at the same second (for example, percent still watching at 10 s and 30 s), not only by average percent watched, because longer videos score lower on that.
 
+New direction (Landen, Dec 24): truly informative videos, Mimi only as the mascot (about 10 to 15% of screen time), and a semi-realistic look (cutaway building, textures, warm light in the dark, slow camera pushes, one-word captions, small black labels). Use `kit/real.js` by adding `"look":"real"` to ep.json; `episodes/007-allnighter` is the template. Put sources on screen and say when a study is small.
+
 ## Results
 001 octopus, about 2 hours after posting (Dec 23): 163 views, 128 viewers, 38.2% skip rate, 11 s average watch time on a 35 s video, 0 follows. Early guess: the big moment came too late (12 s) and the explaining before it was slow.
 
 006 computer chip, about 9 hours after posting (Dec 24): 135 views, 105 viewers, 30.6% skip rate, 17 s average watch time on a 40 s video, 0% share rate, 0 follows. Views jumped between hours 3 and 5.5, then went flat. Compared with 001: fewer people skip and they stay longer (about 43% of the video, was about 31%), but nobody shares it. Two videos and about 100 viewers each, so treat this as a hint, not proof. Landen wants to change the approach.
 
 ## Topics used
-octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip
+octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip, all-nighter
