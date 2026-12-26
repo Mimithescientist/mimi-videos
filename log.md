@@ -11,7 +11,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | 005 | New shrew species (news) | Disaster in the first second | 33 s | v4 (directed acting, no yell) ON HOLD (Landen, Dec 24): do not schedule until he asks | Trouble from the start, running counter, word-by-word captions, loop. Compare watch time with 001 |
 | 006 | Computer chip (big story) | Broke something expensive | 40 s (v3, faraway scream) | Thu Dec 24, 11 AM (approved) | Big story explained through a disaster, running cost counter, tape-snap loop. Compare skip rate and shares with 001 and 005 |
 | 007 | What an all-nighter does to you | Lit room in a dark house, clock running | 60 s | v2, 63 s. Fri Dec 25, 12 PM (approved) | Guess-the-number hook, tease at 0:24, silence before the 40% reveal. First informative video in the realistic look: textures, real light, on-screen sources, Mimi on screen only at the start, middle and end. Compare retention at 10 s and 30 s with 006 |
-| 008 | Energy drink vs bedtime | Can bursts open, "Who wins?" within 2.8 s | 38 s (v2, refined voice) | Draft for Sun Dec 27, 12 PM, waiting for approval | Unknown outcome told as a match, false win at 0:23, twist at 0:24, ends by reaching for another can (loops). Compare viewers left at 5, 10 and 15 s with 007 |
+| 008 | Energy drink vs bedtime | Can bursts open, "Who wins?" within 2.8 s | 38 s (v2, refined voice) | Sat Dec 26, 10 AM (approved) | Unknown outcome told as a match, false win at 0:23, twist at 0:24, ends by reaching for another can (loops). Compare viewers left at 5, 10 and 15 s with 007 |
 
 ## Learned so far
 Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice that sounds less robotic (voice 1A).
