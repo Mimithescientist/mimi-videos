@@ -37,5 +37,8 @@ Engagement checklist: open on a big face or action, never a dark wide shot; ask 
 
 006 computer chip, about 9 hours after posting (Dec 24): 135 views, 105 viewers, 30.6% skip rate, 17 s average watch time on a 40 s video, 0% share rate, 0 follows. Views jumped between hours 3 and 5.5, then went flat. Compared with 001: fewer people skip and they stay longer (about 43% of the video, was about 31%), but nobody shares it. Two videos and about 100 viewers each, so treat this as a hint, not proof. Landen wants to change the approach.
 
+007 all-nighter, about 11 hours after posting (Dec 25, Christmas): 1,400 views, 1,134 viewers, 32.0% skip rate, 17 s average watch time on 63 s, 36 likes, 17 shares (1.5%), 2 saves, 1 comment, 2 follows. 89% of views from the Reels tab, 9% from Explore. Views went flat after about 2 hours. Still watching: 5 s 53%, 10 s 37%, 15 s 29%, 28 s 22%, 56 s (reveal) 18%, end about 15%. Almost all the loss is in the first 15 seconds; from 28 s on hardly anyone leaves. By Dec 25 on Metricool: 006 had 182 views, 0 shares; 001 had 200 views, 1 share.
+Next video: get to the first surprising picture by 2 s, keep the hook line under 2.5 s, no slow setup (Midnight and the meter lost people from 5 to 10 s), aim for 40 to 45 s. Keep the relatable topic, cutaway look, tease and reveal.
+
 ## Topics used
 octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip, all-nighter
