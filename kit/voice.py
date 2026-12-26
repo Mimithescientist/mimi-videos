@@ -37,17 +37,30 @@ def take(L):
     c.sort(key=lambda z:z[0])
     for z in c[:5]:z.append(natural(z[2],z[3],Fl))
     z=min(c[:5],key=lambda z:z[0]-z[4]*1.3);L['_F']=Fl;L['_tp']=1;L['_mos']=z[4];return z[2],z[3],z[1]
+_AR=None
+def heard(a,r,Fl,t):
+    """How much of the line a listener would catch, 0-1 (speech recognition on the lifted voice)."""
+    global _AR
+    import sherpa_onnx as so,re,difflib
+    if _AR is None:
+        d=os.path.expanduser('~/.mimi/asr/base.en-');_AR=so.OfflineRecognizer.from_whisper(encoder=d+'encoder.int8.onnx',decoder=d+'decoder.int8.onnx',tokens=d+'tokens.txt')
+    x,_=sf.read(W+'/q2.wav',dtype='float32');x=np.concatenate([np.zeros(4800,np.float32),x/abs(x).max()*.7,np.zeros(8000,np.float32)]);q=_AR.create_stream();q.accept_waveform(16000,x);_AR.decode_stream(q)
+    N={'5':'five','13':'thirteen','45':'forty five','10':'ten','11':'eleven','6':'six','2':'two','17':'seventeen','24':'twenty four','40':'forty','4':'four','30':'thirty'}
+    f=lambda z:re.sub(r'[^a-z ]','',re.sub(r'\d+',lambda m:N.get(m[0],m[0]),z.lower().replace('-',' ').replace('%',' percent')).replace('oclock','')).split()
+    return difflib.SequenceMatcher(None,f(t),f(q.result.text)).ratio()
 def act(L):
-    """Directed line ("mood" in ep.json). Same performance recorded several ways, most natural take kept. See kit/actor.py"""
-    import actor,hashlib,pickle;b=None;ck=W+'/take_'+hashlib.md5((json.dumps({q:v for q,v in L.items() if q not in('gap','lead','s','cap','vol','cut')},sort_keys=True)+str(actor.MOOD[L['mood']])+('v4' if any(q in L['t'] for q in ('than a','not a','did not')) else 'v3')).encode()).hexdigest()[:10]
+    """Directed line ("mood" in ep.json). Recorded many ways; the take that is clear AND most natural is kept. See kit/actor.py
+    "tone": change the mood for one line, e.g. {"end":2} lets a question rise. "speed" is relative to a relaxed narrator pace."""
+    import actor,hashlib,pickle;b=None;md={**actor.MOOD[L['mood']],**L.get('tone',{})};ck=W+'/take_'+hashlib.md5((json.dumps({q:v for q,v in L.items() if q not in('gap','lead','s','cap','vol','cut')},sort_keys=True)+str(md)+'v6').encode()).hexdigest()[:10]
     if os.path.exists(ck):b=pickle.load(open(ck,'rb'));L['mixes']=[]
-    for mx in L.get('mixes',[None,['af_bella',1],['af_nicole',.5]]):
-        for sp in (.97,1.04):
-            a,r,w=actor.perform(L['t'],L['mood'],L.get('w',{}),L.get('pz',{}),speed=sp*L.get('speed',1)*(1 if 'curve' in L else 1.22),mix=mx,curve=L.get('curve'));m=natural(a,r,F)
-            if b is None or m>b[0]:b=(m,a,r,w)
-    pickle.dump(b,open(ck,'wb'));L['_F']=F;L['_tp']=1;L['_mos']=b[0];md=actor.MOOD[L['mood']];L['vol']=L.get('vol',md.get('vol',.85))
+    for mx in L.get('mixes',[None,['af_bella',.5],['af_bella',1],['af_nicole',.5],['af_sarah',.5]]):
+        for sp in (.96,1,1.04):
+            a,r,w=actor.perform(L['t'],md,L.get('w',{}),L.get('pz',{}),speed=sp*L.get('speed',1)*(1 if 'curve' in L else 1.12),mix=mx,curve=L.get('curve'));m=natural(a,r,F);h=heard(a,r,F,L['t']) if 'curve' not in L else 1
+            z=m-2.2*(1-h)
+            if b is None or z>b[4]:b=(m,a,r,w,z,h)
+    pickle.dump(b,open(ck,'wb'));L['_F']=F;L['_tp']=1;L['_mos']=b[0];L['vol']=L.get('vol',md.get('vol',.85));print('   clear %.2f'%b[5],end=' ')
     if 'cut' in L:L['_cut']=(b[3][L['cut']][2],b[3][L['cut']+1][1])
-    return b[1],b[2],1
+    L['_w']=b[3];return b[1],b[2],1
 def split(a,r,at):
     h=r//100;e=np.array([np.sqrt((a[i:i+h]**2).mean()) for i in range(0,len(a)-h,h)]);q=e<e.max()*.045;L=[];s=None
     for i,z in enumerate(list(q)+[False]):
@@ -65,12 +78,17 @@ def swoop(L):
     mx,my=L.get('mel',[[0,.14,.42,.6,.78,1],[290,350,540,460,510,330]]);mel=np.interp(w,mx,my)*CRAT;mel=mel*(1+.022*np.sin(2*np.pi*6.2*w*L['swoop'])*np.clip(w*3,0,1))
     y=pw.synthesize(np.where(f[i0]>0,mel/F,0),sp[i0].copy(order='C'),ap[i0].copy(order='C'),r);y*=np.interp(np.arange(len(y))/len(y),[0,.01,.5,.85,1],[0,1,1,.8,0]);return y,r,1
 E=json.load(open(ep+'/ep.json'));t=.2;C=[];D=[];S=[0];last=0;full=np.zeros(R*90)
+WT=[]
 for L in E['lines']:
     a,r,end=swoop(L) if 'swoop' in L else act(L) if 'mood' in L else take(L);nz=np.where(abs(a)>.004)[0];z0=max(0,nz[0]-300);a=a[z0:nz[-1]+int(.09*r)];P=[(a,0)];pk=abs(a).max()
     if L.get('n',1)==2:
         s,i=split(a,r,L.get('at',.5));P=[(a[:s+int(.04*r)],max(0,(i-s)/r-.04)),(a[i:],0)]
     if '_cut' in L:
         i=int(L['_cut'][1]*r)-z0-int(.02*r);j=max(0,min(i,int(L['_cut'][0]*r)-z0));P=[(a[:i],0),(a[i:],0)]
+    for i in range(len(P)):  # exact time of every spoken word, for captions and drawing
+        o0=i and (len(a)-len(P[1][0]))/r;WT.append([])
+        if '_w' in L:
+            cut=L.get('cut',10**6);WT[-1]=[[w,round(max(0,x0-z0/r-o0),3)] for j,(w,x0,x1) in enumerate(L['_w']) if (j>cut)==(i==1)]
     if L['s']!=last:S.append(round(t-L.get('lead',.12),3));last=L['s']
     for i,(a,pause) in enumerate(P):
         sf.write(W+'/r.wav',a,r);FF=L.get('_F',F)
@@ -80,5 +98,6 @@ for L in E['lines']:
     print(f"{L['t'][:34]:36} end {end:.2f}  natural {L.get('_mos',0):.2f}");t+=L.get('gap',.3)
 S.append(round(t,3));T=[]
 for L in E['lines']:q=L.get('cap',L['t']);T+=q if isinstance(q,list) else [q]*L.get('n',1)
-json.dump(dict(C=C,D=D,S=S,T=T),open(W+'/t.json','w'));sf.write(W+'/voice.wav',full[:int(R*t)],R)
+WT=[[[w,round(c+x,3)] for w,x in q] for c,q in zip(C,WT)]
+json.dump(dict(C=C,D=D,S=S,T=T,WT=WT),open(W+'/t.json','w'));sf.write(W+'/voice.wav',full[:int(R*t)],R)
 print('cues',list(enumerate(C)));print('scenes',S)

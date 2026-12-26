@@ -5,7 +5,7 @@ ep,mode=sys.argv[1:3];W=ep+'/work';J=json.load(open(W+'/t.json'))
 open(W+'/page.html','w').write('<canvas id=c width=1080 height=1920></canvas><script>'+open('kit/engine.js').read()+(open('kit/real.js').read() if json.load(open(ep+'/ep.json')).get('look')=='real' else '')+(open('kit/house.js').read() if json.load(open(ep+'/ep.json')).get('set')=='house' else '')+open(ep+'/scenes.js').read()+'</script>')
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None,args=['--no-sandbox']);g=b.new_page();g.on('pageerror',lambda e:print('ERR',e))
-    g.goto('file://'+os.path.abspath(W+'/page.html'));g.evaluate("document.fonts.load('700 40px Poppins')");g.evaluate(f"ENV={open(W+'/env.json').read()};S={J['S']};C={J['C']};CD={J['D']};CT={json.dumps(J.get('T',[]))}")
+    g.goto('file://'+os.path.abspath(W+'/page.html'));g.evaluate("document.fonts.load('700 40px Poppins')");g.evaluate(f"ENV={open(W+'/env.json').read()};S={J['S']};C={J['C']};CD={J['D']};CT={json.dumps(J.get('T',[]))};WT={json.dumps(J.get('WT',[]))}")
     fr=lambda t:base64.b64decode(g.evaluate(f"(draw({t}),c.toDataURL('image/jpeg',.92))").split(',')[1])
     if mode=='still':
         T=sys.argv[3:]

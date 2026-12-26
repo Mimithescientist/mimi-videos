@@ -102,6 +102,8 @@ def perform(t,mood='normal',words={},pause={},voice='af_heart',speed=1,styl=0,cu
         h=np.exp(-.5*((x-c)/np.where(x<c,wd*.75,wd))**2);up+=q[0]*h
         if len(q)>2:e+=np.where(e>0,q[2]*np.exp(-.5*((x-c)/wd)**2)*3,0)
     vi=np.where(vo)[0];w=np.clip((x-vi[0])/(vi[-1]-vi[0]),0,1);u=u+up+md.get('rise',0)*(w-.35)+md.get('end',0)*np.clip((w-.66)/.34,0,1)
+    u-=1.1*w-.45  # a real voice drifts down as the breath runs out
+    dr=np.interp(x,np.arange(0,N+40,26),np.random.default_rng(len(t)*7+N).normal(0,.28,len(np.arange(0,N+40,26))));u=u+dr  # and is never perfectly even
     wb=md.get('wob',0);u+=wb*np.sin(2*np.pi*6.5*x/80)*(.6+.4*np.sin(x*.05))
     f2=med*2**(np.clip(u,-9,12)/12)
     if curve is not None:f2=np.interp(w,*curve)*(1+.018*np.sin(2*np.pi*6*x/80)*np.clip(w*3,0,1))
