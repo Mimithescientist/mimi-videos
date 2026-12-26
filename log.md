@@ -45,5 +45,8 @@ Voice refinement (Dec 26): narrator pace about 2.5 to 3.5 words per second, neve
 007 all-nighter, about 11 hours after posting (Dec 25, Christmas): 1,400 views, 1,134 viewers, 32.0% skip rate, 17 s average watch time on 63 s, 36 likes, 17 shares (1.5%), 2 saves, 1 comment, 2 follows. 89% of views from the Reels tab, 9% from Explore. Views went flat after about 2 hours. Still watching: 5 s 53%, 10 s 37%, 15 s 29%, 28 s 22%, 56 s (reveal) 18%, end about 15%. Almost all the loss is in the first 15 seconds; from 28 s on hardly anyone leaves. By Dec 25 on Metricool: 006 had 182 views, 0 shares; 001 had 200 views, 1 share.
 Next video: get to the first surprising picture by 2 s, keep the hook line under 2.5 s, no slow setup (Midnight and the meter lost people from 5 to 10 s), aim for 40 to 45 s. Keep the relatable topic, cutaway look, tease and reveal.
 
+008 energy drink, about 7 hours after posting (Dec 26): 1,218 views and still climbing, 863 viewers, 34.2% skip rate, 16 s average watch time on 38 s (about 42% of the video, 007 was 27%), 21 likes, 0 shares, 2 reposts, 1 save, 0 comments, 0 follows. Still watching: 5 s 56%, 10 s 48%, 15 s 42%, 20 s 38%, 28 s 35%, end 28% (007: 53, 37, 29, about 25, 22, about 15).
+Reading: the unknown outcome and faster pace held people much better after 5 s. Sharing did not follow. 007 talked to "you", 008 talked about "he", so test next: same match or suspense structure, but starring "you", on something people tease friends about. The first 5 s still lose about 44%.
+
 ## Topics used
 octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip, all-nighter, energy drinks
