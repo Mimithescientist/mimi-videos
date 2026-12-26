@@ -11,6 +11,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | 005 | New shrew species (news) | Disaster in the first second | 33 s | v4 (directed acting, no yell) ON HOLD (Landen, Dec 24): do not schedule until he asks | Trouble from the start, running counter, word-by-word captions, loop. Compare watch time with 001 |
 | 006 | Computer chip (big story) | Broke something expensive | 40 s (v3, faraway scream) | Thu Dec 24, 11 AM (approved) | Big story explained through a disaster, running cost counter, tape-snap loop. Compare skip rate and shares with 001 and 005 |
 | 007 | What an all-nighter does to you | Lit room in a dark house, clock running | 60 s | v2, 63 s. Fri Dec 25, 12 PM (approved) | Guess-the-number hook, tease at 0:24, silence before the 40% reveal. First informative video in the realistic look: textures, real light, on-screen sources, Mimi on screen only at the start, middle and end. Compare retention at 10 s and 30 s with 006 |
+| 008 | Energy drink vs bedtime | Can bursts open, "Who wins?" within 2.8 s | 36 s | Draft for Sun Dec 27, 12 PM, waiting for approval | Unknown outcome told as a match, false win at 0:23, twist at 0:24, ends by reaching for another can (loops). Compare viewers left at 5, 10 and 15 s with 007 |
 
 ## Learned so far
 Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice that sounds less robotic (voice 1A).
@@ -32,6 +33,8 @@ New direction (Landen, Dec 24): truly informative videos, Mimi only as the masco
 
 Engagement checklist: open on a big face or action, never a dark wide shot; ask the viewer to guess a number and answer it near the end; tease the answer again around 0:25; keep the visual reveal in sync with the word, after a short silence; let characters visibly change; always pay off what we tease.
 
+Unknown outcome (Landen, Dec 25): viewers stay when they don't know how it ends. Open with a real question that has two possible answers, give a false ending, then the true one. Reuse the house set with `"look":"real","set":"house"` in ep.json (`kit/house.js`); `episodes/008-energydrink` is the template. Use invented brands only.
+
 ## Results
 001 octopus, about 2 hours after posting (Dec 23): 163 views, 128 viewers, 38.2% skip rate, 11 s average watch time on a 35 s video, 0 follows. Early guess: the big moment came too late (12 s) and the explaining before it was slow.
 
@@ -41,4 +44,4 @@ Engagement checklist: open on a big face or action, never a dark wide shot; ask 
 Next video: get to the first surprising picture by 2 s, keep the hook line under 2.5 s, no slow setup (Midnight and the meter lost people from 5 to 10 s), aim for 40 to 45 s. Keep the relatable topic, cutaway look, tease and reveal.
 
 ## Topics used
-octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip, all-nighter
+octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip, all-nighter, energy drinks

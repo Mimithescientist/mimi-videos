@@ -8,8 +8,8 @@ const NZ=layer(512,512,g=>{seed(11);const D=g.createImageData(512,512),O=[];for(
   v=cl((v/1.24-.5)*2.1+.5)*255;const k=(y*512+X)*4;D.data[k]=D.data[k+1]=D.data[k+2]=v;D.data[k+3]=255}g.putImageData(D,0,0)});
 const GR=[0,1,2,3].map(s=>layer(270,480,g=>{seed(90+s);const D=g.createImageData(270,480);for(let i=0;i<D.data.length;i+=4){const v=R(70,185);D.data[i]=D.data[i+1]=D.data[i+2]=v;D.data[i+3]=255}g.putImageData(D,0,0)}));
 function tx(g,X,Y,w,h,al=.5,mode='overlay',sx=1,sy=1){g.save();g.globalAlpha*=al;g.globalCompositeOperation=mode;g.beginPath();g.rect(X,Y,w,h);g.clip();g.translate(X,Y);g.scale(sx,sy);g.fillStyle=g.createPattern(NZ,'repeat');g.fillRect(0,0,w/sx,h/sy);g.restore()}
-function lg(g,x0,y0,x1,y1,...s){const q=g.createLinearGradient(x0,y0,x1,y1);s.forEach((c,i)=>q.addColorStop(i/(s.length-1),c));return q}
-function rg(g,X,Y,r,...s){const q=g.createRadialGradient(X,Y,0,X,Y,r);s.forEach((c,i)=>q.addColorStop(i/(s.length-1),c));return q}
+function lg(g,x0,y0,x1,y1,...s){const q=g.createLinearGradient(x0,y0,x1,y1);s.forEach((c,i)=>q.addColorStop(i/(s.length-1),c.replace(/[\d.]+e-\d+/g,'0')));return q}
+function rg(g,X,Y,r,...s){const q=g.createRadialGradient(X,Y,0,X,Y,r);s.forEach((c,i)=>q.addColorStop(i/(s.length-1),c.replace(/[\d.]+e-\d+/g,'0')));return q}
 function box(g,X,Y,w,h,r,f,l=1.4,lc=LN){g.beginPath();g.roundRect(X,Y,w,h,r);g.fillStyle=f;g.fill();if(l){g.lineWidth=l;g.strokeStyle=lc;g.stroke()}}
 function poly(g,p,f,l=1.4,lc=LN){g.beginPath();p.forEach((q,i)=>q.length==2?(i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1])):q.length==4?g.quadraticCurveTo(...q):g.bezierCurveTo(...q));g.closePath();if(f){g.fillStyle=f;g.fill()}if(l){g.lineWidth=l;g.lineJoin='round';g.strokeStyle=lc;g.stroke()}}
 function oval(g,X,Y,a,b,f,l=1.4,ro=0,lc=LN){g.beginPath();g.ellipse(X,Y,a,b,ro,0,TAU);if(f){g.fillStyle=f;g.fill()}if(l){g.lineWidth=l;g.strokeStyle=lc;g.stroke()}}
@@ -29,7 +29,8 @@ let CM={cx:540,cy:960,z:1};function look(cx,cy,z,t=0,hand=1){cx+=Math.sin(t*.9)*
 const w2s=(a,b)=>[(a-CM.cx)*CM.z+540,(b-CM.cy)*CM.z+960];
 // ---- light: fn paints brightness on a small dark map; the frame is multiplied by it, then bloom is added on top ----
 const LM=layer(270,480,()=>{}),LG=LM.getContext('2d');
-function lights(amb,L){const g=LG;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.fillStyle=amb;g.fillRect(0,0,270,480);g.globalCompositeOperation='lighter';
+const noExp=c=>c&&c.replace(/[\d.]+e-\d+/g,'0');
+function lights(amb,L){for(const l of L){l.c=noExp(l.c);l.bloom=noExp(l.bloom)}const g=LG;g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-over';g.fillStyle=amb;g.fillRect(0,0,270,480);g.globalCompositeOperation='lighter';
  for(const l of L){g.save();if(l.room){const [a,b]=w2s(l.room[0],l.room[1]);g.beginPath();g.rect(a/4,b/4,l.room[2]*CM.z/4,l.room[3]*CM.z/4);g.clip()}if(l.poly){g.beginPath();l.poly.forEach(p=>{const [a,b]=w2s(...p);g.lineTo(a/4,b/4)});g.clip()}
   if(l.flat){g.fillStyle=l.c;g.fillRect(0,0,270,480)}else{const [a,b]=w2s(l.x,l.y),r=l.r*CM.z/4;g.fillStyle=rg(g,a/4,b/4,r,l.c,l.c.replace(/[\d.]+\)$/,m=>parseFloat(m)*.42+')'),l.c.replace(/[\d.]+\)$/,'0)'));g.fillRect(0,0,270,480)}g.restore()}
  x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='multiply';x.imageSmoothingQuality='high';x.drawImage(LM,0,0,1080,1920);x.globalCompositeOperation='screen';

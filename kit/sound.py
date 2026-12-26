@@ -50,6 +50,9 @@ for ev in E.get('sfx',[]):
             n=np.arange(int(.06*R))/R;add(fx,t+q,(.07+.16*q/d)*(rng.normal(size=len(n))*.5+np.sin(2*np.pi*190*n))*np.exp(-60*n))
     if kind=='buzz':
         n=np.arange(int(.34*R))/R;add(fx,t,.13*np.sign(np.sin(2*np.pi*118*n))*np.minimum(1,(.34-n)*25))
+    if kind=='beat':
+        for q,k in((0,1),(.15,.7)):
+            n=np.arange(int(.22*R))/R;add(fx,t+q,.85*k*np.sin(2*np.pi*(52*n+34*(1-np.exp(-30*n))/30*1.6))*np.exp(-16*n)*np.minimum(1,n*300))
     if kind=='ding':add(fx,t,pl(m(88),.9,.3));add(fx,t+.09,pl(m(93),.9,.22))
     if kind=='rustle':
         for q in range(ev[3] if len(ev)>3 else 4):
