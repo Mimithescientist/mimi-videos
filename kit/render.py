@@ -6,6 +6,9 @@ open(W+'/page.html','w').write('<canvas id=c width=1080 height=1920></canvas><sc
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome' if os.path.exists('/usr/bin/google-chrome') else None,args=['--no-sandbox']);g=b.new_page();g.on('pageerror',lambda e:print('ERR',e))
     g.goto('file://'+os.path.abspath(W+'/page.html'));g.evaluate("document.fonts.load('700 40px Poppins')");g.evaluate(f"ENV={open(W+'/env.json').read()};S={J['S']};C={J['C']};CD={J['D']};CT={json.dumps(J.get('T',[]))};WT={json.dumps(J.get('WT',[]))}")
+    import glob
+    for q in sorted(glob.glob(W+'/f3/*_[0-9][0-9][0-9].jpg')):  # 3D frames made by kit/shot3d.py
+        g.evaluate("async([k,u])=>{const i=new Image();i.src=u;await i.decode();(window.F3I??={})[k]=i}",[os.path.basename(q)[:-4],'data:image/jpeg;base64,'+base64.b64encode(open(q,'rb').read()).decode()])
     fr=lambda t:base64.b64decode(g.evaluate(f"(draw({t}),c.toDataURL('image/jpeg',.92))").split(',')[1])
     if mode=='still':
         T=sys.argv[3:]

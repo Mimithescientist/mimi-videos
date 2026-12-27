@@ -40,6 +40,8 @@ Voice refinement (Dec 26): narrator pace about 2.5 to 3.5 words per second, neve
 
 3D test (Dec 26): Blender runs here (`pip install bpy`), and `kit/mimi3d.py` is a first rough 3D Mimi. Measured about 13 s per frame at 540x960 with 8 samples on 2 cores, so a full 35 s video at 24 fps is about 3 hours, and 6 s of hero shots is about 30 minutes. Real fur was far too slow. Plan if Landen agrees: use 3D for the hook and the big moment, 2D for the rest.
 
+3D version of 009 (`videos/009-typing-3d.mp4`, Dec 26): five phone moments and Mimi's reaction are 3D, the body scenes stay 2D. Made with `kit/shot3d.py` (253 frames, about 55 minutes at 60% size). `F3('shot',t)` puts them in scenes.js, and `tex3d.py` makes the chat screens. The flat student close-ups look plain next to it. Waiting for Landen to pick 2D or 3D.
+
 ## Results
 001 octopus, about 2 hours after posting (Dec 23): 163 views, 128 viewers, 38.2% skip rate, 11 s average watch time on a 35 s video, 0 follows. Early guess: the big moment came too late (12 s) and the explaining before it was slow.
 

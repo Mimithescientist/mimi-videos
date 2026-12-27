@@ -38,6 +38,9 @@ function lights(amb,L){for(const l of L){l.c=noExp(l.c);l.bloom=noExp(l.bloom)}c
 function motes(t,X,Y,w,h,n,c='255,225,170'){for(let i=0;i<n;i++){const a=X+((i*97.3+t*(3+i%4)*2)%w),b=Y+((i*61.7-t*(2+i%3)*2+9999)%h),k=.25+.3*Math.sin(t*1.4+i*2);oval(x,a,b,.7+i%3*.35,.7+i%3*.35,`rgba(${c},${k})`,0)}}
 function bokeh(g,n,cols,sd=5){seed(sd);for(let i=0;i<n;i++){const r=R(24,110),a=R(-40,1120),b=R(-40,1960);oval(g,a,b,r,r,rg(g,a,b,r,cols[i%cols.length].replace('A',.16),cols[i%cols.length].replace('A',.12),cols[i%cols.length].replace('A',0)),0)}}
 function film(t,v=1){x.save();x.setTransform(1,0,0,1,0,0);const q=x.createRadialGradient(540,930,560,540,960,1240);q.addColorStop(0,'rgba(5,3,14,0)');q.addColorStop(1,`rgba(5,3,14,${.5*v})`);x.fillStyle=q;x.fillRect(0,0,1080,1920);x.globalCompositeOperation='overlay';x.globalAlpha=.13;const k=Math.floor(t*24);x.imageSmoothingEnabled=false;x.drawImage(GR[k%4],(k*37)%60-60,(k*53)%60-60,1140,1980);x.restore()}
+// ---- 3D frames from kit/shot3d.py (30 fps). F3('hook',t) fills the screen; z zooms around (cx,cy) in 1080x1920 ----
+function F3(n,t,o={}){let f=Math.max(0,Math.round(t*30)),I=window.F3I||{};if(o.loop)f%=o.loop;const k=q=>I[n+'_'+String(q).padStart(3,'0')];while(f>0&&!k(f))f--;const m=k(f);if(!m)return false;const z=o.z||1,cx=o.cx??540,cy=o.cy??960;x.save();x.setTransform(z,0,0,z,cx-cx*z+(o.dx||0),cy-cy*z+(o.dy||0));x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';x.drawImage(m,0,0,1080,1920);x.restore();return true}
+
 // ---- text ----
 // when a word is spoken: at(11,'stole') gives seconds from the start of the video
 const said=(cue,w)=>((WT[cue]||[]).find(q=>q[0].toLowerCase().replace(/[^a-z-]/g,'')==w)||[0,C[cue]])[1];
