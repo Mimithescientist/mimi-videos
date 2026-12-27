@@ -57,3 +57,5 @@ Reading: the unknown outcome and faster pace held people much better after 5 s. 
 octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip, all-nighter, energy drinks, crush texting
 
 - 009 3D v2 (Dec 27): user asked for "It's sam. from bio." back as its own spoken beat, and for text bubbles that sit inside the phone screen (slim, flush with the glass, never hanging over the edge). 36.6 s. Waiting on his yes to post.
+
+- 009 3D v2 SCHEDULED: Sun Dec 27, 10:18 AM ET (user said "post this in 8 hours"). First video with 3D shots, and first one built around "you" to test shares. Compare with 007 and 008.
