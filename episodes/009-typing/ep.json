@@ -1,0 +1,478 @@
+{
+ "title": "They're typing",
+ "look": "real",
+ "set": "house",
+ "bpm": 104,
+ "prog": 1,
+ "key": 1,
+ "seed": 97,
+ "music": 0.11,
+ "fx": 0.8,
+ "duck": 0.75,
+ "loop": true,
+ "mystery": 1,
+ "lines": [
+  {
+   "s": 0,
+   "t": "You texted your crush.",
+   "mood": "story",
+   "w": {
+    "crush": [
+     2.2,
+     1.15,
+     0.1
+    ]
+   },
+   "gap": 0.08,
+   "speed": 1.06
+  },
+  {
+   "s": 0,
+   "t": "And they're typing.",
+   "mood": "nervous",
+   "w": {
+    "typing": [
+     2.4,
+     1.2,
+     0.1
+    ]
+   },
+   "gap": 0.3,
+   "speed": 1.02
+  },
+  {
+   "s": 1,
+   "t": "Your brain reacts like it just saw a tiger.",
+   "mood": "curious",
+   "w": {
+    "tiger": [
+     2.8,
+     1.25,
+     0.15
+    ]
+   },
+   "gap": 0.25,
+   "speed": 1.04
+  },
+  {
+   "s": 2,
+   "t": "One signal, and adrenaline floods your blood.",
+   "mood": "story",
+   "w": {
+    "one": [
+     1.6,
+     1.1
+    ],
+    "floods": [
+     2,
+     1.15,
+     0.1
+    ]
+   },
+   "gap": 0.15,
+   "speed": 1.04
+  },
+  {
+   "s": 2,
+   "t": "Your heart takes off!",
+   "mood": "gleeful",
+   "w": {
+    "heart": [
+     1.4,
+     1.08
+    ],
+    "off": [
+     2.4,
+     1.2,
+     0.1
+    ]
+   },
+   "gap": 0.6
+  },
+  {
+   "s": 3,
+   "t": "And those butterflies? Blood is rushing away from your stomach.",
+   "mood": "curious",
+   "w": {
+    "butterflies": [
+     2.4,
+     1.1
+    ],
+    "away": [
+     2,
+     1.15
+    ]
+   },
+   "gap": 0.35,
+   "speed": 1.02
+  },
+  {
+   "s": 4,
+   "t": "Wait. The dots stopped.",
+   "mood": "awe",
+   "w": {
+    "wait": [
+     1.4,
+     1.25
+    ],
+    "stopped": [
+     -0.6,
+     1.2
+    ]
+   },
+   "tone": {
+    "vol": 0.75
+   },
+   "gap": 0.7,
+   "speed": 1.02
+  },
+  {
+   "s": 5,
+   "t": "And not knowing is the worst part.",
+   "mood": "awe",
+   "w": {
+    "not": [
+     2.2,
+     1.15
+    ],
+    "worst": [
+     2,
+     1.2
+    ]
+   },
+   "tone": {
+    "vol": 0.8
+   },
+   "gap": 0.25,
+   "speed": 1.05
+  },
+  {
+   "s": 5,
+   "t": "In one study, a fifty-fifty chance of a shock stressed people out more than knowing it was coming.",
+   "mood": "story",
+   "w": {
+    "fifty-fifty": [
+     2.4,
+     1.12,
+     0.1
+    ],
+    "more": [
+     2.2,
+     1.2,
+     0.1
+    ]
+   },
+   "gap": 0.3,
+   "speed": 1.04,
+   "cap": "In one study, a 50/50 chance of a shock stressed people out more than knowing it was coming."
+  },
+  {
+   "s": 6,
+   "t": "So a maybe can feel worse than a no.",
+   "mood": "story",
+   "w": {
+    "maybe": [
+     2.6,
+     1.2,
+     0.1
+    ],
+    "no": [
+     -0.4,
+     1.25
+    ]
+   },
+   "gap": 0.4
+  },
+  {
+   "s": 7,
+   "t": "They're back!",
+   "mood": "panic",
+   "w": {
+    "back": [
+     2.6,
+     1.25,
+     0.2
+    ]
+   },
+   "tone": {
+    "st": 1.4
+   },
+   "gap": 2.6
+  },
+  {
+   "s": 8,
+   "t": "Okay. That hurt.",
+   "mood": "flat",
+   "w": {
+    "okay": [
+     0.6,
+     1.15
+    ],
+    "hurt": [
+     -0.8,
+     1.25
+    ]
+   },
+   "tone": {
+    "vol": 0.75
+   },
+   "gap": 0.55
+  },
+  {
+   "s": 8,
+   "t": "Wait. They're typing again!",
+   "mood": "panic",
+   "w": {
+    "wait": [
+     1,
+     1.1
+    ],
+    "again": [
+     2.6,
+     1.25,
+     0.15
+    ]
+   },
+   "tone": {
+    "st": 1.4
+   },
+   "gap": 0.7
+  }
+ ],
+ "sfx": [
+  [
+   "pop",
+   0,
+   -0.12
+  ],
+  [
+   "tock",
+   0,
+   0.45,
+   95
+  ],
+  [
+   "tock",
+   0,
+   0.8,
+   95
+  ],
+  [
+   "tock",
+   1,
+   0.1,
+   95
+  ],
+  [
+   "tock",
+   1,
+   0.45,
+   95
+  ],
+  [
+   "tock",
+   1,
+   0.8,
+   95
+  ],
+  [
+   "rumble",
+   2,
+   0.5,
+   1.3
+  ],
+  [
+   "crash",
+   2,
+   1.4,
+   0.2
+  ],
+  [
+   "whoosh",
+   2,
+   1.3
+  ],
+  [
+   "ding",
+   3,
+   0.1
+  ],
+  [
+   "buzz",
+   3,
+   0.25
+  ],
+  [
+   "whoosh",
+   3,
+   0.8
+  ],
+  [
+   "beat",
+   4,
+   0
+  ],
+  [
+   "beat",
+   4,
+   0.42
+  ],
+  [
+   "beat",
+   4,
+   0.8
+  ],
+  [
+   "beat",
+   4,
+   1.12
+  ],
+  [
+   "beat",
+   4,
+   1.4
+  ],
+  [
+   "beat",
+   4,
+   1.65
+  ],
+  [
+   "pop",
+   5,
+   0.3
+  ],
+  [
+   "pop",
+   5,
+   0.5
+  ],
+  [
+   "pop",
+   5,
+   0.7
+  ],
+  [
+   "whoosh",
+   5,
+   2.0
+  ],
+  [
+   "down",
+   5,
+   2.1
+  ],
+  [
+   "plop",
+   6,
+   0.95
+  ],
+  [
+   "cricket",
+   6,
+   1.35
+  ],
+  [
+   "tock",
+   8,
+   -0.02,
+   110
+  ],
+  [
+   "tock",
+   8,
+   0.08,
+   110
+  ],
+  [
+   "tock",
+   8,
+   0.18,
+   110
+  ],
+  [
+   "buzz",
+   8,
+   1.4
+  ],
+  [
+   "up",
+   8,
+   3.2
+  ],
+  [
+   "crash",
+   9,
+   1.45,
+   0.25
+  ],
+  [
+   "pop",
+   10,
+   -0.06
+  ],
+  [
+   "beat",
+   10,
+   0.75
+  ],
+  [
+   "beat",
+   10,
+   1.05
+  ],
+  [
+   "beat",
+   10,
+   1.3
+  ],
+  [
+   "beat",
+   10,
+   1.52
+  ],
+  [
+   "ding",
+   10,
+   1.83
+  ],
+  [
+   "flat",
+   10,
+   2.1
+  ],
+  [
+   "plop",
+   11,
+   0.55
+  ],
+  [
+   "pop",
+   12,
+   0.05
+  ],
+  [
+   "tock",
+   12,
+   0.5,
+   95
+  ],
+  [
+   "tock",
+   12,
+   0.85,
+   95
+  ],
+  [
+   "tock",
+   12,
+   1.2,
+   95
+  ]
+ ],
+ "mute": [
+  6,
+  0.75,
+  5
+ ]
+}

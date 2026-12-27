@@ -12,6 +12,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | 006 | Computer chip (big story) | Broke something expensive | 40 s (v3, faraway scream) | Thu Dec 24, 11 AM (approved) | Big story explained through a disaster, running cost counter, tape-snap loop. Compare skip rate and shares with 001 and 005 |
 | 007 | What an all-nighter does to you | Lit room in a dark house, clock running | 60 s | v2, 63 s. Fri Dec 25, 12 PM (approved) | Guess-the-number hook, tease at 0:24, silence before the 40% reveal. First informative video in the realistic look: textures, real light, on-screen sources, Mimi on screen only at the start, middle and end. Compare retention at 10 s and 30 s with 006 |
 | 008 | Energy drink vs bedtime | Can bursts open, "Who wins?" within 2.8 s | 38 s (v2, refined voice) | Sat Dec 26, 10 AM (approved) | Unknown outcome told as a match, false win at 0:23, twist at 0:24, ends by reaching for another can (loops). Compare viewers left at 5, 10 and 15 s with 007 |
+| 009 | They're typing | Giant typing dots on frame 1, "You texted your crush" | 34 s | Draft for Mon Dec 28, 6 PM, waiting for approval | Stars "you" plus an unknown outcome. Punchline "who is this?" at 0:29, loops back to the dots. Main question: do shares come back (007 had 17, 008 had 0)? |
 
 ## Learned so far
 Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice that sounds less robotic (voice 1A).
@@ -49,4 +50,4 @@ Next video: get to the first surprising picture by 2 s, keep the hook line under
 Reading: the unknown outcome and faster pace held people much better after 5 s. Sharing did not follow. 007 talked to "you", 008 talked about "he", so test next: same match or suspense structure, but starring "you", on something people tease friends about. The first 5 s still lose about 44%.
 
 ## Topics used
-octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip, all-nighter, energy drinks
+octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip, all-nighter, energy drinks, crush texting
