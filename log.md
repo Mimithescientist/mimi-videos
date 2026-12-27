@@ -38,6 +38,8 @@ Unknown outcome (Landen, Dec 25): viewers stay when they don't know how it ends.
 
 Voice refinement (Dec 26): narrator pace about 2.5 to 3.5 words per second, never rushing the facts. Emphasize 1 or 2 words per line, no more. One sentence per line in ep.json so each gets its own melody; use `"tone"` to bend a mood (questions rise with `{"end":2}`). voice.py now records 15 takes and keeps the one that is both clear (checked by speech recognition) and natural. Captions follow the exact spoken words, and `said(cue,'word')` times drawings to a word.
 
+3D test (Dec 26): Blender runs here (`pip install bpy`), and `kit/mimi3d.py` is a first rough 3D Mimi. Measured about 13 s per frame at 540x960 with 8 samples on 2 cores, so a full 35 s video at 24 fps is about 3 hours, and 6 s of hero shots is about 30 minutes. Real fur was far too slow. Plan if Landen agrees: use 3D for the hook and the big moment, 2D for the rest.
+
 ## Results
 001 octopus, about 2 hours after posting (Dec 23): 163 views, 128 viewers, 38.2% skip rate, 11 s average watch time on a 35 s video, 0 follows. Early guess: the big moment came too late (12 s) and the explaining before it was slow.
 
