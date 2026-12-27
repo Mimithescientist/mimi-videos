@@ -43,8 +43,8 @@ def text(s,loc,size,m,par=None,ext=.02):
     FONT=FONT or D.fonts.load(os.popen("fc-list | grep -i 'Poppins-SemiBold.ttf\\|Poppins-Medium.ttf\\|Poppins-Bold.ttf' | head -1 | cut -d: -f1").read().strip());c=D.curves.new('x','FONT');c.body=s;c.font=FONT;c.size=size;c.extrude=ext;c.bevel_depth=0;c.align_x='CENTER';c.align_y='CENTER';o=D.objects.new('x',c);o.location=loc;o.rotation_euler=(pi/2,0,0);S.collection.objects.link(o);c.materials.append(m)
     if par:o.parent=par
     return o
-def puff(w,h,m,par,d=.075):
-    c=D.curves.new('p','CURVE');c.dimensions='2D';c.fill_mode='BOTH';c.extrude=.02;c.bevel_depth=d;c.bevel_resolution=8;s=c.splines.new('POLY');R=min(w,h)/2-d;P=[]
+def puff(w,h,m,par,d=.042):
+    c=D.curves.new('p','CURVE');c.dimensions='2D';c.fill_mode='BOTH';c.extrude=.006;c.bevel_depth=d;c.bevel_resolution=8;s=c.splines.new('POLY');R=min(w,h)/2-d;P=[]
     for cx,cy,a0 in((w/2-d-R,h/2-d-R,0),(-w/2+d+R,h/2-d-R,90),(-w/2+d+R,-h/2+d+R,180),(w/2-d-R,-h/2+d+R,270)):
         for i in range(11):a=math.radians(a0+i*9);P.append((cx+R*math.cos(a),cy+R*math.sin(a)))
     s.points.add(len(P)-1);s.use_cyclic_u=True
@@ -62,17 +62,17 @@ def phone(tex):
         z=-.62-i*.43;tube([(-1.9,.6,z-.25),(-1.45,.32,z-.05),(-1.24,-.02,z),(-1.12,-.17,z+.02)],.2,sk,P,.85);ball((-1.12,-.17,z+.02),(.17,.17,.17),sk,P)
     tube([(2.3,.5,-2.7),(1.75,.1,-2.0),(1.3,-.22,-1.45),(.92,-.34,-1.12)],.29,sk,P,.8);ball((.92,-.34,-1.12),(.235,.235,.235),sk,P);ball((.86,-.53,-1.06),(.13,.05,.16),nl,P,(.35,-.7,.2))
     return P
-def dots(P,Y=906):
-    X,Z=px(330,Y);G=D.objects.new('bub',None);S.collection.objects.link(G);G.location=(X,-.2,Z);G.parent=P
-    w=mat('bubw',(.95,.93,1),.28,em=.55,coat=.7);puff(.76,.4,w,G);ball((-.36,.02,-.2),(.075,.06,.075),w,G);ball((-.45,.03,-.29),(.04,.035,.04),w,G)
-    d=mat('dot',(.32,.06,.95),.18,em=.35,coat=1);return G,[ball(((i-1)*.2,-.11,0),(.072,.072,.072),d,G) for i in range(3)]
+def dots(P,Y=900):
+    X,Z=px(338,Y);G=D.objects.new('bub',None);S.collection.objects.link(G);G.location=(X,-.155,Z);G.parent=P
+    w=mat('bubw',(.95,.93,1),.28,em=.72,coat=.7);puff(.64,.33,w,G);ball((-.255,.0,-.135),(.062,.04,.062),w,G);ball((-.335,.0,-.215),(.032,.03,.032),w,G)
+    d=mat('dot',(.32,.06,.95),.18,em=.35,coat=1);return G,[ball(((i-1)*.165,-.055,0),(.058,.058,.058),d,G) for i in range(3)]
 def bounce(ds,t,fz=0):
     for i,o in enumerate(ds):
-        b=0 if fz else max(0,math.sin(2*pi*t/.9-i*.9));o.location.z=.0+.085*b;o.location.y=-.11-.05*b;k=.072*(1+.16*b);o.scale=(k,k*(1-.1*b),k)
+        b=0 if fz else max(0,math.sin(2*pi*t/.9-i*.9));o.location.z=.0+.06*b;o.location.y=-.055-.02*b;k=.058*(1+.14*b);o.scale=(k,k*(1-.1*b),k)
 def slab(P,X0,Y0,w,h,s,white=True):
-    X,Z=px(X0+w/2,Y0+h/2);G=D.objects.new('sl',None);S.collection.objects.link(G);G.location=(X,-.2,Z);G.parent=P;W_=w/700*2.1;H_=h/1436*4.31
-    m=mat('sw',(.96,.95,1),.28,em=.55,coat=.7) if white else mat('sp',(.36,.1,.95),.3,em=.7,coat=.7);puff(W_,H_*1.12,m,G);sd=-1 if white else 1;ball((sd*(W_/2-.06),.02,-H_/2+.02),(.075,.06,.075),m,G)
-    text(s,(0,-.105,-.005),.155,mat('ink',(.01,.006,.02),.4) if white else mat('inkw',(1,1,1),.4,em=.8),G);return G
+    X,Z=px(X0+w/2,Y0+h/2);G=D.objects.new('sl',None);S.collection.objects.link(G);G.location=(X,-.155,Z);G.parent=P;W_=w/700*2.1;H_=h/1436*4.31
+    m=mat('sw',(.96,.95,1),.28,em=.72,coat=.7) if white else mat('sp',(.36,.1,.95),.3,em=.7,coat=.7);puff(W_,H_*1.06,m,G);sd=-1 if white else 1;ball((sd*(W_/2-.075),0,-H_/2+.035),(.06,.04,.06),m,G)
+    text(s,(0,-.052,-.003),.148,mat('ink',(.01,.006,.02),.4) if white else mat('inkw',(1,1,1),.4,em=.8),G,ext=.004);return G
 def room_phone():
     bokeh(5.5);area((3.4,-3.4,3.2),130,(1,.66,.36),1.4);area((-3.4,-1.6,2.2),70,(.5,.45,1),2.4);area((0,3,3.4),150,(.7,.4,1),1.6)
 # ------------------------------------------------------------------ Mimi
@@ -115,9 +115,9 @@ def lid(M,k,sq=0):
     for o in M['lid']:o.rotation_euler=(lerp(-2.75,.05,k)+(0),0,0)
 # ------------------------------------------------------------------ shots
 T=OUT+'/tex_%s.png'
-if SHOT in('hook','cycle','stop','slam','end'):
-    P=phone(T%('b' if SHOT=='end' else 'a'));P.rotation_euler=(-.06,0,.05);room_phone();G,ds=dots(P,1004 if SHOT=='end' else 906);SL=slab(P,212,846,330,96,'who is this?') if SHOT=='slam' else None
-    X,Z=px(330,1004 if SHOT=='end' else 906);SC=[o for o in P.children if o.type=='MESH']
+if SHOT in('hook','cycle','stop','slam','sam','end'):
+    P=phone(T%('b' if SHOT in('end','sam') else 'a'));P.rotation_euler=(-.06,0,.05);room_phone();G,ds=dots(P,1010 if SHOT=='end' else 900);SL=slab(P,232,846,318,96,'who is this?') if SHOT=='slam' else slab(P,232,694,318,96,'who is this?') if SHOT in('sam','end') else None;SA=slab(P,452,826,412,96,"it's sam. from bio.",False) if SHOT in('sam','end') else None
+    X,Z=px(338,1010 if SHOT=='end' else 900);SC=[o for o in P.children if o.type=='MESH']
     wide=((.55,-7.35,.55),(.02,0,.42));close=((X-.32,-2.55,Z+.16),(X+.05,-.2,Z-.10))
     def cam(p,k=0):
         q=lambda a,b:tuple(lerp(u,v,p) for u,v in zip(a,b));l=q(wide[0],close[0]);t=q(wide[1],close[1]);aim(l,t,50,lerp(.22,.5,p))
@@ -127,7 +127,9 @@ if SHOT in('hook','cycle','stop','slam','end'):
         if SHOT=='cycle':bounce(ds,t);cam(0)
         if SHOT=='stop':bounce(ds,0,1);cam(0);k=1-sm((t-.05)/.2);G.scale=(k,k,k) if k>.02 else (.001,)*3
         if SHOT=='slam':
-            G.scale=(.001,)*3;p=back(t/.2);SL.scale=(p,p,p) if p>.01 else (.001,)*3;SL.location.y=-.2-.5*(1-sm(t/.22));k=sm((t-.02)/.3);X2,Z2=px(377,894);l=tuple(lerp(u,v,k) for u,v in zip(wide[0],(X2-.25,-3.7,Z2+.12)));tt=tuple(lerp(u,v,k) for u,v in zip(wide[1],(X2+.03,-.2,Z2-.12)));aim(l,tt,50,.45);co.location.x+=.03*math.sin(f*2.1)*max(0,1-t/.35)
+            G.scale=(.001,)*3;p=back(t/.2);SL.scale=(p,p,p) if p>.01 else (.001,)*3;SL.location.y=-.155-.12*(1-sm(t/.2));k=sm((t-.02)/.3);X2,Z2=px(391,894);l=tuple(lerp(u,v,k) for u,v in zip(wide[0],(X2-.25,-3.7,Z2+.12)));tt=tuple(lerp(u,v,k) for u,v in zip(wide[1],(X2+.03,-.2,Z2-.12)));aim(l,tt,50,.45);co.location.x+=.03*math.sin(f*2.1)*max(0,1-t/.35)
+        if SHOT=='sam':
+            G.scale=(.001,)*3;p=back((t-.02)/.2);SA.scale=(p,p,p) if p>.01 else (.001,)*3;SA.location.z=px(0,874)[1]-.35*(1-sm((t-.02)/.2));X2,Z2=px(544,800);aim((X2-.12,-5.75,Z2+.2),(X2,-.15,Z2-.2),50,.4)
         if SHOT=='end':bounce(ds,(f-B-1)/30 if 0 else (f-65)/30);p=back((t-.1)/.18);G.scale=(p,p,p) if p>.01 else (.001,)*3;k=sm((t-1.0)/1.12);cam(k);P.rotation_euler.z=lerp(.05,.05+.07*math.sin(-.4),k)
 if SHOT=='mimi':
     M=mimi();bokeh(6,.62,(0,1.7));bpy.ops.mesh.primitive_plane_add(size=30,location=(0,0,-.08));bpy.context.object.data.materials.append(mat('desk',(.20,.085,.04),.4,coat=.2))

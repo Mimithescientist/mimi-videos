@@ -55,3 +55,5 @@ Reading: the unknown outcome and faster pace held people much better after 5 s. 
 
 ## Topics used
 octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip, all-nighter, energy drinks, crush texting
+
+- 009 3D v2 (Dec 27): user asked for "It's sam. from bio." back as its own spoken beat, and for text bubbles that sit inside the phone screen (slim, flush with the glass, never hanging over the edge). 36.6 s. Waiting on his yes to post.
