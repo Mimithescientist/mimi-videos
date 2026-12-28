@@ -13,6 +13,7 @@ Compare videos at the same age (about 72 hours after posting). Treat patterns as
 | 007 | What an all-nighter does to you | Lit room in a dark house, clock running | 60 s | v2, 63 s. Fri Dec 25, 12 PM (approved) | Guess-the-number hook, tease at 0:24, silence before the 40% reveal. First informative video in the realistic look: textures, real light, on-screen sources, Mimi on screen only at the start, middle and end. Compare retention at 10 s and 30 s with 006 |
 | 008 | Energy drink vs bedtime | Can bursts open, "Who wins?" within 2.8 s | 38 s (v2, refined voice) | Sat Dec 26, 10 AM (approved) | Unknown outcome told as a match, false win at 0:23, twist at 0:24, ends by reaching for another can (loops). Compare viewers left at 5, 10 and 15 s with 007 |
 | 009 | They're typing | Giant typing dots on frame 1, "You texted your crush" | 34 s | Draft for Mon Dec 28, 6 PM, waiting for approval | Stars "you" plus an unknown outcome. Punchline "who is this?" at 0:29, loops back to the dots. Main question: do shares come back (007 had 17, 008 had 0)? |
+| 010 | Don't yawn | A dare to the viewer: "Bet you can't finish this video without yawning", big DON'T YAWN sign and a giant 3D yawn on frame 1 | 37 s | Draft, waiting for approval (suggested Wed Dec 30, 10 AM) | The viewer is the one being tested, so the outcome is unknown until the end. Easy to send to a friend. Main questions: does skip rate drop below 32%, and do shares come back? |
 
 ## Learned so far
 Viewer feedback before launch: no "follow me" line, more action, falling sentence endings, cute high voice that sounds less robotic (voice 1A).
@@ -54,8 +55,28 @@ Next video: get to the first surprising picture by 2 s, keep the hook line under
 Reading: the unknown outcome and faster pace held people much better after 5 s. Sharing did not follow. 007 talked to "you", 008 talked about "he", so test next: same match or suspense structure, but starring "you", on something people tease friends about. The first 5 s still lose about 44%.
 
 ## Topics used
-octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip, all-nighter, energy drinks, crush texting
+octopus, wombat, immortal jellyfish, flamingo, Miipuvuchi shrew, computer chip, all-nighter, energy drinks, crush texting, contagious yawning
 
 - 009 3D v2 (Dec 27): user asked for "It's sam. from bio." back as its own spoken beat, and for text bubbles that sit inside the phone screen (slim, flush with the glass, never hanging over the edge). 36.6 s. Waiting on his yes to post.
 
 - 009 3D v2 SCHEDULED: Sun Dec 27, 10:18 AM ET (user said "post this in 8 hours"). First video with 3D shots, and first one built around "you" to test shares. Compare with 007 and 008.
+
+## Weekly check, Dec 27 (4:45 PM ET)
+All five approved posts went out (001, 006, 007, 008, 009). 009 went live at 10:18 AM today and is not in the Metricool numbers yet. Instagram retention (IGRE27) comes back empty in Metricool, so moment-by-moment retention still has to come from Instagram Insights.
+
+| # | Age | Views | Reach | Skip rate | Avg watch | % of video | Shares | Saves | Likes |
+|---|---|---|---|---|---|---|---|---|---|
+| 001 octopus | 4 days | 205 | 160 | 42.2% | 11.6 s | 33% | 1 | 0 | 4 |
+| 006 chip | 3 days | 198 | 150 | 32.7% | 16.8 s | 42% | 0 | 0 | 4 |
+| 007 all-nighter | 2 days | 1,410 | 1,165 | 32.1% | 17.2 s | 27% | 17 | 2 | 36 |
+| 008 energy drink | 1 day | 1,395 | 1,038 | 34.6% | 16.8 s | 44% | 0 | 2 | 26 |
+
+Only 001 and 006 are past 72 hours, so 007 and 008 are early numbers. With 4 measured posts these are guesses:
+- Everyday topics about the viewer's own body (007, 008) got about 7 times the views of the animal and tech videos (001, 006).
+- Views arrive in the first few hours and then stop (007 went from 1,400 at 11 hours to 1,410 at 2 days).
+- Only 007 was shared. It talked to "you" and gave people something to compare. 008 held people better but had 0 shares.
+- About a third of people still skip right away on every video.
+
+Decision: wombat, jellyfish and flamingo stay on hold. They use the older cartoon look and are animal facts, the weaker group so far. Made 010 instead.
+010 tools: `kit/yawn3d.py` is 3D Mimi with a mouth that really opens (shots open, stare, yawn, end). `pers()` in `episodes/010-yawn/scenes.js` draws front-facing people who can yawn or hold it in, and `dog()` draws the dog. New sounds: `inhale`, `dogyawn`. voice.py: `breath` and `wob` for `swoop` lines.
+010 facts, each checked in two places: 222 of 328 people yawned during a 3-minute yawn video (Bartholomew and Cirulli, PLOS ONE, 2014); 88% yawned within 30 minutes when asked to think about yawning (Provine, American Scientist, 2005); trying to resist raises the urge a little (0.18 against 0.15 on a 0 to 1 scale; Brown and others, Current Biology, 2017, 36 adults), so the screen says "a small rise"; 21 of 29 dogs yawned after a person did (Biology Letters, 2008; a 2020 re-analysis of six studies agrees that dogs catch yawns); breathing pure oxygen did not reduce yawning (Provine, 1987).

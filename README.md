@@ -48,3 +48,6 @@ Also needs ffmpeg, Chrome or Chromium, and the Poppins font.
 
 ## Acting (use this for new episodes)
 Give a line `"mood"` (panic, nervous, gleeful, awe, shocked, flat, dazed, curious, proud, story) and direct key words with `"w": {"million": [4.5, 1.6, 0.3]}` = semitones up, how much longer, extra loudness. `word#1` means the second time a word appears. `"cut": 7` starts a new caption cue after word 7 (counting from 0). `"curve"` draws a shout's melody. Needs `pip install onnx`. The first run builds two model files in `~/.mimi`.
+
+## 3D Mimi with a real mouth
+`python3 kit/yawn3d.py SHOT episodes/NAME/work/f3 FIRST LAST 55 8` (needs `pip install bpy`). Run the episode's `tex3d.py` first, it writes the timing file. `FR=0,30,60` in front renders only those frames, for a quick look. About 15 s per frame on 2 cores.

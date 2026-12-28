@@ -76,6 +76,10 @@ for ev in E.get('sfx',[]):
         n=np.arange(int(.5*R))/R;add(fx,t,.25*np.sin(2*np.pi*(180*n+14*np.sin(2*np.pi*9*n)/9))*np.exp(-7*n))
     if kind=='tada':[add(fx,t+q*.07,pl(m(f),.5,.16)) for q,f in enumerate([76,81,88])]
     if kind=='whoosh':whoosh(t,.6,.2)
+    if kind=='inhale':  # breath drawn in before a yawn: airy noise that brightens as it fills
+        d=ev[3];n=np.arange(int(d*R));z=rng.normal(size=len(n));lo=np.convolve(z,np.ones(40)/40,'same');hi=np.convolve(z,np.ones(9)/9,'same')-lo;q=n/len(n);y=lo*(1-q)*2.2+hi*q*1.3;add(fx,t,.55*y*np.sin(np.pi*q**1.4)**1.2)
+    if kind=='dogyawn':  # small squeaky whine that rises, then falls
+        d=ev[3];n=np.arange(int(d*R))/R;q=n/d;f=np.interp(q,[0,.18,.45,1],[620,980,1280,430]);ph=2*np.pi*np.cumsum(f)/R;y=np.sin(ph)+.35*np.sin(2*ph)+.12*np.sin(3*ph)+.25*np.convolve(rng.normal(size=len(n)),np.ones(8)/8,'same');add(fx,t,.17*y*np.minimum(1,q*9)*np.minimum(1,(1-q)*4))
 mu=mu[:N];fx=fx[:N];w=np.convolve(np.repeat(e,h),np.ones(R//5)/(R//5),'same');w=np.pad(w,(0,N-len(w)))/w.max();mu*=E.get('music',.3)/abs(mu).max()*(1-.45*w);q=int((.08 if E.get('loop') else .6)*R);mu[-q:]*=np.linspace(1,0,q)
 dk=np.clip(np.convolve((np.abs(v)>.02).astype(float),np.ones(int(.12*R))/int(.12*R),'same')*1.6,0,1)
 fx*=1-E.get('duck',0)*dk
