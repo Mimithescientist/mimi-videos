@@ -1,5 +1,5 @@
 // You build a lock. One door, one thief, better and better locks. Mimi is only a tiny cat asleep on the shelf.
-KEY=new Set('thief lock pins key breaks iron walls wrong files slips trap jams freedom locksmith minutes one eighteen perfect sixty-one prize nobody thirty alone ten fifty unbeatable open better'.split(' '));
+KEY=new Set('thief lock pins key breaks iron walls wrong files slips trap jams freedom locksmith twenty-five minutes one eighteen perfect sixty-one prize nobody thirty alone ten fifty unbeatable open better'.split(' '));
 const IR=['#8d95a6','#5a6172','#343947'],BR=['#f3cf7a','#b9853a','#6b4517'],WD=[28,42,34],G9='#ffd06a';
 const metal=(g,x0,y0,x1,y1,c=IR)=>lg(g,x0,y0,x1,y1,c[1],c[0],c[1],c[2]);
 const at=(X,Y,k,f,r=0)=>{x.save();x.translate(X,Y);x.rotate(r);x.scale(k,k);f();x.restore()};
@@ -128,7 +128,7 @@ const sc=[
  else{look(540,985,1.05+(t-b)*.03,t);x.drawImage(CELL,0,0);const no=t>n;man(520,1430,1.55,g,{sit:1,f:1,coat:'#8d8a80',dark:'#5a584f',skin:'#d3a07c',hair:'#6b5a4a',beard:'#6b5a4a',hand:no?[92,-104]:[104+Math.sin(t*16)*4,-168],nod:no?.28:.08,ly:2,lx:1});box(x,672,1112+(no?60:0),110,110,12,metal(x,672,1112,782,1222,BR),5);oval(x,727,1160+(no?60:0),12,12,'#0c0910',2);if(!no)strk(x,[[690,1172],[727,1160]],7,'#c3cad8');
   lights('rgb(104,114,150)',[{poly:[[700,300],[900,300],[760,1500],[160,1500]],flat:1,c:'rgba(190,210,255,.55)'},{x:760,y:1240,r:520,c:'rgba(255,190,110,.9)',bloom:'rgba(255,170,80,.2)',br:120}]);film(t,1.1);tag(P(t,b+.2),340,310,no?'STILL LOCKED':'PRIZE: FREEDOM')}},
 // 4: 25 minutes
-(t,g)=>{const a=cue(13,4),q=cl((t-.9)/(a+.65-.9)),m=25*Math.pow(q,1.15),op=q>=1;look(540,980,1.05+t*.03,t);if(!op||t<a+.95){x.drawImage(HALL,0,0);for(let i=0;i<5;i++)man(90+i*225,1290,.92,g+i*2,{f:i<2?1:-1,coat:PAS[i%4].c,dark:PAS[i%4].d,skin:PAS[i%4].s,hat:i%2==0,hand:[40,-130],wide:op,mouth:op?'o':0});
+(t,g)=>{const a=w(13,'later',4)-.65,q=cl((t-.9)/(a+.65-.9)),m=25*Math.pow(q,1.15),op=q>=1;look(540,980,1.05+t*.03,t);if(!op||t<a+.95){x.drawImage(HALL,0,0);for(let i=0;i<5;i++)man(90+i*225,1290,.92,g+i*2,{f:i<2?1:-1,coat:PAS[i%4].c,dark:PAS[i%4].d,skin:PAS[i%4].s,hat:i%2==0,hand:[40,-130],wide:op,mouth:op?'o':0});
   planksB();man(400,1560,1.45,g,{sit:1,coat:'#2f3550',dark:'#1a1e30',skin:'#e0ac84',hair:'#2a1a12',hand:[118+Math.sin(t*15)*(op?0:4),-196],nod:.1,ly:1});box(x,560,1200,170,150,14,metal(x,560,1200,730,1350,BR),6);oval(x,645,1266,16,16,'#0c0910',3);strk(x,[[590,1284],[645,1266]],9,'#c3cad8');if(op)blow(t,a+.65,'#ffd06a',645,1270);
   lights('rgb(150,150,170)',[{x:560,y:1100,r:900,c:'rgba(255,225,180,.8)'}]);film(t)}
  else{const e=t-a-.95;mac(BS,t,1.02);levers(t,[0,0,0,0],0,[520,850],cl(e/.15));lights('rgb(125,115,116)',[{x:540,y:900,r:1000,c:'rgba(255,215,150,1)',bloom:'rgba(255,210,110,.2)',br:500}]);film(t)}

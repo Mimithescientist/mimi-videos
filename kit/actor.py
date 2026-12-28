@@ -64,7 +64,8 @@ def perform(t,mood='normal',words={},pause={},voice='af_heart',speed=1,styl=0,cu
     """Returns audio, sample rate, [(word, start, end)]"""
     md=dict(MOOD[mood]) if isinstance(mood,str) else dict(mood);V=K.get_voice_style(voice)
     ph=words_split(K.tokenizer.phonemize(t,lang),t,lang);ph=''.join(c for c in ph if K.tokenizer.tokenize(c));tk=K.tokenizer.tokenize(ph);assert len(tk)==len(ph)
-    n=int(np.clip(len(tk)+styl,0,509));sty=np.array(V[n],dtype=np.float32).reshape(1,256)
+    n=int(np.clip(md.get('sty') or len(tk)+styl,0,509))  # 'sty': same voice colour however long the text is
+    sty=np.array(V[n],dtype=np.float32).reshape(1,256)
     if mix:sty[:,128:]=(1-mix[1])*sty[:,128:]+mix[1]*np.array(K.get_voice_style(mix[0])[n]).reshape(1,256)[:,128:]
     ids=np.array([[0,*tk,0]],dtype=np.int64);sp=np.array([speed*md.get('tempo',1)],np.float32)
     d,f,e=[q[0].astype(np.float64) for q in PLAN.run(None,{'tokens':ids,'style':sty,'speed':sp})]
@@ -105,7 +106,7 @@ def perform(t,mood='normal',words={},pause={},voice='af_heart',speed=1,styl=0,cu
     u-=1.1*w-.45  # a real voice drifts down as the breath runs out
     dr=np.interp(x,np.arange(0,N+40,26),np.random.default_rng(len(t)*7+N).normal(0,.28,len(np.arange(0,N+40,26))));u=u+dr  # and is never perfectly even
     wb=md.get('wob',0);u+=wb*np.sin(2*np.pi*6.5*x/80)*(.6+.4*np.sin(x*.05))
-    f2=med*2**(np.clip(u,-9,12)/12)
+    f2=md.get('base',med)*2**(np.clip(u,-9,12)/12)  # 'base': every passage sits on the same home pitch
     if curve is not None:f2=np.interp(w,*curve)*(1+.018*np.sin(2*np.pi*6*x/80)*np.clip(w*3,0,1))
     ker=np.hanning(7);ker/=ker.sum();f2=np.convolve(np.pad(f2,3,'edge'),ker,'valid');f2=np.where(vo,f2,f)
     a=SAY.run(None,{'tokens':ids,'style':sty,'speed':sp,'dur_in':D[None].astype(np.float32),'f0_in':f2[None].astype(np.float32),'n_in':e[None].astype(np.float32)})[0].reshape(-1)

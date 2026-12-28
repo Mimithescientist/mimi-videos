@@ -13,311 +13,294 @@
  "lines": [
   {
    "s": 0,
-   "t": "There's a thief outside your door. So you build a lock.",
-   "mood": "story",
+   "p": 0,
+   "t": "There's a thief outside your door.",
+   "gap": 0.12,
    "w": {
     "thief": [
-     2.4,
-     1.18,
-     0.1
-    ],
-    "build": [
-     1.6,
-     1.12
+     1.2,
+     1.1
     ]
-   },
-   "cut": 5,
-   "gap": 0.22,
-   "cap": [
-    "There's a thief outside your door.",
-    "So you build a lock."
-   ]
+   }
+  },
+  {
+   "s": 0,
+   "p": 0,
+   "t": "So you build a lock.",
+   "gap": 0.3,
+   "w": {}
   },
   {
    "s": 1,
-   "t": "Wooden pins drop into the bolt. Now it can't move, until your key lifts them.",
-   "mood": "story",
+   "p": 1,
+   "t": "Wooden pins drop into the bolt,",
+   "gap": 0.05,
    "w": {
     "drop": [
-     1.6,
-     1.12
-    ],
-    "key": [
-     1.8,
-     1.12
+     0.9,
+     1.06
     ]
-   },
-   "cut": 5,
-   "gap": 0.35,
-   "cap": [
-    "Wooden pins drop into the bolt.",
-    "Now it can't move, until your key lifts them."
-   ]
+   }
   },
   {
    "s": 1,
-   "t": "But wood breaks.",
-   "mood": "flat",
+   "p": 1,
+   "t": "and now it can't move, until your key lifts them back out.",
+   "gap": 0.2,
+   "w": {
+    "key": [
+     1,
+     1.06
+    ]
+   }
+  },
+  {
+   "s": 1,
+   "p": 1,
+   "t": "And it works, until the wood breaks.",
+   "gap": 0.42,
    "w": {
     "breaks": [
-     1.4,
-     1.25,
-     0.1
+     1,
+     1.18
     ]
-   },
-   "gap": 0.45
+   }
   },
   {
    "s": 2,
-   "t": "So you build it from iron, and hide walls inside. The wrong key hits a wall.",
-   "mood": "proud",
+   "p": 2,
+   "t": "So you build the next one from iron, and hide walls inside,",
+   "gap": 0.05,
    "w": {
     "iron": [
-     2,
-     1.15,
-     0.1
-    ],
-    "wrong": [
-     1.6,
-     1.12
+     1.2,
+     1.08
     ]
-   },
-   "cut": 9,
-   "gap": 0.35,
-   "cap": [
-    "So you build it from iron, and hide walls inside.",
-    "The wrong key hits a wall."
-   ]
+   }
   },
   {
    "s": 2,
-   "t": "But he files his key down, and it slips right past them.",
-   "mood": "nervous",
+   "p": 2,
+   "t": "so the wrong key hits a wall.",
+   "gap": 0.22,
    "w": {
-    "files": [
-     1.6,
-     1.12
-    ],
-    "slips": [
-     1.8,
-     1.2
+    "wrong": [
+     0.9,
+     1.06
     ]
-   },
-   "gap": 0.4
+   }
+  },
+  {
+   "s": 2,
+   "p": 2,
+   "t": "But the thief just files his key down, until it slips right past them.",
+   "gap": 0.42,
+   "w": {
+    "slips": [
+     1.1,
+     1.12
+    ]
+   }
   },
   {
    "s": 3,
-   "t": "So you build a trap. One wrong poke, and the whole lock jams.",
-   "mood": "gleeful",
+   "p": 3,
+   "t": "So this time, you build a trap.",
+   "gap": 0.15,
    "w": {
     "trap": [
-     2.4,
-     1.25,
-     0.1
-    ],
-    "jams": [
-     2,
-     1.2,
-     0.1
+     1.3,
+     1.16
     ]
-   },
-   "cut": 4,
-   "gap": 0.3,
-   "cap": [
-    "So you build a trap.",
-    "One wrong poke, and the whole lock jams."
-   ]
+   }
   },
   {
    "s": 3,
-   "t": "A prisoner was offered his freedom if he could pick it. He couldn't.",
-   "mood": "story",
+   "p": 3,
+   "t": "One wrong poke, and the whole lock jams.",
+   "gap": 0.32,
+   "w": {
+    "jams": [
+     1.1,
+     1.15
+    ]
+   }
+  },
+  {
+   "s": 3,
+   "p": 4,
+   "t": "They even offered a prisoner his freedom, if he could pick it.",
+   "gap": 0.28,
    "w": {
     "freedom": [
-     2.2,
-     1.18
-    ],
-    "couldn't": [
-     1.2,
-     1.2
+     1.1,
+     1.08
     ]
-   },
-   "cut": 10,
-   "gap": 0.4,
-   "cap": [
-    "A prisoner was offered his freedom if he could pick it.",
-    "He couldn't."
-   ]
+   }
+  },
+  {
+   "s": 3,
+   "p": 4,
+   "t": "He couldn't.",
+   "gap": 0.5,
+   "w": {}
   },
   {
    "s": 4,
-   "t": "Then, in London, a locksmith sits down with it. Twenty-five minutes.",
-   "mood": "nervous",
+   "p": 5,
+   "t": "But then, in London, a locksmith sits down with it,",
+   "gap": 0.05,
    "w": {
     "locksmith": [
-     1.6,
-     1.1
-    ],
-    "minutes": [
-     1.6,
-     1.2
+     1,
+     1.06
     ]
-   },
-   "cut": 8,
-   "gap": 0.55,
-   "cap": [
-    "Then, in London, a locksmith sits down with it.",
-    "Twenty-five minutes."
-   ]
+   }
+  },
+  {
+   "s": 4,
+   "p": 5,
+   "t": "and twenty-five minutes later, it's open.",
+   "gap": 0.6,
+   "w": {
+    "twenty-five": [
+     1.1,
+     1.06
+    ]
+   }
   },
   {
    "s": 5,
-   "t": "Now there's only one lock left.",
-   "mood": "story",
+   "p": 6,
+   "t": "Which leaves just one lock.",
+   "gap": 0.25,
    "w": {
     "one": [
-     2.2,
-     1.25,
-     0.1
+     1.3,
+     1.16
     ]
-   },
-   "gap": 0.3
+   }
   },
   {
    "s": 5,
-   "t": "Eighteen sliders. Every single one has to stop at the perfect depth.",
-   "mood": "awe",
+   "p": 6,
+   "t": "Inside are eighteen sliders,",
+   "gap": 0.05,
    "w": {
     "eighteen": [
-     2,
-     1.15
-    ],
-    "perfect": [
-     1.8,
-     1.15
+     1,
+     1.06
     ]
-   },
-   "cut": 1,
-   "gap": 0.35,
-   "cap": [
-    "Eighteen sliders.",
-    "Every single one has to stop at the perfect depth."
-   ]
+   }
+  },
+  {
+   "s": 5,
+   "p": 6,
+   "t": "and every single one has to stop at the perfect depth.",
+   "gap": 0.42,
+   "w": {
+    "perfect": [
+     1,
+     1.1
+    ]
+   }
   },
   {
    "s": 6,
-   "t": "It sits in a shop window for sixty-one years, with a cash prize. Nobody ever wins it.",
-   "mood": "story",
+   "p": 7,
+   "t": "It sits in a shop window for sixty-one years, with a cash prize for anyone who can open it.",
+   "gap": 0.22,
    "w": {
     "sixty-one": [
-     2.4,
-     1.2,
-     0.1
-    ],
-    "nobody": [
-     1.8,
-     1.15
-    ]
-   },
-   "cut": 12,
-   "gap": 0.35,
-   "cap": [
-    "It sits in a shop window for sixty-one years, with a cash prize.",
-    "Nobody ever wins it."
-   ]
-  },
-  {
-   "s": 7,
-   "t": "So he asks for thirty days alone with it.",
-   "mood": "curious",
-   "w": {
-    "thirty": [
-     1.8,
-     1.12
-    ],
-    "alone": [
-     1.4,
-     1.15
-    ]
-   },
-   "tone": {
-    "end": 0.4
-   },
-   "gap": 0.3
-  },
-  {
-   "s": 7,
-   "t": "Ten hours. Nothing.",
-   "mood": "flat",
-   "w": {
-    "ten": [
      1.2,
      1.1
     ]
-   },
-   "gap": 0.3
+   }
+  },
+  {
+   "s": 6,
+   "p": 7,
+   "t": "And nobody ever does.",
+   "gap": 0.5,
+   "w": {
+    "nobody": [
+     1,
+     1.1
+    ]
+   }
   },
   {
    "s": 7,
-   "t": "Thirty hours. Nothing.",
-   "mood": "nervous",
+   "p": 8,
+   "t": "So the locksmith asks for thirty days, alone with it.",
+   "gap": 0.42,
    "w": {
     "thirty": [
-     1.6,
-     1.12
+     1,
+     1.06
     ]
-   },
-   "gap": 0.3
+   }
   },
   {
    "s": 7,
+   "p": 8,
+   "t": "Ten hours in, nothing.",
+   "gap": 0.32,
+   "w": {}
+  },
+  {
+   "s": 7,
+   "p": 8,
+   "t": "Thirty hours, still nothing.",
+   "gap": 0.32,
+   "w": {}
+  },
+  {
+   "s": 7,
+   "p": 8,
    "t": "Fifty hours.",
-   "mood": "nervous",
+   "gap": 1.15,
    "w": {
     "fifty": [
-     2.2,
-     1.25
+     1,
+     1.12
     ]
-   },
-   "tone": {
-    "end": 1.2
-   },
-   "gap": 1.1
+   }
   },
   {
    "s": 8,
-   "t": "Fifty-one hours. The unbeatable lock is open.",
-   "mood": "awe",
+   "p": 9,
+   "t": "Fifty-one hours.",
+   "gap": 0.3,
+   "w": {}
+  },
+  {
+   "s": 8,
+   "p": 9,
+   "t": "And the unbeatable lock is open.",
+   "gap": 0.55,
    "w": {
     "unbeatable": [
-     2.2,
-     1.18,
-     0.1
+     1.2,
+     1.1
     ],
     "open": [
-     1.8,
-     1.3
+     0.8,
+     1.2
     ]
-   },
-   "cut": 1,
-   "gap": 0.5,
-   "cap": [
-    "Fifty-one hours.",
-    "The unbeatable lock is open."
-   ]
+   }
   },
   {
    "s": 9,
-   "t": "So you build a better one.",
-   "mood": "proud",
+   "p": 10,
+   "t": "So tonight, you build a better one.",
+   "gap": 0.35,
    "w": {
     "better": [
-     2.2,
-     1.2,
-     0.1
+     1.3,
+     1.14
     ]
-   },
-   "gap": 0.35
+   }
   }
  ],
  "sfx": [
@@ -357,21 +340,21 @@
   [
    "tock",
    2,
-   1.2760000000000007,
+   1.125,
    210,
    0.8
   ],
   [
    "tock",
    2,
-   1.4760000000000006,
+   1.325,
    190,
    0.8
   ],
   [
    "tock",
    2,
-   1.6760000000000006,
+   1.525,
    170,
    0.8
   ],
@@ -399,29 +382,29 @@
   [
    "whoosh",
    3,
-   1.245
+   1.25
   ],
   [
    "tock",
    3,
-   2.145,
+   2.15,
    330
   ],
   [
    "whoosh",
    3,
-   2.4450000000000003
+   2.45
   ],
   [
    "crash",
    4,
-   0.5320000000000004,
+   1.399999999999999,
    0.5
   ],
   [
    "tock",
    4,
-   0.5320000000000004,
+   1.399999999999999,
    90,
    0.9
   ],
@@ -461,53 +444,53 @@
   [
    "tock",
    6,
-   0.7200000000000006,
+   0.8500000000000014,
    430,
    0.7
   ],
   [
    "tock",
    6,
-   0.9600000000000006,
+   1.0900000000000014,
    410,
    0.58
   ],
   [
    "tock",
    6,
-   1.2000000000000006,
+   1.3300000000000014,
    390,
    0.45999999999999996
   ],
   [
    "tock",
    6,
-   1.4400000000000006,
+   1.5700000000000014,
    370,
    0.33999999999999997
   ],
   [
    "rustle",
    7,
-   0.2099999999999998,
+   0.7500000000000007,
    9
   ],
   [
    "whoosh",
    7,
-   1.635000000000002
+   2.35
   ],
   [
    "tock",
    7,
-   2.435000000000002,
+   3.15,
    260,
    0.9
   ],
   [
    "ding",
    7,
-   2.485000000000002
+   3.2
   ],
   [
    "tock",
@@ -540,24 +523,24 @@
   [
    "tock",
    9,
-   1.7950000000000017,
+   1.8500000000000014,
    120,
    1
   ],
   [
    "buzz",
    9,
-   1.8150000000000017
+   1.8700000000000014
   ],
   [
    "buzz",
    9,
-   2.2150000000000016
+   2.2700000000000014
   ],
   [
    "boing",
    9,
-   1.7950000000000017
+   1.8500000000000014
   ],
   [
    "tock",
@@ -699,15 +682,29 @@
   ],
   [
    "tock",
+   12,
+   3.75,
+   1400,
+   0.16
+  ],
+  [
+   "tock",
+   12,
+   4.0,
+   1400,
+   0.16
+  ],
+  [
+   "tock",
    13,
-   0.65,
+   1.0,
    240,
    0.9
   ],
   [
    "ding",
    13,
-   0.7
+   1.05
   ],
   [
    "rumble",
@@ -718,14 +715,14 @@
   [
    "tock",
    14,
-   0.9669999999999987,
+   0.875,
    110,
    0.7
   ],
   [
    "tock",
    16,
-   2.120000000000003,
+   2.0249999999999972,
    600,
    0.8
   ],
@@ -884,14 +881,49 @@
    0.2
   ],
   [
+   "tock",
+   17,
+   4.7,
+   1450,
+   0.2
+  ],
+  [
+   "tock",
+   17,
+   4.9,
+   1475,
+   0.2
+  ],
+  [
+   "tock",
+   17,
+   5.1000000000000005,
+   1500,
+   0.2
+  ],
+  [
+   "tock",
+   17,
+   5.3,
+   1525,
+   0.2
+  ],
+  [
+   "tock",
+   17,
+   5.5,
+   1550,
+   0.2
+  ],
+  [
    "down",
    18,
-   0.5
+   0.7
   ],
   [
    "tock",
    19,
-   0.9359999999999999,
+   1.3250000000000028,
    180,
    0.6
   ],
@@ -1031,12 +1063,12 @@
   [
    "beat",
    22,
-   0.55
+   1.0
   ],
   [
    "beat",
    22,
-   1.0
+   1.5
   ],
   [
    "tock",
@@ -1060,12 +1092,12 @@
   [
    "cork",
    24,
-   1.4200000000000017
+   1.4750000000000014
   ],
   [
    "tock",
    24,
-   1.4400000000000017,
+   1.4950000000000014,
    260,
    0.8
   ],
@@ -1103,7 +1135,64 @@
  ],
  "mute": [
   22,
-  0.55,
+  0.95,
   8
+ ],
+ "arc": [
+  [
+   0,
+   1,
+   0.86
+  ],
+  [
+   0,
+   1,
+   0.85
+  ],
+  [
+   0.1,
+   1.01,
+   0.86
+  ],
+  [
+   0.25,
+   1.02,
+   0.88
+  ],
+  [
+   -0.15,
+   0.98,
+   0.83
+  ],
+  [
+   0.1,
+   1,
+   0.86
+  ],
+  [
+   -0.35,
+   0.95,
+   0.8
+  ],
+  [
+   -0.2,
+   0.98,
+   0.83
+  ],
+  [
+   -0.35,
+   0.96,
+   0.79
+  ],
+  [
+   0.3,
+   0.95,
+   0.87
+  ],
+  [
+   0,
+   0.97,
+   0.85
+  ]
  ]
 }
