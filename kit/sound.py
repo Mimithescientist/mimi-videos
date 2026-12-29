@@ -80,6 +80,17 @@ for ev in E.get('sfx',[]):
         d=ev[3];n=np.arange(int(d*R));z=rng.normal(size=len(n));lo=np.convolve(z,np.ones(40)/40,'same');hi=np.convolve(z,np.ones(9)/9,'same')-lo;q=n/len(n);y=lo*(1-q)*2.2+hi*q*1.3;add(fx,t,.55*y*np.sin(np.pi*q**1.4)**1.2)
     if kind=='dogyawn':  # small squeaky whine that rises, then falls
         d=ev[3];n=np.arange(int(d*R))/R;q=n/d;f=np.interp(q,[0,.18,.45,1],[620,980,1280,430]);ph=2*np.pi*np.cumsum(f)/R;y=np.sin(ph)+.35*np.sin(2*ph)+.12*np.sin(3*ph)+.25*np.convolve(rng.normal(size=len(n)),np.ones(8)/8,'same');add(fx,t,.17*y*np.minimum(1,q*9)*np.minimum(1,(1-q)*4))
+    if kind in('wind','clang','screech','prop','cheer','creak'):  # [kind,cue,offset,seconds,gain]
+        d=ev[3];g=ev[4] if len(ev)>4 else .1;n=int(d*R);T=np.arange(n)/R;u=T/d
+        def band(f0,w):
+            z=rng.normal(size=n);F=np.fft.rfft(z);q=np.fft.rfftfreq(n,1/R);y=np.fft.irfft(F*np.exp(-((np.log(q+1)-np.log(f0))/w)**2),n);return y/(y.std()+1e-9)
+        if kind=='wind':y=band(320,.8)*(1+.3*np.sin(2*np.pi*1.7*T))+.45*band(1500,.5)*(1+.5*np.sin(2*np.pi*2.9*T));y*=np.minimum(1,np.minimum(T/.25,(d-T)/.12))
+        if kind=='clang':y=sum(a*np.sin(2*np.pi*f*T+p)*np.exp(-T*k) for a,f,p,k in((1,196,0,5),(.8,523,1,6),(.7,811,2,8),(.6,1287,.5,10),(.45,2210,1.5,14),(.3,3490,.2,20)))+1.6*band(2600,.9)*np.exp(-T*38)
+        if kind=='screech':f=2300-900*u+90*np.sin(2*np.pi*31*T);y=(.5*np.sign(np.sin(2*np.pi*np.cumsum(f)/R))*.5+band(3200,.35)+.6*band(5200,.3))*np.interp(u,[0,.04,.6,1],[0,1,.75,0])
+        if kind=='prop':f=82-6*u;ph=2*np.pi*np.cumsum(f)/R;y=(np.sin(ph)+.7*np.sin(2*ph+.4)+.5*np.sin(3*ph)+.35*np.sin(4.02*ph)+.3*band(500,.7))*(1+.35*np.sin(2*np.pi*13*T))*np.interp(u,[0,.35,.75,1],[.35,1,.7,.35])*np.minimum(1,(d-T)/.05)
+        if kind=='cheer':y=(band(900,.45)+.7*band(1700,.4)*(1+.6*np.sin(2*np.pi*7*T+np.sin(5*T))))*np.interp(u,[0,.15,.5,1],[0,1,.7,0])
+        if kind=='creak':f=170+60*np.sin(2*np.pi*.9*T)+40*u;y=np.sign(np.sin(2*np.pi*np.cumsum(f*.35)/R))*band(900,.5)*np.interp(u,[0,.2,.8,1],[0,1,1,0])
+        add(fx,t,g*y)
     if kind in('rain','water','thunder'):  # real weather: shaped noise. [kind,cue,offset,seconds,gain]
         d=ev[3];g=ev[4] if len(ev)>4 else .1;n=int(d*R);z=rng.normal(size=n);F=np.fft.rfft(z);q=np.fft.rfftfreq(n,1/R);T=np.arange(n)/R
         sh={'rain':np.exp(-((np.log(q+1)-np.log(3200))/.95)**2),'water':np.exp(-((np.log(q+1)-np.log(700))/.7)**2),'thunder':np.exp(-q/95)*(q>22)}[kind];y=np.fft.irfft(F*sh,n);y/=y.std()+1e-9

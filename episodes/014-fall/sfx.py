@@ -1,0 +1,21 @@
+"""Sound effects on the film's own clock. Run after kit/narrate.py, before kit/sound.py"""
+import json
+p='episodes/014-fall/';J=json.load(open(p+'work/t.json'));E=json.load(open(p+'ep.json'));C=J['C'];X=[]
+def at(t,k,*a):i=max([j for j,c in enumerate(C) if c<=t+.001],default=0);X.append([k,i,round(t-C[i],3),*a])
+at(0,'wind',7.0,.050);at(0,'clang',1.4,.16);at(.02,'crash',.35)
+for i in range(4):at(1.5+i*1.35,'beat')
+for i in range(13):at(5.45+i*.1,'tock',1300-i*40,.22)
+at(6.8,'whoosh');at(7.2,'creak',2.6,.018);at(9.9,'creak',1.1,.04);at(10.6,'rustle',3)
+at(11.02,'tock',150,1);at(11.02,'whoosh');at(11.05,'wind',1.0,.045);at(12.05,'crash',.9);at(12.05,'thunder',1.6,.16)
+at(13.9,'whoosh');at(14.05,'clang',.7,.10);at(16.12,'tock',170,1);at(16.15,'boing');at(16.2,'wind',1.4,.05);at(17.62,'clang',1.6,.24);at(17.62,'tock',90,1);at(17.65,'screech',.5,.045);at(18.8,'tock',700,.3)
+at(20.5,'cheer',3.6,.012);at(24.4,'whoosh');at(25.22,'tock',210,1);at(25.24,'clang',1.0,.20);at(25.45,'clang',.8,.13);at(25.5,'cheer',1.2,.022);at(28.05,'cheer',.85,.055)
+at(29.0,'wind',3.3,.028);at(30.2,'wind',2.1,.045);at(32.32,'whoosh');at(33.6,'clang',.5,.08)
+for i in range(15):at(34.9+i*.08,'tock',500+i*45,.18)
+at(36.10,'clang',.9,.20);at(36.12,'tock',120,1);at(36.78,'screech',1.0,.07);at(36.8,'clang',.8,.15);at(38.02,'tock',700,.3)
+for i in range(6):at(40.05+i*.15,'clang',.35,.09)
+at(41.3,'whoosh');at(44.8,'buzz');at(45.1,'creak',.8,.03)
+at(45.9,'prop',4.6,.085);at(50.42,'thunder',3.6,.34);at(50.45,'rumble',2.0);at(51.2,'creak',1.6,.04)
+for q in(52.95,53.10,53.28,53.45,53.62,53.80):at(q,'clang',.9,.17);at(q,'tock',140,.8)
+at(55.28,'clang',.5,.13);at(55.28,'tock',900,.6);at(56.5,'creak',2.6,.04);at(57.2,'beat');at(58.2,'beat');at(59.26,'tock',90,1);at(59.28,'wind',2.76,.085);at(60.6,'rumble',1.4)
+at(64.6,'creak',2.2,.02);at(68.0,'boing');at(69.02,'wind',4.1,.060);at(69.02,'whoosh');at(70.3,'beat');at(71.3,'beat');at(72.75,'clang',1.0,.22);at(72.78,'screech',.85,.08);at(73.6,'clang',1.6,.22);at(73.6,'tock',80,1);at(73.75,'plop');at(73.95,'plop');at(74.9,'ding')
+X.sort(key=lambda q:(q[1],q[2]));E['sfx']=X;E['mute']=[27,2.79,8];json.dump(E,open(p+'ep.json','w'),indent=1)

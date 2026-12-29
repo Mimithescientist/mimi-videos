@@ -46,6 +46,14 @@ def brick(n,a,c,mo,w=.3,h=.1,r=.85,coat=0,ms=.012,rows=True,off=.5):
     iv=N(t,'Math',operation='SUBTRACT');iv.inputs[0].default_value=1;t.links.new(bt.outputs['Fac'],iv.inputs[1]);bump(t,b,iv.outputs[0],.7,.02);return m
 def glow(n,c,e):
     m=D.materials.new(n);m.use_nodes=True;t=m.node_tree;t.nodes.clear();q=N(t,'Emission',Strength=e);q.inputs[0].default_value=(*c,1);o=N(t,'OutputMaterial');t.links.new(q.outputs[0],o.inputs[0]);return m
+MEMO={}
+def memo(f):   # the same material asked for twice is made once (animation rebuilds people every frame)
+    def g(*a,**k):
+        q=(f.__name__,repr(a),repr(sorted(k.items())))
+        if q not in MEMO:MEMO[q]=f(*a,**k)
+        return MEMO[q]
+    return g
+plain,wood,brick,glow,dirt=map(memo,(plain,wood,brick,glow,dirt))
 # ---------- shapes ----------
 def box(X,Y,X2,Y2,d0,d1,m,bev=.015,rot=0):
     a,b=P(X,Y2,d0),P(X2,Y,d1);bpy.ops.mesh.primitive_cube_add(size=1,location=(a+b)/2,rotation=(0,rot,0));o=bpy.context.object;o.scale=[max(.004,abs(q)) for q in b-a];bpy.ops.object.transform_apply(location=False,rotation=False,scale=True)
@@ -111,6 +119,8 @@ def cyl(p,q,r,m,par=None,r2=None,seg=40):
     k=o.modifiers.new('b','BEVEL');k.width=min(.012,r*.2);k.segments=2;k.limit_method='ANGLE'
     if par:o.parent=par
     return o
+def torus(R_,r_,loc,rot,m,par=None):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R_,minor_radius=r_,location=loc,rotation=rot);o=bpy.context.object;o.data.materials.append(m);return o
 def empty(loc=(0,0,0),rot=(0,0,0),par=None):
     o=link(D.objects.new('e',None));o.location=loc;o.rotation_euler=rot
     if par:o.parent=par
@@ -137,6 +147,7 @@ def person(loc=(0,0,0),rot=(0,0,0),par=None,top=(.045,.075,.085),legs=(.03,.028,
     up=lambda x,y,z:Vector((x+lean*max(0,z-1.0),y,z))
     for s,(k,a) in((-1,legR),(1,legL)):
         k,a=Vector(k),Vector(a);d=(a-k).normalized();j(tube([Vector((0,s*.10,1.46)),(Vector((0,s*.10,1.46))+k)/2,k,(k+a)/2,a],[.145,.132,.10,.092,.072],B_));f=Vector((-d.z,0,d.x));f=f if f.x>0 else -f;j(tube([a+d*.02-f*.06,a+d*.07+f*.02,a+d*.085+f*.16,a+d*.08+f*.24],[.07,.082,.075,.045],Z))
+    j(ball((.0,0,1.47),(.192,.222,.20),B_))  # hips, so the clothes are closed from below
     pr=[(.80,.30,.29,-.02),(1.05,.265,.27,-.01),(1.32,.225,.245,0)] if long else [(1.30,.20,.235,0),(1.36,.212,.245,0)];pr=pr+[(1.52,.205,.235,.01),(1.75,.215,.25,.02),(2.0,.225,.275,.02),(2.18,.20,.28,.01),(2.30,.145,.235,0),(2.38,.085,.12,.01)];V=[];F=[];n=72
     for k,(z,rx,ry,ox) in enumerate(pr):
         for i in range(n):a=2*pi*i/n;f=1+max(0,(1.6-z))*(.075 if long else .02)*math.sin(a*8+z*2.2)+.014*math.sin(a*5+z*9);V.append(up(ox+math.cos(a)*rx*f,math.sin(a)*ry*f,z))
@@ -147,9 +158,9 @@ def person(loc=(0,0,0),rot=(0,0,0),par=None,top=(.045,.075,.085),legs=(.03,.028,
     j(tube([up(.01,0,2.30),up(.03,0,2.55)],[.085,.075],K))
     if scarf:
         for i,r in enumerate((.115,.10)):
-            bpy.ops.mesh.primitive_torus_add(major_radius=r,minor_radius=.052,location=up(.015,0,2.37+i*.055),rotation=(.1,.12,0));o=j(bpy.context.object);o.data.materials.append(c('sf',scarf,r=.95,nb=.6,ns=40))
+            j(torus(r,.052,up(.015,0,2.37+i*.055),(.1,.12,0),c('sf',scarf,r=.95,nb=.6,ns=40)))
     else:
-        bpy.ops.mesh.primitive_torus_add(major_radius=.098,minor_radius=.03,location=up(.012,0,2.375),rotation=(0,.12,0));j(bpy.context.object).data.materials.append(A_)
+        j(torus(.098,.03,up(.012,0,2.375),(0,.12,0),A_))
     he=empty(up(.03,0,2.47),head,R_)
     def h(o):o.parent=he;return o
     h(ball((.02,0,.17),(.158,.132,.185),K));h(ball((.055,0,.075),(.115,.10,.11),K));h(ball((.178,0,.135),(.045,.026,.034),K));h(ball((.165,0,.165),(.028,.02,.05),K));h(ball((-.045,0,.20),(.150,.146,.172),H_));h(ball((.01,0,.285),(.158,.136,.085),H_))
