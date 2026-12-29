@@ -9,6 +9,8 @@ with sync_playwright() as p:
     import glob
     for q in sorted(glob.glob(W+'/f3/*_[0-9][0-9][0-9].jpg')):  # 3D frames made by kit/shot3d.py
         g.evaluate("async([k,u])=>{const i=new Image();i.src=u;await i.decode();(window.F3I??={})[k]=i}",[os.path.basename(q)[:-4],'data:image/jpeg;base64,'+base64.b64encode(open(q,'rb').read()).decode()])
+    for q in sorted(glob.glob(ep+'/art/*.*')):  # still pictures (3D renders) -> window.ART.name
+        g.evaluate("async([k,u])=>{const i=new Image();i.src=u;await i.decode();(window.ART??={})[k]=await createImageBitmap(i)}",[os.path.basename(q).rsplit('.',1)[0],f"data:image/{'png' if q.endswith('png') else 'jpeg'};base64,"+base64.b64encode(open(q,'rb').read()).decode()])
     fr=lambda t:base64.b64decode(g.evaluate(f"(draw({t}),c.toDataURL('image/jpeg',.92))").split(',')[1])
     if mode=='still':
         T=sys.argv[3:]

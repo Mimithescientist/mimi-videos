@@ -80,6 +80,15 @@ for ev in E.get('sfx',[]):
         d=ev[3];n=np.arange(int(d*R));z=rng.normal(size=len(n));lo=np.convolve(z,np.ones(40)/40,'same');hi=np.convolve(z,np.ones(9)/9,'same')-lo;q=n/len(n);y=lo*(1-q)*2.2+hi*q*1.3;add(fx,t,.55*y*np.sin(np.pi*q**1.4)**1.2)
     if kind=='dogyawn':  # small squeaky whine that rises, then falls
         d=ev[3];n=np.arange(int(d*R))/R;q=n/d;f=np.interp(q,[0,.18,.45,1],[620,980,1280,430]);ph=2*np.pi*np.cumsum(f)/R;y=np.sin(ph)+.35*np.sin(2*ph)+.12*np.sin(3*ph)+.25*np.convolve(rng.normal(size=len(n)),np.ones(8)/8,'same');add(fx,t,.17*y*np.minimum(1,q*9)*np.minimum(1,(1-q)*4))
+    if kind in('rain','water','thunder'):  # real weather: shaped noise. [kind,cue,offset,seconds,gain]
+        d=ev[3];g=ev[4] if len(ev)>4 else .1;n=int(d*R);z=rng.normal(size=n);F=np.fft.rfft(z);q=np.fft.rfftfreq(n,1/R);T=np.arange(n)/R
+        sh={'rain':np.exp(-((np.log(q+1)-np.log(3200))/.95)**2),'water':np.exp(-((np.log(q+1)-np.log(700))/.7)**2),'thunder':np.exp(-q/95)*(q>22)}[kind];y=np.fft.irfft(F*sh,n);y/=y.std()+1e-9
+        if kind=='rain':
+            for i in rng.integers(0,max(1,n-900),int(d*26)):k=np.arange(900)/R;y[i:i+900]+=rng.uniform(.6,2.2)*np.sin(2*np.pi*rng.uniform(1500,4200)*k)*np.exp(-k*260)
+        if kind=='water':y*=1+.35*np.sin(2*np.pi*5.3*T+2*np.sin(2*np.pi*1.7*T))
+        if kind=='thunder':y*=np.interp(T/d,[0,.03,.12,.2,.4,1],[0,1,.45,.8,.3,0])
+        else:y*=np.minimum(1,np.minimum(T/.12,(d-T)/.35))
+        add(fx,t,g*y)
 mu=mu[:N];fx=fx[:N];w=np.convolve(np.repeat(e,h),np.ones(R//5)/(R//5),'same');w=np.pad(w,(0,N-len(w)))/w.max();mu*=E.get('music',.3)/abs(mu).max()*(1-.45*w);q=int((.08 if E.get('loop') else .6)*R);mu[-q:]*=np.linspace(1,0,q)
 dk=np.clip(np.convolve((np.abs(v)>.02).astype(float),np.ones(int(.12*R))/int(.12*R),'same')*1.6,0,1)
 fx*=1-E.get('duck',0)*dk
