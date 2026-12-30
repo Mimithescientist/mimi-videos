@@ -55,6 +55,11 @@ def bits(segs,r,m,par=None):  # many short streaks as one object
     o=link(D.objects.new('b',c));c.materials.append(m)
     if par:o.parent=par
     return o
+def hotmetal(c=[]):   # lit like real metal, with a faint heat glow (pure glow looked like a flat sticker)
+    if not c:
+        m=plain('hotm',(.95,.20,.04),.32,.6);q=[n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'][0]
+        q.inputs['Emission Color'].default_value=(1,.14,.02,1);q.inputs['Emission Strength'].default_value=.22;c.append(m)
+    return c[0]
 SP1,SP2=glow('sp',(1,.50,.12),60),glow('sp2',(1,.85,.5),110)
 def sparks(p,t,n=70,spread=1.6,dirv=(0,-.5,.6),sd=1,g=6,k=1,rate=2.2):
     q=random.Random(sd);A_,B_=[],[];p=Vector(p);dv=Vector(dirv)
@@ -111,7 +116,7 @@ def tail(e,t):  # the snapped cables whipping above the roof
     for i in range(4):rope([(-.24+i*.16,0,5.3),(-.3+i*.2+.1*wob(t,7,i),0,6.2),(-.9+i*.55+.3*wob(t,6,i*2),-.4,7.3),(-.7+i*.7+.6*wob(t,5,i*3),-.9+i*.3,8.4+i*.2)],.055,wire,par=e,strands=4)
 def shoes(e,g,t):  # brake blocks under the floor biting the rails. g 0-1
     for s in(-1,1):
-        for k in(-1,1):bx(s*2.62-.15,k*(.34-.21*g)-.10,-1.02,s*2.62+.15,k*(.34-.21*g)+.10,-.48,glow('hot',(1,.16,.02),1.3) if g>.9 else brass,.02,e)
+        for k in(-1,1):bx(s*2.62-.15,k*(.34-.21*g)-.10,-1.02,s*2.62+.15,k*(.34-.21*g)+.10,-.48,hotmetal() if g>.9 else brass,.02,e)
 class cabshot:
     def __init__(s):s.mv,s.e=cabset('old' if SHOT=='woman' else 'now',SHOT!='fast')
     def frame(s,t):
@@ -267,7 +272,7 @@ class gov:
         torus(1.55,.13,(0,0,0),(pi/2,0,0),brass,r,n=64,k=14);cyl((0,-.12,0),(0,.16,0),.34,brass,r)
         for i in range(6):b=i*pi/3;tube([(math.cos(b)*.3,0,math.sin(b)*.3),(math.cos(b)*1.48,0,math.sin(b)*1.48)],[.075,.055],brass).parent=r
         for q in(-1,1):  # weights that swing out
-            h=empty((q*.55,-.22,0),(0,rad(-38+92*out),0),r);tube([(0,0,0),(0,0,q*.72)],[.05,.05],steel).parent=h;b=ball((0,0,q*.86),(.21,.17,.21),glow('hotw',(1,.20,.03),.9) if t>T else copper_);b.parent=h;cyl((0,-.1,0),(0,.1,0),.08,steel,h)
+            h=empty((q*.55,-.22,0),(0,rad(-38+92*out),0),r);tube([(0,0,0),(0,0,q*.72)],[.05,.05],steel).parent=h;b=ball((0,0,q*.86),(.21,.17,.21),hotmetal() if t>T else copper_);b.parent=h;cyl((0,-.1,0),(0,.1,0),.08,steel,h)
         ph=(a*1.55)%.22;th=.045;top=1.55
         for q in(-1,1):rope([(q*top,0,-9),(q*top,0,-4),(q*top,0,0)],th,wire,strands=3)
         tube([(top*math.cos(b),0,top*math.sin(b)) for b in [pi*i/20 for i in range(21)]],th,wire)
@@ -374,7 +379,7 @@ class pit:
             cam(key(t,[(62.7,(.6,-10.2,3.4)),(64.4,(.3,-9.0,3.4)),(66.2,(-.5,-9.0,1.2)),(69.1,(.5,-8.2,.5))]),key(t,[(62.7,(0,0,3.6)),(64.4,(0,0,3.3)),(66.2,(0,0,1.1)),(69.1,(0,0,.9))]),31)
 # ---------- run ----------
 SH_={'hook':(cabshot,0,7.04,.25),'hoist':(hoist,7.04,13.44,1.55),'spring':(spring,13.44,16.72,1.0),'teeth':(teeth,16.72,20.39,.1),'hall':(hall,20.39,28.9,.30),'fast':(cabshot,28.9,32.3,.25),'gov':(gov,32.3,39.19,.4),'jaws':(cabshot,36.66,37.94,.35),'today':(today,39.19,45.87,.25),'tower':(tower,45.87,50.75,.0),'snap':(snap,50.75,56.37,.35),'woman':(cabshot,56.37,61.32,.35),'rush':(pit,61.32,62.05,.35),'lives':(pit,62.77,69.01,.45),'stop':(cabshot,69.01,75.8,.25)}
-K_,t0,t1,ex=SH_[SHOT];X=K_();R=S.render;R.engine='CYCLES';Y=S.cycles;Y.device='CPU';Y.samples=SPP;Y.use_denoising=True;Y.denoiser='OPENIMAGEDENOISE';Y.max_bounces=4;Y.diffuse_bounces=2;Y.glossy_bounces=2;Y.transmission_bounces=1;Y.caustics_reflective=False;Y.caustics_refractive=False;Y.sample_clamp_indirect=3;Y.use_adaptive_sampling=False;R.use_persistent_data=True
+K_,t0,t1,ex=SH_[SHOT];X=K_();R=S.render;R.engine='CYCLES';Y=S.cycles;Y.device='CPU';Y.samples=SPP;Y.use_denoising=True;Y.denoiser='OPENIMAGEDENOISE';Y.max_bounces=4;Y.diffuse_bounces=2;Y.glossy_bounces=2;Y.transmission_bounces=1;Y.caustics_reflective=False;Y.caustics_refractive=False;Y.sample_clamp_indirect=3;Y.use_adaptive_sampling=False;R.use_persistent_data=K_ is not cabshot  # with motion blur on, reused data leaves stray body parts behind
 R.resolution_x,R.resolution_y,R.resolution_percentage=RW,RH,100;S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure=ex;R.image_settings.file_format='JPEG';R.image_settings.quality=95;os.makedirs(OUTD,exist_ok=True)
 if K_ is cabshot:R.use_motion_blur=True;R.motion_blur_shutter=.6
 SLOW=[(13.4,15.9),(18.5,20.4),(20.4,24.2),(26.6,28.0),(32.3,33.3),(37.95,39.2),(41.6,45.9),(45.9,50.7),(63.3,69.0)]  # calm stretches: half the frames, filled in by post.py

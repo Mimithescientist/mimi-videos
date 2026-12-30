@@ -105,3 +105,8 @@ Caption draft: "You used one today. When did you figure it out? 👀" plus sourc
 
 013 verdict (Dec 29): "kinda just mediocre, lets find a new idea". Not posted. Lesson: the look was fine, the topic had no stakes. Every idea now needs someone in danger, a clock, and an open question (does he live?). Show script plus 4 or 5 stills BEFORE building a full video.
 014 The falling elevator (user picked it from 3; others were ejection seat, airbag): look test in episodes/014-fall/look, `look.py`, shared helpers in `kit/b3.py`. Waiting on his verdict. Facts: 1854 axe demo, dropped a few inches (ASME); governor and rail brakes, 4 to 8 ropes, any one holds the car (Science ABC, Elevator World); 1945 plane engine cut all six cables and the brake cable (Guinness, Elevator World); she fell 75 floors and lived, cables piled up below plus trapped air (Elevator World, 99% Invisible). Do not name her or show injuries. Leave company names out.
+
+## 014-fall (falling elevator), finished Dec 29 2026, not posted
+- First full film in animated 3D (about 980 frames). `videos/014-fall.mp4`, 75.7 s, speech check clean.
+- Learned: with motion blur on, `use_persistent_data` leaves stray body parts between frames, so it is off for those shots. Pure glow materials look like flat stickers, use lit metal with a faint glow (`hotmetal`). Look at sheets of whole shots, not single stills, before assembling.
+- Weak spots to improve next: people stand stiffly (arms out), faces are simple.
