@@ -29,6 +29,7 @@ def torus(R_,r_,loc,rot,m,par=None,sc=(1,1,1),n=40,k=12):
     V=[((R_+r_*math.cos(2*pi*j/k))*math.cos(2*pi*i/n)*sc[0],(R_+r_*math.cos(2*pi*j/k))*math.sin(2*pi*i/n)*sc[1],r_*math.sin(2*pi*j/k)*sc[2]) for i in range(n) for j in range(k)];return _mk(V,[(i*k+j,((i+1)%n)*k+j,((i+1)%n)*k+(j+1)%k,i*k+(j+1)%k) for i in range(n) for j in range(k)],m,loc,__import__('mathutils').Euler(rot).to_quaternion(),True,par)
 import b3
 b3.ball,b3.bx,b3.cyl,b3.torus=ball,bx,cyl,torus
+import figure;from figure import person
 rad=math.radians;cl=lambda v,a=0,b=1:max(a,min(b,v));sm=lambda v:(lambda q:q*q*(3-2*q))(cl(v));lerp=lambda a,b,u:a+(b-a)*u;mix=lambda a,b,u:tuple(lerp(p,q,u) for p,q in zip(a,b));back=lambda v:(lambda q:1+2.7*(q-1)**3+1.7*(q-1)**2)(cl(v))
 wob=lambda t,k,s=0:math.sin(t*k+s)*.6+math.sin(t*k*1.73+s*2.1)*.4
 def key(t,K):  # smooth keyframes: [(time, value or tuple)]
@@ -97,7 +98,7 @@ def travel(v,t0,t,n=60):  # integrate a speed curve
     h=(t-t0)/n;return sum(v(t0+(i+.5)*h) for i in range(n))*h if t>t0 else 0
 FALLV=34
 def floater(e,t,g=1,face=-68):  # weightless
-    k=t*1.15;person((-.15+.12*wob(k,1.3),-.5+.1*wob(k,1.1,2),1.05+.22*wob(k,1.7,1)),(rad(8+10*wob(k,1.2)),rad(-24+9*wob(k,1.0,3)),rad(face+12*wob(k,.8,1))),e,mouth=1,head=(.1*wob(k,2.2),-.25+.12*wob(k,1.9,2),.2*wob(k,1.5)),
+    k=t*1.15;person((-.15+.12*wob(k,1.3),-.5+.1*wob(k,1.1,2),1.05+.22*wob(k,1.7,1)),(rad(8+10*wob(k,1.2)),rad(-24+9*wob(k,1.0,3)),rad(face+12*wob(k,.8,1))),e,mouth=.75+.25*wob(k,2.6),fear=1,gripR=0,gripL=0,blink=1 if (t+.35)%2.6<.10 else 0,gaze=(.3*wob(k,1.7),.2+.3*wob(k,1.3,1)),head=(.1*wob(k,2.2),.10+.12*wob(k,1.9,2),.2*wob(k,1.5)),
       armR=((.10+.1*wob(k,3.1),-.62,2.45+.12*wob(k,3.4,1)),(.28+.22*wob(k,3.3,2),-.80-.1*wob(k,2.2),2.95+.22*wob(k,3.6))),armL=((-.10,.66,2.30+.14*wob(k,3.0,4)),(.10+.2*wob(k,3.5,1),.98,2.72+.28*wob(k,3.2,3))),
       legR=((.42+.1*wob(k,2.7),-.16,1.05+.05*wob(k,2.7,1)),(.18+.22*wob(k,2.7,2),-.24,.45+.08*wob(k,2.7))),legL=((.16-.12*wob(k,2.7),.18,.82),(-.28-.2*wob(k,2.7,2),.28,.38+.08*wob(k,2.7,3))),**YOU)
 def loose(e,t,drop=None):  # phone, cup and coffee. drop = seconds since the stop
@@ -106,12 +107,12 @@ def loose(e,t,drop=None):  # phone, cup and coffee. drop = seconds since the sto
     cp=empty((-1.62+.06*wob(t,1.2,1),-.5,f(3.55+.18*wob(t,1.1),.14)),(.4+t*.8 if not d else 1.57,1.0+t*.5 if not d else 0,.2),e);cyl((0,0,0),(0,0,.42),.11,plain('cup',(.85,.83,.78),.5),cp,r2=.145)
     q=random.Random(4);cf=plain('cof',(.13,.055,.02),.08)
     for i in range(18):
-        r=q.uniform(.015,.06);z=3.2+q.uniform(-.1,.75)+.12*wob(t,1.4,i);z=f(z,.012);fl=z<.02;ball((-1.15+q.uniform(-.1,.75)+.1*wob(t,.9,i*2),-.9+q.uniform(-.25,.25),z),(r*(3 if fl else 1),r*(3 if fl else 1),r*(.3 if fl else 1+.25*wob(t,5,i))),cf).parent=e
+        r=q.uniform(.015,.06);z=3.2+q.uniform(-.1,.75)+.12*wob(t,1.4,i);z=f(z,.012);fl=z<.02;ball((-1.25+q.uniform(-.1,.95)+.1*wob(t,.9,i*2),(-.05 if not d else -.9)+q.uniform(-.25,.25),z+(.46 if not fl else 0)),(r*(3 if fl else 1),r*(3 if fl else 1),r*(.3 if fl else 1+.25*wob(t,5,i))),cf).parent=e
 def cabset(style='now',cut=True):
     mv=shaft(style!='now');e=empty();cab(e,style=style)
     if not cut:
         for i in range(6):rope([(-.5+i*.2,0,5.3),(-.5+i*.2,0,34)],.05,wire,par=e,strands=4)
-    light('AREA',(0,-1.6,3.9),70,(.92,.96,1) if style=='now' else (1,.80,.55),1.6,(0,0,1.4)).parent=e;light('AREA',(-3,-8,1),190,(.5,.65,1),3,(0,0,2));light('POINT',(0,-.5,-1.6),50,(1,.35,.15) if style=='now' else (1,.7,.4),.4);world((.05,.07,.12),.5);return mv,e
+    light('AREA',(0,-1.6,3.9),70,(.92,.96,1) if style=='now' else (1,.80,.55),1.6,(0,0,1.4)).parent=e;light('AREA',(-3,-8,1),190,(.5,.65,1),3,(0,0,2));light('AREA',(-.6,-4.2,2.0),55,(1,.90,.80),1.2,(-.2,0,2.7)).parent=e;light('POINT',(0,-.5,-1.6),50,(1,.35,.15) if style=='now' else (1,.7,.4),.4);world((.05,.07,.12),.5);return mv,e
 def tail(e,t):  # the snapped cables whipping above the roof
     for i in range(4):rope([(-.24+i*.16,0,5.3),(-.3+i*.2+.1*wob(t,7,i),0,6.2),(-.9+i*.55+.3*wob(t,6,i*2),-.4,7.3),(-.7+i*.7+.6*wob(t,5,i*3),-.9+i*.3,8.4+i*.2)],.055,wire,par=e,strands=4)
 def shoes(e,g,t):  # brake blocks under the floor biting the rails. g 0-1
@@ -122,10 +123,11 @@ class cabshot:
     def frame(s,t):
         e=s.e
         if SHOT=='hook':
-            z=t*FALLV;e.rotation_euler=(rad(1.5*wob(t,2.3)),rad(5+2.2*wob(t,1.9)),0);slide(s.mv,z,FALLV/FPS);floater(e,t);loose(e,t);tail(e,t);cam(key(t,[(0,(1.15,-7.6,-1.15)),(2.1,(.2,-8.4,-1.5)),(4.0,(-1.0,-7.8,-.7)),(5.4,(-.35,-4.7,1.5)),(7.1,(.25,-5.4,1.1))]),key(t,[(0,(-.02,0,2.72)),(4,(0,0,2.7)),(5.4,(-.15,-.3,2.85)),(7.1,(0,0,2.8))]),key(t,[(0,31.),(4,31.),(5.4,34.),(7.1,33.)]),-5+3*wob(t,.9))
+            z=t*FALLV;e.rotation_euler=(rad(1.5*wob(t,2.3)),rad(5+2.2*wob(t,1.9)),0);slide(s.mv,z,FALLV/FPS);floater(e,t);loose(e,t);tail(e,t);cam(key(t,[(0,(.75,-5.0,.55)),(1.5,(.55,-5.6,.1)),(2.6,(-.4,-7.6,-1.1)),(4.0,(-1.0,-7.2,-.6)),(5.2,(-.75,-4.4,1.7)),(7.1,(-.35,-4.0,1.8))]),key(t,[(0,(-.12,-.3,2.95)),(1.5,(-.1,-.2,2.9)),(2.6,(0,0,2.7)),(4,(0,0,2.7)),(5.2,(-.42,-.4,2.95)),(7.1,(-.40,-.4,3.0))]),key(t,[(0,33.),(1.5,32.),(2.6,31.),(4,31.),(5.2,34.),(7.1,34.)]),-5+3*wob(t,.9))
         if SHOT=='fast':
             v=lambda q:lerp(5,40,sm((q-29.6)/2.2));slide(s.mv,travel(v,28.8,t),v(t)/FPS);k=sm((t-30.3)/1.2);e.rotation_euler=(0,rad(.8*k*wob(t,9)),0)
-            person((-.3,.55,0),(0,0,rad(-75)),e,head=(.0,.18-.35*k,.35*k*wob(t,2)),mouth=k,lean=-.05*k,armR=((-.12,-.42,1.85),(-.30,-.72+.1*k,1.52)),armL=((-.05,.45+.1*k,1.9+.2*k),(-.25*k+.05,.85,1.45+.35*k)),legR=((.08+.1*k,-.16,.76),(.0,-.22-.1*k,.13)),legL=((.08+.1*k,.16,.76),(-.02,.2+.12*k,.13)),**YOU);cam(key(t,[(28.9,(-1.0,-8.6,1.2)),(30.4,(-1.1,-8.4,.4)),(32.4,(-.8,-7.4,-1.0))]),(0,0,2.7),31,3*k+1.5*wob(t,1.2))
+            q=k*wob(t,8.5)*.03;pr=person((-.15,.35,0),(0,0,rad(-72)),e,head=(.10*q,lerp(.30,-.12,k)+q,lerp(.10,.30*wob(t,1.6),k)),mouth=.5*k,fear=k,blink=1 if 29.35<t<29.47 else 0,gaze=(.5*k*wob(t,2.2),.5*k),lean=-.03*k,armR=(mix((-.06,-.35,1.80),(.02,-.52,1.92),k),mix((.10,-.31,1.42),(.10,-.86,1.72+q),k)),armL=(mix((.04,.36,1.80),(.04,.40,1.86),k),mix((.38,.14,1.98),(.30,.34,2.12+q),k)),gripR=lerp(.35,.0,k),gripL=.75,legR=((.05+.12*k,-.13-.05*k,.78),(.02,-.14-.12*k,.13)),legL=((.05+.12*k,.13+.05*k,.78),(-.04,.14+.12*k,.13)),**YOU)
+            h_=empty(mix((.50,.10,2.10),(.42,.27,2.26),k),(0,rad(-28),0),pr);bx(-.02,-.10,-.17,.02,.10,.17,plain('ph',(.02,.02,.025),.2),.02,h_);bx(-.028,-.085,-.15,-.018,.085,.15,glow('sc',(.35,.6,1),3),0,h_);cam(key(t,[(28.9,(-.9,-6.0,2.0)),(30.4,(-.8,-6.3,1.2)),(32.4,(-.5,-6.6,-.6))]),key(t,[(28.9,(0,.2,2.35)),(30.4,(0,.1,2.5)),(32.4,(0,0,2.6))]),31,3*k+1.5*wob(t,1.2))
         if SHOT=='jaws':   # 36.65-38: the blocks grab the rail
             g=sm((t-36.78)/.14);v=lambda q:lerp(38,0,sm((q-36.85)/.95));slide(s.mv,travel(v,36.5,t),v(t)/FPS);shoes(e,g,t);tail(e,t);hot=g*(v(t)>1);person((-.1,.3,0),(0,0,rad(-75)),e,**YOU)
             if hot:sparks((2.62,-.2,-.5),t,150,2.0,(-.4,-1.0,2.2),3,k=1.5);light('POINT',(2.2,-1.0,-.7),38,(1,.55,.2),.1)
@@ -139,12 +141,14 @@ class cabshot:
             st=t-73.05
             if st<0:floater(e,t);loose(e,t)
             else:
-                f=sm(st/.38);c=math.exp(-max(0,st-.38)*3.2)*(st>.3);r=sm((st-.9)/.9);bk=.42*c;person((-.15,-.4,lerp(1.05,0,f)-bk*.55),(0,rad(lerp(-24,0,f)),rad(-68)),e,mouth=1-r,head=(0,-.1+.35*c+.12*r,.25*wob(st,1.2)*r),lean=.25*c,armR=((.05,-.5-.1*c,2.0+.35*(1-f)),(.35+.1*c,-.72*(1-r)-.12*r,2.1*(1-r)+1.98*r)),armL=((-.05,.52,1.95),(.22,.86*(1-r)+.36*r,1.75*(1-r)+1.4*r)),legR=((.12+.38*c,-.17,.80+.10*c),(.02,-.2,.13+bk*.55)),legL=((.12+.38*c,.17,.80+.10*c),(-.06,.2,.13+bk*.55)),**YOU);loose(e,t,st)
-            cam(key(t,[(69,(-1.2,-8.0,-1.3)),(72.6,(.9,-7.8,-1.6)),(73.6,(.7,-7.6,-.9)),(75.7,(.3,-6.7,1.2))]),key(t,[(69,(0,0,2.7)),(72.6,(0,0,2.0)),(73.6,(0,0,2.1)),(75.7,(-.05,0,2.35))]),31,lerp(-5,0,sm((t-73)/.8))+3*wob(t,.9)*w)
+                f=sm(st/.38);c=math.exp(-max(0,st-.38)*3.2)*(st>.3);r=sm((st-.9)/.9);bk=.42*c;br=.012*math.sin((t-74)*7)*r;person((-.15,-.4,lerp(1.05,0,f)-bk*.55),(0,rad(lerp(-24,0,f)),rad(-72)),e,mouth=max(0,1-1.0*sm((st-1.2)/.5)),fear=1-r,smile=.8*sm((st-1.5)/.6),blink=1 if 1.0<st<1.16 or 1.9<st<2.0 else 0,head=(0,-.1+.35*c+.10*r,.18*wob(st,1.2)*r),lean=.25*c+br,gripR=lerp(0,.25,r),gripL=lerp(0,.35,r),armR=(mix((.05,-.55,2.0+.35*(1-f)),(.10,-.43,1.84),r),mix((.35+.1*c,-.72,2.1),(.27,-.06,2.02+br),r)),armL=(mix((-.05,.52,1.95),(-.06,.34,1.80),r),mix((.22,.86,1.75),(.08,.31,1.42),r)),legR=((.12+.38*c,-.15,.80+.10*c),(.02,-.17,.13+bk*.55)),legL=((.12+.38*c,.15,.80+.10*c),(-.06,.17,.13+bk*.55)),**YOU);loose(e,t,st)
+            cam(key(t,[(69,(-1.2,-8.0,-1.3)),(72.6,(.9,-7.8,-1.6)),(73.6,(.5,-6.6,.4)),(75.7,(.15,-3.9,2.3))]),key(t,[(69,(0,0,2.7)),(72.6,(0,0,2.0)),(73.6,(0,0,2.1)),(75.7,(-.12,-.3,2.42))]),31,lerp(-5,0,sm((t-73)/.8))+3*wob(t,.9)*w)
         if SHOT=='woman':
             fall=59.28;v=lambda q:0 if q<fall else min(46,30*(q-fall)+3);V=v(t);slide(s.mv,travel(v,56,t),V/FPS);k=sm((t-fall)/.5);e.rotation_euler=(0,rad((1.2+3*k)*wob(t,1.6+k)),0);tail(e,t);lo=.55*k+.12*wob(t,1.6)*k
-            person((.25,1.05,lo),(rad(6*k*wob(t,1.3)),rad(-10*k),rad(-100)),e,mouth=max(k,.0),longhair=True,hair=(.045,.018,.010),top=(.30,.035,.045),legs=(.035,.03,.045),shoes=(.02,.02,.022),skin=(.60,.36,.26),head=(0,.05-.3*k,.3*wob(t,1.4)),armR=((-.20,-.50,1.95-.3*lo),(-.42,-.85,1.50-lo)),armL=((-.20,.50,1.95-.3*lo),(-.42,.85,1.50-lo)),legR=((.10+.2*k,-.13,.80+.1*k),(-.05-.25*k,-.18,.13+.2*k)),legL=((.06+.05*k,.13,.80),(-.02-.4*k*abs(wob(t,1.4)),.17,.13+.12*k)))
-            cam(key(t,[(56.3,(-.5,-6.2,1.9)),(59.2,(-.2,-5.2,2.2)),(59.8,(.6,-7.6,-.6)),(62,(-.3,-7.0,-1.0))]),key(t,[(56.3,(.1,0,2.35)),(59.2,(.2,.4,2.4)),(59.8,(.1,0,2.5)),(62,(.1,0,2.8))]),31,4*k*wob(t,1.3))
+            up_=sm((t-57.0)/.7);nv=.012*wob(t,6)
+            person((.1,.55,lo),(rad(7*k*wob(t,1.3)),rad(-14*k),rad(-86)),e,mouth=k,fear=max(.45+.35*up_,k),blink=1 if 57.75<t<57.87 else 0,gaze=(.4*wob(t,1.9)*(1-k),.6*up_),longhair=True,hair=(.10,.035,.015),top=(.30,.035,.045),legs=(.035,.03,.045),shoes=(.02,.02,.022),skin=(.60,.36,.26),head=(0,.06-.26*up_*(1-k)-.12*k,.10+.22*wob(t,1.1)),gripR=lerp(.5,0,k),gripL=lerp(.5,0,k),
+              armR=(mix((.03,-.36,1.78),(.02,-.58,2.36+.1*wob(t,3)),k),mix((.27,-.05,1.66+nv),(.20,-.82,2.82+.15*wob(t,3.4)),k)),armL=(mix((.03,.36,1.78),(.02,.60,2.25+.1*wob(t,3,2)),k),mix((.28,.05,1.70+nv),(.24,.92,2.62+.18*wob(t,3.2,1)),k)),legR=((.06+.26*k,-.12,.79+.16*k),(-.02-.05*k,-.13-.04*k,.13+.22*k)),legL=((.06+.05*k,.12,.79),(-.04-.42*k*(.6+.4*wob(t,2.4)),.13,.13+.14*k)))
+            cam(key(t,[(56.3,(-.6,-5.4,2.1)),(59.2,(-.15,-3.7,2.35)),(59.8,(.5,-6.2,.2)),(62,(-.3,-5.4,-.1))]),key(t,[(56.3,(.05,0,2.3)),(59.2,(.1,.4,2.5)),(59.8,(.1,0,2.6)),(62,(.1,0,2.85))]),31,4*k*wob(t,1.3))
 # ---------- 1850: one rope ----------
 class hoist:
     def __init__(s):
@@ -154,15 +158,15 @@ class hoist:
             q=random.Random(int(z*3)+40)
             for i in range(4):
                 x=(-1 if i%2 else 1)*q.uniform(4,7.5);w_=q.uniform(.5,.9);bx(x-w_,.9,z,x+w_,2.4,z+w_*1.7,oakh,.03);bx(x-w_-.03,.86,z+.12,x+w_+.03,.92,z+.3,oak,.01)
-            for sx in(-1,1):light('POINT',(sx*3.9,.2,z+3.4),130,(1,.55,.22),.12);ball((sx*3.9,.2,z+3.4),(.09,.09,.15),glow('lm',(1,.6,.25),16))
+            for sx in(-1,1):light('POINT',(sx*3.6,-.1,z+2.6),190,(1,.55,.22),.12);ball((sx*3.6,.2,z+2.6),(.07,.07,.13),glow('lm3',(1,.42,.10),6));cyl((sx*3.6,.2,z+2.86),(sx*3.6,.2,z+3.02),.17,dark,None,.05);cyl((sx*3.6,.2,z+2.30),(sx*3.6,.2,z+2.38),.15,dark);cyl((sx*3.6,.2,z+3.0),(sx*3.6,.2,z+6.4),.018,dark);[cyl((sx*3.6+math.cos(a)*.13,.2+math.sin(a)*.13,z+2.36),(sx*3.6+math.cos(a)*.13,.2+math.sin(a)*.13,z+2.88),.012,dark) for a in(.8,2.36,3.93,5.5)]
         for sx in(-1,1):bx(sx*2.5-.17,-.2,-14,sx*2.5+.17,.2,26,oak,.03)
-        light('AREA',(-4,-9,12),480,(.55,.68,1),4,(0,0,6));light('AREA',(5,-9,2),300,(1,.7,.42),4,(0,0,5));world((.08,.09,.14),.5)
+        light('AREA',(-5,-8,13),520,(.62,.74,1),3,(0,0,6));light('AREA',(5,-8,4),300,(1,.7,.42),4,(0,0,5));world((.08,.09,.14),.5)
         s.e=empty();bx(-2.2,-1.2,-.22,2.2,1.4,0,oakh,.03,s.e);[bx(-2.2+i*.55,-1.22,0,-2.2+i*.55+.53,1.4,.07,oakh,.012,s.e) for i in range(8)]
         for sx in(-1,1):bx(sx*2.1-.1,-.1,0,sx*2.1+.1,.12,4.3,oak,.02,s.e)
         bx(-2.2,-.12,4.2,2.2,.14,4.45,oakh,.03,s.e);bx(-1.75,.2,.07,-.75,1.2,1.0,oakh,.03,s.e);bx(-1.5,.3,1.0,-.85,1.0,1.55,oak,.03,s.e);cyl((0,0,4.45),(0,0,4.7),.12,dark,s.e)
     def frame(s,t):
         B=11.02;z=lerp(3.6,5.6,sm((t-7)/4.6)) if t<B else 5.42;d=max(0,t-B);z-=13*d*d;e=s.e;e.location=(0,0,z);e.rotation_euler=(0,rad(.6*wob(t,2)+(9*sm(d/.6))),0);k=sm(d/.18);ht=(.02,.02,.022)
-        person((.55,.1,.07+.5*k),(0,0,rad(-80)),e,long=True,top=(.05,.06,.10),legs=(.07,.05,.04),hat=None if d>.1 else ht,mouth=k,scarf=(.38,.06,.05),head=(0,-.15*(1-k)*sm((t-9.6)/.6)-.4*k,.25*wob(t,.9)*(1-k)),armR=((lerp(-.1,.1,k),lerp(-.31,-.6,k),lerp(1.78,2.5,k)),(lerp(.05,.3,k),lerp(-.33,-.8,k),lerp(1.38,3.0,k))),armL=((lerp(-.1,-.1,k),lerp(.31,.62,k),lerp(1.78,2.45,k)),(lerp(.05,.1,k),lerp(.33,.95,k),lerp(1.38,2.9,k))))
+        person((.55,.1,.07+.5*k),(0,0,rad(-80)),e,long=True,top=(.06,.09,.17),legs=(.07,.05,.04),hat=None if d>.1 else ht,mouth=k,fear=max(k,.7*sm((t-10.3)/.4)),gaze=(0,.8*sm((t-9.6)/.5)*(1-k)),blink=1 if 8.6<t<8.72 else 0,gripR=.35*(1-k),gripL=.35*(1-k),flare=.6*k,scarf=(.38,.06,.05),head=(0,-.15*(1-k)*sm((t-9.6)/.6)-.4*k,.25*wob(t,.9)*(1-k)),armR=((lerp(-.1,.1,k),lerp(-.31,-.6,k),lerp(1.78,2.5,k)),(lerp(.05,.3,k),lerp(-.33,-.8,k),lerp(1.38,3.0,k))),armL=((lerp(-.1,-.1,k),lerp(.31,.62,k),lerp(1.78,2.45,k)),(lerp(.05,.1,k),lerp(.33,.95,k),lerp(1.38,2.9,k))))
         f=sm((t-10.2)/.8)
         if t<B:
             rope([(0,0,z+4.6),(0,0,z+6.2),(0,0,24)],.085*(1-.25*f),rp)
@@ -170,7 +174,7 @@ class hoist:
         else:
             u=min(1,d*2.2);rope([(0,0,24),(.2*wob(t,5),0,18),(.7*wob(t,6)*math.exp(-d),0,14+u*2),(.9*wob(t,7,1)*math.exp(-d*.8),-.1,12.2+u*3)],.07,rp);rope([(0,0,z+4.6),(.25,-.1,z+5.6+d*2),(-.35+.3*wob(t,8),-.2,z+6.3+d*4)],.07,rp)
             hz=9.0+1.2*math.sin(min(1.57,d*2.2))-max(0,d-.7)*2.3;h=empty((.55+.55*math.sin(d*2.6),-.2,hz),(.5*math.sin(d*2.6+1),.5*math.cos(d*2.6),d*2));f_=plain('felt',ht,r=.95,nb=.3,ns=50);cyl((0,0,0),(0,0,.018),.262,f_,h);cyl((0,0,.01),(-.012,0,.27),.160,f_,h,r2=.168)
-        c=sm((t-B-.05)/.8);cam(key(t,[(7,(-2.2,-13.5,5.2)),(9.6,(-.9,-10.5,7.6)),(10.9,(-.5,-8.2,10.2)),(11.3,(-.6,-9.8,8.8)),(13.5,(-.4,-10.8,7.6))]),key(t,[(7,(0,0,6.4)),(9.6,(0,0,8.4)),(10.9,(0,0,10.8)),(11.3,(0,0,8.2)),(13.5,(.1,0,7.2))]),30,1.5*wob(t,.7))
+        c=sm((t-B-.05)/.8);cam(key(t,[(7,(-1.7,-8.6,5.6)),(9.6,(-.6,-6.8,7.2)),(10.9,(-.4,-6.9,10.0)),(11.3,(-.6,-9.8,8.8)),(13.5,(-.4,-10.8,7.6))]),key(t,[(7,(0,0,5.6)),(9.6,(.1,0,7.7)),(10.9,(0,0,10.6)),(11.3,(0,0,8.2)),(13.5,(.1,0,7.2))]),30,1.5*wob(t,.7))
 # ---------- the spring on the roof ----------
 def posts():
     for s in(-1,1):
@@ -199,7 +203,7 @@ class teeth:   # the moment it bites
         s.e=e=empty();bx(-5,-.5,-.95,-.62,.7,-.45,oakh,.04,e);bx(-1.0,-.34,-1.0,-.60,.4,1.7,oak,.03,e);[bx(-1.15,y,-.35,-.45,y+.05,.35,dark,.02,e) for y in(-.40,.36)]
         for k in range(4):tube([(-5,0,1.75+k*.13),(-3.2+k*.25,0,1.9+k*.12),(-1.5+k*.12,0,1.35+k*.11),(-1.02,0,.85+k*.09)],[.075,.075,.075,.07],steel).parent=e
         cyl((-1.05,-.2,.86),(-1.05,.2,.86),.10,brass,e);cyl((-1.05,0,.86),(-1.1,0,.1),.055,steel,e);light('AREA',(-4,-5,5),260,(1,.74,.48),2.5,(-.5,0,.4));light('AREA',(4,-4,-2),130,(.45,.62,1),2,(0,0,.4));light('AREA',(-2,4,3),150,(.6,.75,1),2,(0,0,.5));world((.05,.06,.09),.6)
-        for i in range(12):ball((-8+i*1.5,19,-6+i*3.7%13),(.32,.32,.32),glow(f'bk{i}',(1,.52,.2),1.1))
+        bx(-20,5.2,-14,20,5.6,20,brick('tb',(.20,.085,.055),(.30,.13,.08),(.12,.10,.09),.62,.22),0);light('AREA',(-3.5,1.5,4),260,(1,.62,.32),2,(-3,5,-1));light('AREA',(-2.6,-3.5,-.8),110,(1,.8,.55),1.2,(.1,0,.3))
     def frame(s,t):
         H=17.62;d=t-H;z=.30+max(0,-d)*5.2 if d<0 else .30+.09*math.exp(-d*7)*math.cos(d*38);s.e.location=(0,0,z);a=lerp(38,0,sm((t-16.95)/.45));pv=empty((-.82,0,z),(0,rad(a),0));bx(-.35,-.2,-.13,.66,.22,.13,steel,.03,pv);cyl((0,-.48,0),(0,.48,0),.14,brass,pv)
         me=D.meshes.new('p');me.from_pydata([(.6,-.2,-.13),(1.0,-.2,.12),(.6,-.2,.22),(.6,.22,-.13),(1.0,.22,.12),(.6,.22,.22)],[],[(0,1,2),(3,5,4),(0,3,4,1),(0,2,5,3),(1,4,5,2)]);me.materials.append(steel);o=link(D.objects.new('p',me));o.parent=pv
@@ -211,7 +215,7 @@ def cloudy():
     m=D.materials.new('cloudy');m.use_nodes=True;t=m.node_tree;t.nodes.clear();tc=N(t,'TexCoord');mp=N(t,'Mapping');mp.inputs['Scale'].default_value=(.05,.05,.12);no=N(t,'TexNoise',Scale=1.6,Detail=8);t.links.new(tc.outputs['Object'],mp.inputs[0]);t.links.new(mp.outputs[0],no.inputs['Vector']);c=ramp(t,no.outputs[0],[(.34,(.10,.16,.30)),(.52,(.42,.34,.30)),(.70,(1,.62,.28))]);e=N(t,'Emission',Strength=.62);t.links.new(c.outputs[0],e.inputs[0]);o=N(t,'OutputMaterial');t.links.new(e.outputs[0],o.inputs[0]);return m
 class hall:
     def __init__(s):
-        fr=plain('fr',(.12,.17,.17),.45,.7,nb=.1);bx(-40,30,-6,40,30.2,40,cloudy(),0);bx(-40,-20,30,40,34,30.2,glow('sky2',(1,.72,.42),.25),0)
+        fr=plain('fr',(.12,.17,.17),.45,.7,nb=.1);bx(-40,30,-6,40,30.2,40,cloudy(),0);bx(-40,-20,30,40,34,30.2,cloudy(),0);[bx(-25+i*3-.07,-20,29.6,-25+i*3+.07,30,29.8,fr,0) for i in range(18)];[bx(-30,-20+i*3-.07,29.6,30,-20+i*3+.07,29.8,fr,0) for i in range(17)]
         for i in range(18):bx(-25+i*3-.07,22,-4,-25+i*3+.07,22.3,32,fr,0)
         for i in range(14):bx(-30,22,-2+i*2.4,30,22.3,-1.86+i*2.4,fr,0)
         for d in(3,9,15,21):
@@ -244,8 +248,8 @@ class hall:
         if q.random()<.62:f=plain('ht',(.02,.02,.022),.9);cyl((x,y,z+2.76),(x,y,z+2.785),.28,f);cyl((x,y,z+2.77),(x,y,z+3.12),.165,f)
     def frame(s,t):
         CUT=25.22;d=t-CUT;z=5.7-(min(.42,11*d*d) if d>0 else 0)+(.05*math.exp(-(d-.2)*7)*math.cos((d-.2)*40) if d>.2 else 0);s.e.location=(0,0,z);k=sm((d)/.12)*(1-sm((d-.5)/.8)) if d>0 else 0;p=sm((t-27.9)/.7)
-        person((0,-.25,z),(0,0,rad(-90)),None,long=True,top=(.035,.035,.045),hat=(.018,.018,.02),lean=.10*k,head=(0,.12+.25*k-.12*p,.12*wob(t,.8)),mouth=k,armR=((.10,-lerp(.42,.62,p),lerp(1.95,2.30,p)),(.18+.1*k,-lerp(.55,1.12,p),lerp(1.55,2.60,p)+.5*k)),armL=((.10,lerp(.42,.62,p),lerp(1.95,2.30,p)),(.18+.1*k,lerp(.55,1.12,p),lerp(1.55,2.60,p)+.5*k)),scarf=(.35,.06,.05),legR=((.08+.2*k,-.13,.78),(0,-.15,.13)),legL=((.08+.2*k,.13,.78),(-.02,.15,.13)))
-        r=sm((t-24.35)/.5);h=cl((t-25.02)/.2)**2;a=lerp(lerp(.25,1.15,r),-.35,h);sx=.60;hx,hz=(.26+.42*math.cos(a*1.1),1.75+1.15*max(-.3,a));m=person((3.92,-.05,8.65),(0,0,rad(180)),None,top=(.52,.47,.36),legs=(.10,.075,.05),lean=.16*h-.08*r*(1-h),head=(0,.1,0),armR=((.22,-.36,lerp(1.95,2.5,a)),(hx,-.10,hz)),armL=((.24,.34,lerp(1.95,2.5,a)),(hx+.05,.12,hz-.12)))
+        person((0,-.25,z),(0,0,rad(-90)),None,long=True,top=(.035,.035,.045),hat=(.018,.018,.02),lean=.10*k,head=(0,.12+.25*k-.20*p,.12*wob(t,.8)),mouth=max(k,.5*p),fear=.8*k,smile=p,blink=1 if 22.0<t<22.12 or 26.9<t<27.02 else 0,gripR=.35*(1-p),gripL=.35*(1-p),armR=((.10,-lerp(.42,.62,p),lerp(1.95,2.30,p)),(.18+.1*k,-lerp(.55,1.12,p),lerp(1.55,2.60,p)+.5*k)),armL=((.10,lerp(.42,.62,p),lerp(1.95,2.30,p)),(.18+.1*k,lerp(.55,1.12,p),lerp(1.55,2.60,p)+.5*k)),scarf=(.35,.06,.05),legR=((.08+.2*k,-.13,.78),(0,-.15,.13)),legL=((.08+.2*k,.13,.78),(-.02,.15,.13)))
+        r=sm((t-24.35)/.5);h=cl((t-25.02)/.2)**2;a=lerp(lerp(.25,1.15,r),-.35,h);sx=.60;hx,hz=(.26+.42*math.cos(a*1.1),1.75+1.15*max(-.3,a));m=person((3.92,-.05,8.65),(0,0,rad(180)),None,gripR=1,gripL=1,top=(.52,.47,.36),legs=(.10,.075,.05),lean=.16*h-.08*r*(1-h),head=(0,.1,0),armR=((.22,-.36,lerp(1.95,2.5,a)),(hx,-.10,hz)),armL=((.24,.34,lerp(1.95,2.5,a)),(hx+.05,.12,hz-.12)))
         ax=empty((hx+.05,0,hz+.03),(0,rad(lerp(80,-50,sm((a+.35)/1.5))),0),m);cyl((0,0,-.45),(0,0,.95),.035,walnut,ax);bx(.03,-.03,.68,.42,.03,1.02,steel,.02,ax)
         top=z+4.05;H=lerp(1.0,.28,sm(d/.1)) if d>0 else 1.0
         for j in range(3):w_=1.6-.3*j;tube([(-w_,0,top+.14),(-w_*.5,0,top+.14+H*.32),(0,0,top+.12+H*.5-.05*j),(w_*.5,0,top+.14+H*.32),(w_,0,top+.14)],[.04,.055,.065,.055,.04],steel)
@@ -265,7 +269,7 @@ class gov:
     def __init__(s):
         bk=brick('gb',(.13,.10,.09),(.19,.14,.12),(.08,.07,.065),.42,.15);bx(-9,3.4,-9,9,3.7,12,bk,0);bx(-9,-1.2,-3.1,9,3.4,-2.8,oakh,.02)
         for q in(-1,1):bx(q*2.2-.18,.5,-2.8,q*2.2+.18,.9,2.4,dark,.04);tube([(q*2.2,.7,2.2),(q*1.2,.7,1.0),(0,.7,0)],[.12,.12,.12],dark)
-        cyl((0,-.5,0),(0,1.0,0),.16,steel);cyl((3.9,2.6,3.6),(3.9,2.7,3.6),.75,brass);cyl((3.9,2.55,3.6),(3.9,2.6,3.6),.66,glow('dial',(1,.86,.6),.5));light('AREA',(-4,-5,4),330,(1,.74,.46),2,(0,0,0));light('AREA',(5,-3,-1),170,(.45,.62,1),2,(0,0,0));light('POINT',(-3.6,2,3.4),170,(1,.56,.24),.3);ball((-3.6,2.6,3.6),(.16,.16,.22),glow('lm',(1,.6,.25),16));light('AREA',(1,-5,-3),90,(1,.7,.4),2,(0,0,-.8));world((.05,.06,.09),.6)
+        cyl((0,-.5,0),(0,1.0,0),.16,steel);cyl((3.9,2.6,3.6),(3.9,2.7,3.6),.75,brass);cyl((3.9,2.55,3.6),(3.9,2.6,3.6),.66,glow('dial',(1,.86,.6),.5));tube([(3.9,2.52,3.6),(3.9,2.52,4.12)],.03,dark);tube([(3.9,2.52,3.6),(4.22,2.52,3.42)],.036,dark);[tube([(3.9+math.cos(a)*.50,2.53,3.6+math.sin(a)*.50),(3.9+math.cos(a)*.59,2.53,3.6+math.sin(a)*.59)],.018,dark) for a in [pi*i/6 for i in range(12)]];light('AREA',(-4,-5,4),330,(1,.74,.46),2,(0,0,0));light('AREA',(5,-3,-1),170,(.45,.62,1),2,(0,0,0));light('POINT',(-3.6,2,3.4),170,(1,.56,.24),.3);ball((-3.6,2.6,3.6),(.16,.16,.22),glow('lm',(1,.6,.25),16));light('AREA',(1,-5,-3),90,(1,.7,.4),2,(0,0,-.8));world((.05,.06,.09),.6)
         cyl((3.2,1.5,-2.8),(3.2,1.5,.6),.8,plain('drum',(.06,.16,.18),.4,.5))
     def frame(s,t):
         T=36.10;w=lambda q:0 if q>T else lerp(2.2,24,sm((q-34.9)/.9));a=travel(w,32,min(t,T),160);kick=math.exp(-max(0,t-T)*7)*math.sin(max(0,t-T)*36)*.10 if t>T else 0;a+=kick;out=sm((min(t,T)-34.95)/.85);r=empty((0,0,0),(0,a,0));show=back((t-33.6)/.5);sc=max(.01,show);r.scale=(sc,1,sc)
@@ -286,11 +290,18 @@ class gov:
         cam(key(t,[(32.2,(-1.2,-7.8,-5.2)),(33.7,(-1.6,-7.6,-1.0)),(35.3,(-.8,-6.6,.3)),(36.1,(-.3,-5.8,.0)),(38.0,(-1.2,-6.6,.6)),(39.3,(-.8,-6.1,.4))]),key(t,[(32.2,(.6,0,-3.4)),(33.7,(.1,0,-.2)),(35.3,(0,0,0)),(36.1,(.3,0,-.3)),(38,(.1,0,-.1)),(39.3,(.1,0,-.1))]),33,2*wob(t,.9))
 copper_=plain('copper',(.60,.27,.13),.32,1,nb=.1,var=.35)
 # ---------- today, cut open ----------
+wl_=plain('wl',(.62,.60,.56),.9,nb=.3,ns=10,var=.12)
 class today:
     def __init__(s):
         body=src.split("if SH=='today':")[1].split("\n",1)[1].split("if SH=='pit'")[0].replace('\n    ','\n');body=body.strip('\n').lstrip();a=body.index("for i in range(6):x=-.95+i*.10;rope(");b=body.index("cyl((.55,-.45,zt)");body=body[:a]+body[b:];body=body[:body.index("shoot(OUT")]
-        g=dict(globals());exec(compile(body,'today','exec'),g);s.zt=31.5;[person((-5.2+.7*(f%2),1.5,f*6.2),(0,0,rad(-60+50*(f%3))),None,top=[(.10,.25,.30),(.45,.12,.10),(.30,.30,.34),(.12,.28,.14)][f%4],legs=(.05,.05,.07),skin=[(.50,.27,.17),(.62,.40,.28),(.30,.16,.10)][f%3],longhair=f%2==0) for f in range(-2,6)];world((.25,.36,.7),.35);s.r=[rope([(-1.35+i*.26,-.05,6.2+4.5+.8),(-1.35+i*.26,-.05,31.5)],.06,wire,strands=4) for i in range(6)]
+        g=dict(globals());exec(compile(body,'today','exec'),g);s.zt=31.5;[person((-5.2+.7*(f%2),1.5,f*6.2),(0,0,rad(-60+50*(f%3))),None,top=[(.10,.25,.30),(.45,.12,.10),(.30,.30,.34),(.12,.28,.14)][f%4],legs=(.05,.05,.07),skin=[(.50,.27,.17),(.62,.40,.28),(.30,.16,.10)][f%3],longhair=f%2==0) for f in range(-2,6)];s.rooms();world((.25,.36,.7),.35);s.r=[rope([(-1.35+i*.26,-.05,6.2+4.5+.8),(-1.35+i*.26,-.05,31.5)],.06,wire,strands=4) for i in range(6)]
         for i in range(6):light('POINT',(-.7,-1.2,13+i*3.2),30,(.8,.88,1),.3)
+    def rooms(s):
+        dk=plain('dsk',(.28,.15,.07),.6);so=plain('sofa',(.10,.22,.30),.9,nb=.2);rg=plain('rug',(.40,.12,.08),.95);sh=glow('shd',(1,.62,.28),2.2);nt=glow('nt',(.03,.06,.16),1)
+        for f in range(-2,6):
+            z=f*6.2;bx(6.2,5.6,z+1.9,8.6,5.8,z+4.5,nt,0);bx(6.1,5.55,z+3.15,8.7,5.62,z+3.25,wl_,0);bx(7.35,5.55,z+1.9,7.45,5.62,z+4.5,wl_,0);bx(5.6,.4,z,10.4,4,z+.04,rg,0)
+            if f%2:bx(6.0,1.6,z+1.25,9.2,3.0,z+1.4,dk,.02);[bx(x-.07,y-.07,z,x+.07,y+.07,z+1.25,dk,0) for x in(6.2,9.0) for y in(1.8,2.8)];bx(7.0,2.2,z+1.45,8.3,2.3,z+2.3,plain('mon',(.02,.02,.025),.3),.02);bx(7.05,2.17,z+1.5,8.25,2.21,z+2.25,glow('msc',(.35,.6,1),1.2),0);person((7.6,1.0,z),(0,0,rad(100)),None,top=[(.12,.25,.32),(.42,.30,.08)][f%4//2],legs=(.05,.05,.07),armR=((.10,-.36,1.80),(.45,-.22,1.62)),armL=((.10,.36,1.80),(.45,.22,1.62)),longhair=f%4==1)
+            else:bx(5.8,2.4,z,9.2,3.8,z+.8,so,.12);bx(5.8,3.5,z+.6,9.2,4.0,z+1.7,so,.12);cyl((9.8,3.2,z),(9.8,3.2,z+2.6),.04,brass);cyl((9.8,3.2,z+2.5),(9.8,3.2,z+3.1),.42,sh,None,.26);person((7.2,1.5,z),(0,0,rad(-120+40*(f%3))),None,top=(.35,.33,.30) if f%4 else (.32,.06,.07),legs=(.05,.05,.07),skin=(.30,.16,.10) if f%4 else (.6,.38,.28),longhair=f%4==0)
     def frame(s,t):
         for i,o in enumerate(s.r):u=back((t-(40.05+i*.15))/.3);o.location=(0,0,(1-u)*14);o.hide_render=u<=0
         cam(key(t,[(39.1,(-3.6,-12.5,15.5)),(41.0,(-1.8,-11.5,13.6)),(42.9,(2.2,-46,11)),(45.9,(1.9,-41,10.6))]),key(t,[(39.1,(-.7,0,13.6)),(41.0,(-.7,0,12.6)),(42.9,(.75,0,9.7)),(45.9,(.4,0,9.6))]),30.5)
@@ -367,18 +378,18 @@ class pit:
             for q_ in((0,-2.5,1.4),(2.5,2.4,.9),(-2.5,-2.3,.9)):light('POINT',q_,150,(1,.80,.5),.5).parent=s.e
             for k in range(6):bx(-1.9,-1.75+k*.7,-.52,1.9,-1.62+k*.7,-.36,steel,.02,s.e)
             light('AREA',(1.6,-2.6,1.2),170,(.45,.62,1),1.4,(0,.8,0))
-        else:light('AREA',(-4,-8,2),150,(.45,.60,1),3,(0,0,1));light('AREA',(3,-7,-.2),130,(1,.62,.34),2,(0,0,0));s.k=light('SPOT',(2.6,-3.6,9.5),0,(1,.90,.70),.25,(-.35,.2,2.2));s.k.data.spot_size=rad(42);s.k.data.spot_blend=.5;s.l=light('AREA',(0,-1.4,3.6),8,(1,.8,.55),1.5,(0,0,0));s.l.parent=s.e
+        else:light('AREA',(-4,-8,2),150,(.45,.60,1),3,(0,0,1));light('AREA',(3,-7,-.2),130,(1,.62,.34),2,(0,0,0));s.k=light('SPOT',(2.6,-3.6,9.5),0,(1,.90,.70),.25,(-.35,.2,2.2));s.k.data.spot_size=rad(42);s.k.data.spot_blend=.5;s.l=light('AREA',(0,-1.4,3.6),34,(1,.8,.55),1.5,(0,0,0));s.l.parent=s.e
     def frame(s,t):
         if SHOT=='rush':
             z=3.0+max(0,62.02-t)*48;s.e.location=(0,0,z);s.e.rotation_euler=(0,rad(3*wob(t,3)),0);q=random.Random(5)
             for i in range(4):x,y=q.uniform(-1.3,1.3),q.uniform(.2,1.8);rope([(x,y,-.2),(x+.6*wob(t,9,i),y+.2,2.2),(x*.6+.5*wob(t,8,i*2),y*.6,min(z-.6,5)),(x*.3,y*.4,min(z-.4,14)),(x*.2,y*.3,z-.4)],.08,wire,strands=5)
             cam((.35,-2.85,1.75),(0,1.0,5.3),16,4+6*wob(t,7))
         else:
-            d=t-62.7;b=.16*math.exp(-d*1.1)*math.cos(d*7);q=t-68.0;b+=.05*math.exp(-q*3)*math.sin(q*14) if q>0 else 0;s.c.scale=(1,1,1+b*.5);s.e.location=(0,0,1.72+b);s.e.rotation_euler=(0,rad(-5+1.2*b),0);k=sm((t-62.95)/.9);s.k.data.energy=2600*k;s.l.data.energy=8+(6 if math.sin(t*23)>.2 else 0)*(1-k)
-            h=sm((t-63.15)/.9);person((-.55,1.0,-1.02),(0,rad(-8),rad(-52)),s.e,longhair=True,hair=(.045,.018,.010),top=(.30,.035,.045),legs=(.035,.03,.045),shoes=(.02,.02,.022),skin=(.60,.36,.26),head=(0,lerp(.45,-.28,h)+.04*wob(t,1.1),.12*h),armR=((.12,-.42,1.72),(.42,-.40,1.28)),armL=((lerp(.05,.32,h),.45,lerp(1.7,2.05,h)),(lerp(.35,.62,h),.40,lerp(1.25,2.52,h))),legR=((.62,-.17,1.62),(1.0,-.22,1.16)),legL=((.68,.17,1.32),(1.28,.22,1.18)))
-            cam(key(t,[(62.7,(.6,-10.2,3.4)),(64.4,(.3,-9.0,3.4)),(66.2,(-.5,-9.0,1.2)),(69.1,(.5,-8.2,.5))]),key(t,[(62.7,(0,0,3.6)),(64.4,(0,0,3.3)),(66.2,(0,0,1.1)),(69.1,(0,0,.9))]),31)
+            d=t-62.7;b=.16*math.exp(-d*1.1)*math.cos(d*7);q=t-68.0;b+=.05*math.exp(-q*3)*math.sin(q*14) if q>0 else 0;s.c.scale=(1,1,1+b*.5);s.e.location=(0,0,1.72+b);s.e.rotation_euler=(0,rad(-5+1.2*b),0);k=sm((t-62.95)/.9);s.k.data.energy=4200*k;s.l.data.energy=34+(6 if math.sin(t*23)>.2 else 0)*(1-k)
+            h=sm((t-63.15)/.9);person((-.55,1.0,-1.02),(0,rad(-8),rad(-68)),s.e,longhair=True,hair=(.10,.035,.015),top=(.30,.035,.045),legs=(.035,.03,.045),shoes=(.02,.02,.022),skin=(.60,.36,.26),mouth=.5*(1-sm((t-65)/.8)),fear=1-.7*sm((t-65)/1),smile=.35*sm((t-65.2)/1),blink=1 if t<63.3 or 64.1<t<64.22 or 66.6<t<66.72 else 0,gaze=(0,.3*h),head=(0,lerp(.45,-.22,h)+.04*wob(t,1.1),.22*h),armR=((.12,-.42,1.72),(.42,-.40,1.28)),armL=((lerp(.05,.32,h),.45,lerp(1.7,2.05,h)),(lerp(.35,.62,h),.40,lerp(1.25,2.52,h))),legR=((.62,-.17,1.62),(1.0,-.22,1.16)),legL=((.68,.17,1.32),(1.28,.22,1.18)))
+            cam(key(t,[(62.7,(.5,-7.4,3.6)),(64.4,(.2,-5.9,3.5)),(66.2,(-.5,-9.0,1.2)),(69.1,(.5,-8.2,.5))]),key(t,[(62.7,(-.2,0,3.3)),(64.4,(-.3,0,3.1)),(66.2,(0,0,1.1)),(69.1,(0,0,.9))]),31)
 # ---------- run ----------
-SH_={'hook':(cabshot,0,7.04,.25),'hoist':(hoist,7.04,13.44,1.55),'spring':(spring,13.44,16.72,1.0),'teeth':(teeth,16.72,20.39,.1),'hall':(hall,20.39,28.9,.30),'fast':(cabshot,28.9,32.3,.25),'gov':(gov,32.3,39.19,.4),'jaws':(cabshot,36.66,37.94,.35),'today':(today,39.19,45.87,.25),'tower':(tower,45.87,50.75,.0),'snap':(snap,50.75,56.37,.35),'woman':(cabshot,56.37,61.32,.35),'rush':(pit,61.32,62.05,.35),'lives':(pit,62.77,69.01,.45),'stop':(cabshot,69.01,75.8,.25)}
+SH_={'hook':(cabshot,0,7.04,.25),'hoist':(hoist,7.04,13.44,1.0),'spring':(spring,13.44,16.72,1.0),'teeth':(teeth,16.72,20.39,.1),'hall':(hall,20.39,28.9,.30),'fast':(cabshot,28.9,32.3,.25),'gov':(gov,32.3,39.19,.4),'jaws':(cabshot,36.66,37.94,.35),'today':(today,39.19,45.87,.25),'tower':(tower,45.87,50.75,.0),'snap':(snap,50.75,56.37,.35),'woman':(cabshot,56.37,61.32,.35),'rush':(pit,61.32,62.05,.35),'lives':(pit,62.77,69.01,.45),'stop':(cabshot,69.01,75.8,.25)}
 K_,t0,t1,ex=SH_[SHOT];X=K_();R=S.render;R.engine='CYCLES';Y=S.cycles;Y.device='CPU';Y.samples=SPP;Y.use_denoising=True;Y.denoiser='OPENIMAGEDENOISE';Y.max_bounces=4;Y.diffuse_bounces=2;Y.glossy_bounces=2;Y.transmission_bounces=1;Y.caustics_reflective=False;Y.caustics_refractive=False;Y.sample_clamp_indirect=3;Y.use_adaptive_sampling=False;R.use_persistent_data=K_ is not cabshot  # with motion blur on, reused data leaves stray body parts behind
 R.resolution_x,R.resolution_y,R.resolution_percentage=RW,RH,100;S.view_settings.view_transform='AgX';S.view_settings.look='AgX - Medium High Contrast';S.view_settings.exposure=ex;R.image_settings.file_format='JPEG';R.image_settings.quality=95;os.makedirs(OUTD,exist_ok=True)
 if K_ is cabshot:R.use_motion_blur=True;R.motion_blur_shutter=.6

@@ -14,8 +14,9 @@ def cab(e,inside=True,style='now'):
     rail=brass if style!='now' else steel
     cyl((-W+.25,Dp-.24,1.5),(W-.25,Dp-.24,1.5),.045,rail,e)
     for s in(-1,1):cyl((s*(W-.24),-Dp+.4,1.5),(s*(W-.24),Dp-.25,1.5),.045,rail,e)
-    lamp=glow('lp',(1,.86,.66) if style!='now' else (.92,.96,1),9)
-    for i in(-1,1):bx(i*1.0-.62,-1.1,H-.06,i*1.0+.62,1.1,H-.01,lamp,0,e)
+    lamp=glow('lp',(1,.86,.66) if style!='now' else (.92,.96,1),5 if style=='now' else 7)
+    for i in(-1,1):
+        bx(i*1.0-.62,-1.1,H-.06,i*1.0+.62,1.1,H-.01,lamp,0,e);[bx(i*1.0-.66,y-.02,H-.13,i*1.0+.66,y+.02,H-.05,steel,0,e) for y in(-1.12,-.74,-.37,0,.37,.74,1.12)];[bx(i*1.0+x-.02,-1.12,H-.13,i*1.0+x+.02,1.12,H-.05,steel,0,e) for x in(-.66,0,.66)]
     bx(W-.12,-1.35,1.45,W-.04,-.75,2.75,steel if style=='now' else brass,.02,e)
     for r in range(5):
         for c_ in range(2):o=cyl((W-.13,-1.2+c_*.3,1.65+r*.2),(W-.17,-1.2+c_*.3,1.65+r*.2),.055,glow('bt',(1,.55,.15),3) if (r,c_)==(4,1) else plain('btn',(.8,.8,.78),.3),e)
@@ -104,7 +105,7 @@ if SH=='today':   # the whole machine, cut open
         light('AREA',(-6,1,z+5.6),420,(1,.66,.34),2.4,(-6,1,z));light('AREA',(8,1,z+5.6),300,(1,.66,.34),2.4,(8,1,z));light('POINT',(3.9,1.2,z+3),90,(.55,.72,1),.4);light('POINT',(-3.0,1.6,z+3),70,(.55,.72,1),.4)
     bx(-3.5,3.0,-14,5,3.2,37,conc,0)
     for s in(-3.45,4.95):bx(s-.08,-1.6,-14,s+.08,3.1,37,slab,.01) if s>0 else None
-    e=empty((-.7,0,6.2));H=cab(e);person((-.3,.1,0),(0,0,math.radians(-60)),e,armR=((.10,-.32,1.80),(.42,-.16,2.02)),head=(0,.32,0),**YOU);bx(.14,-.52,2.02,.22,-.40,2.28,glow('ps',(.5,.7,1),2),.01,e)
+    e=empty((-.7,0,6.2));H=cab(e);person((-.3,.1,0),(0,0,math.radians(-60)),e,armR=((.10,-.32,1.80),(.42,-.16,2.02)),head=(0,.32,0),**YOU);bx(-.20,-.60,2.04,-.13,-.48,2.28,glow('ps',(.5,.7,1),2),.01,e)
     for s in(-1,1):cyl((-.7+s*2.62,0,-13),(-.7+s*2.62,0,33),.08,steel);bx(-.7+s*2.62-.2,-.22,6.2-.78,-.7+s*2.62+.2,.22,6.2-.36,glow('sf',(1,.42,.08),1.6),.03)
     zt=31.5
     for i in range(6):x=-.95+i*.10;rope([(x,-.05,6.2+H+.8),(x,-.05,zt)],.034,wire,strands=4)
