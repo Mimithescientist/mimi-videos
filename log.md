@@ -110,3 +110,8 @@ Caption draft: "You used one today. When did you figure it out? 👀" plus sourc
 - First full film in animated 3D (about 980 frames). `videos/014-fall.mp4`, 75.7 s, speech check clean.
 - Learned: with motion blur on, `use_persistent_data` leaves stray body parts between frames, so it is off for those shots. Pure glow materials look like flat stickers, use lit metal with a faint glow (`hotmetal`). Look at sheets of whole shots, not single stills, before assembling.
 - Weak spots to improve next: people stand stiffly (arms out), faces are simple.
+
+### 014 v2 (Dec 30 2026), `videos/014-fall-v2.mp4`, not posted
+- New people (`kit/figure.py`): seamless bodies, hands, hair, eyes that look, fear/smile/blink. Use it for every new video.
+- Opening closer on the face, 1850 closer and brighter, lanterns, clock hands, glass roof, furnished rooms. 720x1280 renders. Same voice and sound as v1.
+- Learned: in-between frames made by motion tracking tear on fast motion. Render true in-betweens for falling shots (`half.sh`), use `post.py` for calm shots. Wait for post.py to end before kit/render.py.

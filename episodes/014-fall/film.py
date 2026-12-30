@@ -2,6 +2,8 @@
 python3 film.py SHOT OUTDIR [--still t1,t2..] [w h spp]   writes OUTDIR/00000.jpg, one per 1/15 s, numbered by global frame"""
 import sys,os,json,time;HERE=os.path.dirname(os.path.abspath(__file__));A=sys.argv[1:];SHOT,OUTD=A[:2];ST=[float(q) for q in A[A.index('--still')+1].split(',')] if '--still' in A else None
 if ST:i=A.index('--still');A=A[:i]+A[i+2:]
+HALF=None
+if '--half' in A:i=A.index('--half');HALF=(float(A[i+1]),float(A[i+2]));A=A[:i]+A[i+3:]   # the true in-between frames, for fast motion
 RW,RH,SPP=(int(q) for q in (A[2:5] or (576,1024,10)));FPS=15
 src=open(HERE+'/look.py').read();sys.argv=['x','none','x'];exec(compile(src.split("if SH=='hook'")[0].replace('os.path.abspath(__file__)','HERE+"/look.py"'),'look','exec'))
 import bpy
@@ -395,8 +397,9 @@ R.resolution_x,R.resolution_y,R.resolution_percentage=RW,RH,100;S.view_settings.
 if K_ is cabshot:R.use_motion_blur=True;R.motion_blur_shutter=.6
 SLOW=[(13.4,15.9),(18.5,20.4),(20.4,24.2),(26.6,28.0),(32.3,33.3),(37.95,39.2),(41.6,45.9),(45.9,50.7),(63.3,69.0)]  # calm stretches: half the frames, filled in by post.py
 a_,b_=math.ceil(t0*FPS-1e-6),math.ceil(t1*FPS-1e-6)+1;fr=[(round(q*FPS),q) for q in ST] if ST else [(k,k/FPS) for k in range(a_,b_+1) if k in(a_,b_) or k%2==0 or not any(p<k/FPS<q for p,q in SLOW)]
+if HALF:fr=[(k,(k+.5)/FPS) for k in range(math.ceil(HALF[0]*FPS),int(HALF[1]*FPS))]
 for k,t in fr:
-    f=f'{OUTD}/{SHOT}_{k:05d}.jpg'
+    f=f'{OUTD}/{SHOT}_{k:05d}{"h" if HALF else ""}.jpg'
     if os.path.exists(f) and not ST:continue
     q=time.time();fresh();S.frame_set(k+1)
     with live():X.frame(t)
