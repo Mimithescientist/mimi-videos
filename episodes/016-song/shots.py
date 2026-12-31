@@ -21,6 +21,7 @@ def f(u):
 def f(u):
     fl=1+.12*wob(u,6);lamp('AREA',(-6.4,1.1,2.3),1500*fl,(1,.34,.10),1.2,(-.2,1.1,.4));lamp('AREA',(1.6,-1.4,2.6),34,(1,.62,.42),1.4,(-.8,1,.9));k=ss(.35,1.5,u)
     p=stepper('soldier',2.6*u if u<1.5 else 3.9,1-ss(1.2,1.5,u));z=p['pelvis'][2]+.72;p.update(handR=(.16,-.30,z-.42),handL=(.30,.05,z-.30),elbL=(-.4,1,-.6));R_=doll('soldier',(L(-4.6,-3.35,k),1.12,0),0,mad=.9,open_=.7,**p)
+    pw=wood('porch',(.16,.085,.045),(.34,.20,.11),False,.5);[bx(-6.2,-1.0+i*.24,-.06,-3.42,-1.0+i*.24+.232,-.002,pw,.008) for i in range(18)];[cyl((-6.1,y_,0),(-6.1,y_,.95),.05,pw) for y_ in(-.4,.8,2.0)];cyl((-6.1,-1,.95),(-6.1,3.2,.95),.04,pw)
     bk=plain('gun',(.03,.028,.026),r=.45);wd_=wood('gwd',(.10,.05,.025),(.2,.11,.06),False);o=cyl((.05,-.26,z-.52),(.62,.24,z-.12),.020,bk);o.parent=R_;o=cyl((-.10,-.38,z-.62),(.26,-.08,z-.38),.034,wd_);o.parent=R_
     P0,py=(-.70,1.62,0),rad(186);doll('papa',P0,py,handR=(.10,-.42,.70),handL=(-.36,-.12,.95),elbR=(.2,-1,-.4),elbL=(-.6,1,-.4),head_=(0,0,.05),sad=.4,mad=.2,open_=1.1,**kneel('papa'))
     D0=(-.22,1.50,0);doll('dara',D0,rad(184),handR=(.17,-.02,.92),handL=(.17,.05,.86),palmR=(-1,.3,0),palmL=(-1,-.3,0),head_=(0,.10,.05),sad=1,open_=1.3,gaze=(0,.1))
@@ -34,7 +35,7 @@ def f(u):
     ns=[(i*.40-1.6,i) for i in range(16)]
     for t0,i in ns:note_(e,u-t0,i,3.4,way=(-.12,-.05,.02))
     lk=.35*wob(u,1.1)
-    doll('dara',DP,DY,lean=.10,handR=(.27,-.10,.24),handL=(.27,.12,.24),head_=(.05*wob(u,.9),-.18+.06*wob(u,1.3),.22+.18*lk),gaze=(.3+lk,.55),open_=1.16,smile=.75,mouth=.20+.12*ss(1.5,2.2,u),blink=bl(u,1.3,3.9),brow=.5,**seat('dara'))
+    doll('dara',DP,DY,lean=.10,handR=(.27,-.10,.24),handL=(.27,.12,.24),head_=(.05*wob(u,.9),-.18+.06*wob(u,1.3),.08+.18*lk),gaze=(-.12+.6*lk,.55),open_=1.16,smile=.75,mouth=.20+.12*ss(1.5,2.2,u),blink=bl(u,1.3,3.9),brow=.5,**seat('dara'))
     gold_light((.1,1.1,1.15),9+2*wob(u,3));dust(u,(.1,1.2,1.2),(1.5,1,1.1),60)
     cam(key(u,[(0,(.25,-3.05,1.30)),(5,(.10,-2.35,1.20))]),(.02,1.2,.86),39,(0,1.15,.9),2.6)
 @shot('catch',s_day)
@@ -50,7 +51,7 @@ def f(u):
     dust(u,(-.2,.9,1.0),(.8,.6,.7),40);cam(key(u,[(0,(.42,-1.15,1.04)),(4,(.34,-.95,1.02))]),(-.14,1.0,.86),41,(-.40,.92,.95),2.2)
 @shot('miss',s_day)
 def f(u):
-    day();amt=1-ss(3.15,3.7,u);up=ss(3.7,4.1,u);e,m=play('dara',DP,DY,u,amt,head_=(0,.12*amt-.02+.13*ss(3.2,3.6,u)*(1-up),.10+.42*up),blink=1*amt if u<2.6 else bl(u,4.5),sad=.35+.5*ss(2.8,3.3,u),smile=-.35*ss(3,3.4,u),brow=.1,gaze=(.55*up,-.5*ss(3.1,3.4,u)*(1-up)+.35*up),mouth=.16*(1 if 3.9<u<4.9 and math.sin(u*17)>0 else 0),open_=1.05)
+    day();amt=1-ss(3.15,3.7,u);up=ss(3.7,4.1,u);e,m=play('dara',DP,DY,u,amt,head_=(0,.12*amt-.02+.13*ss(3.2,3.6,u)*(1-up),.06+.20*up),blink=1*amt if u<2.6 else bl(u,4.5),sad=.35+.5*ss(2.8,3.3,u),smile=-.35*ss(3,3.4,u),brow=.1,gaze=(-.10+.10*up,-.5*ss(3.1,3.4,u)*(1-up)+.35*up),mouth=.16*(1 if 3.9<u<4.9 and math.sin(u*17)>0 else 0),open_=1.05)
     for i,t0 in enumerate((-.6,-.1,.4,.9,1.4,1.9)):note_(e,u-t0,i+20,2.6,way=(.10,-.10,.02),r=.022)
     a=u-2.45
     if a>0:   # the last note: grey, falls, bounces
@@ -66,9 +67,9 @@ def f(u):
 def f(u):
     day();hw=Vector((-.46,1.06,1.10));r_=ss(.9,1.6,u);sw=.055*math.sin(u*8)*ss(1.6,1.8,u)*(1-ss(3.2,3.6,u));pt=Vector(PP)
     h=loc2(PP,PY,hw+Vector((.02+sw,-.02,.14)))
-    doll('papa',PP,PY,lean=.10+.16*r_,**{**seat('papa'),'handR':mix((.30,-.12,.34),h,r_),'handL':(.30,.14,.34)},palmR=(-.2,.2,-1),gripR=.10,elbR=(-.1,-1,.1),head_=(0,.08+.05*r_,.06),gaze=(.2,-.15),smile=.8,mouth=.22+.22*max(0,math.sin(u*7))*(1 if u<3.4 else 0),open_=.86,blink=max(bl(u,3.8),.35),brow=.35)
+    doll('papa',PP,PY,lean=.10+.16*r_,**{**seat('papa'),'handR':mix((.30,-.12,.34),h,r_),'handL':(.30,.14,.34)},palmR=(-.2,.2,-1),gripR=.10,elbR=(-.1,-1,.1),head_=(0,.08+.05*r_,.06),gaze=(.2,-.15),smile=.50+.55*ss(3.2,3.9,u),mouth=(.10+.24*max(0,math.sin(u*7)))*(ss(.8,1.0,u)-ss(3.3,3.5,u)),open_=1.0,blink=max(bl(u,.6,4.3),.06),brow=.65,sad=.25)
     pl=ss(.4,1.0,u);amt=0
-    play('dara',DP,DY,u,0,head_=(sw*1.6,.05-.14*ss(1.6,2.4,u),.38+sw*.8),gaze=(.5,.45),sad=.5*(1-ss(1.8,2.8,u)),smile=-.2+.95*ss(1.9,3.0,u),mouth=.18*ss(2.6,3.2,u),blink=max(bl(u,1.2,4.1),.5*ss(1.6,1.75,u)*(1-ss(2.2,2.5,u))),open_=1.1,brow=.2,wet=0)
+    play('dara',DP,DY,u,0,head_=(sw*1.6,.05-.14*ss(1.6,2.4,u),.20+sw*.8),gaze=(-.05,.45),sad=.5*(1-ss(1.8,2.8,u)),smile=-.2+.95*ss(1.9,3.0,u),mouth=.18*ss(2.6,3.2,u),blink=max(bl(u,1.2,4.1),.5*ss(1.6,1.75,u)*(1-ss(2.2,2.5,u))),open_=1.1,brow=.2,wet=0)
     dust(u,(.1,1.2,1.1),(1.3,.9,1.0),50);cam(key(u,[(0,(-.30,-1.78,1.22)),(5,(-.16,-1.42,1.16))]),(-.06,1.2,.94),44,(0,1.1,1.0),2.4)
 # ---------- April 17, 1975
 def s_street():street();EX(-.05);world((.30,.22,.14),(.62,.50,.34),(.40,.44,.46),.55);lamp('SUN',(6,-9,14),3.1,(1,.80,.54),.02,(0,6,0))
@@ -112,6 +113,8 @@ def f(u):
     for i,(x,t0) in enumerate(((.02,1.5),(-1.0,.2),(1.15,.6),(-.15,2.6),(.9,2.9),(-1.1,2.4))):
         yy=3.2-(u-t0+.6)*1.25
         if -1.0<yy<5 and (yy>.55 or i in(1,2,4,5) or u>2.9):walker(i+2,u*5+i,x+.0,yy)
+        if i in(0,3) and yy<5:   # they carry everything they own in cloth bundles
+            bo=.015*math.sin((u*5+i)*2);sk=plain('sack%d'%i,(.16,.21,.30) if i==0 else (.30,.12,.11),r=.95,nb=.10);ball((x,yy-.24,.80+bo),(.31,.20,.25),sk);ball((x+.02,yy-.27,1.045+bo),(.055,.05,.05),sk);[cyl((x+.02,yy-.27,1.05+bo),(x+.02+s_*.13,yy-.30,1.10+bo-.03*(s_>0)),.030,sk,None,.012) for s_ in(-1,1)]
     crowd(u,16,-1.5,1.5,4,18,.6,12);cam(key(u,[(0,(.03,-1.32,.98)),(4.2,(.10,-1.22,.96))]),key(u,[(0,(0,.1,.86)),(2.4,(0,.1,.86)),(4.2,(.12,.1,.88))]),36,(0,.02,.86),1.8,shake=.010+.014*push*6,t=u)
 @shot('lost',s_road('sun'))
 def f(u):
@@ -270,7 +273,7 @@ def f(u):
     dust(u,(.2,1.2,1.1),(1.5,1,1),60);cam(key(u,[(0,(.30,-.75,.98)),(2.6,(.26,-1.05,1.02)),(5.4,(-.15,-2.75,1.30))]),key(u,[(0,(.36,1.1,.62)),(2.6,(.36,1.2,.76)),(5.4,(-.22,1.3,.92))]),42,(.35,1.1,.8),2.2)
 @shot('kid',s_now)
 def f(u):
-    day();amt=1-ss(3.05,3.6,u);up=ss(3.6,4.0,u);e,m=play('kid',KP,KY,u,amt,head_=(0,.12*amt+.12*ss(3.1,3.5,u)*(1-up),.10+.42*up),blink=1*amt if u<2.5 else bl(u,4.7),sad=.3+.5*ss(2.7,3.2,u),smile=-.35*ss(2.9,3.3,u),gaze=(.55*up,-.5*ss(3.0,3.3,u)*(1-up)+.35*up),mouth=.16*(1 if 3.9<u<5.2 and math.sin(u*17)>0 else 0),open_=1.08)
+    day();amt=1-ss(3.05,3.6,u);up=ss(3.6,4.0,u);e,m=play('kid',KP,KY,u,amt,head_=(0,.12*amt+.12*ss(3.1,3.5,u)*(1-up),.06+.20*up),blink=1*amt if u<2.5 else bl(u,4.7),sad=.3+.5*ss(2.7,3.2,u),smile=-.35*ss(2.9,3.3,u),gaze=(-.10+.10*up,-.5*ss(3.0,3.3,u)*(1-up)+.35*up),mouth=.16*(1 if 3.9<u<5.2 and math.sin(u*17)>0 else 0),open_=1.08)
     for i,t0 in enumerate((-.7,-.2,.3,.8,1.3,1.8)):note_(e,u-t0,i+120,2.6,way=(.10,-.10,.02),r=.022)
     a=u-2.35
     if a>0:
@@ -286,7 +289,7 @@ def f(u):
 def f(u):
     day();hw=Vector((-.43,1.06,1.07));r_=ss(1.4,2.2,u);sw=.05*math.sin(u*8)*ss(2.2,2.4,u)*(1-ss(3.8,4.2,u));h=loc2(OP,OY,hw+Vector((.02+sw,-.02,.14)))
     doll('old',OP,OY,**{**seat('old'),'handR':mix((.30,-.12,.34),h,r_),'handL':(.30,.14,.34)},palmR=(-.2,.2,-1),gripR=.10,elbR=(-.1,-1,.1),lean=.10+.17*r_,head_=(0,.06+.06*r_,.06),gaze=(.2,-.15),smile=.20+.60*ss(.8,2.0,u),mouth=.13+.12*abs(math.sin(u*7.5)) if 1.2<u<3.6 else 0,open_=.90,sad=.45*(1-ss(1,2.4,u)),wet=.8+1.15*cl((u-1.0)/3.6),blink=bl(u,.9,4.4),brow=.3)
-    play('kid',KP,KY,u,0,head_=(sw*1.6,.05-.14*ss(2.2,3.0,u),.38+sw*.8),gaze=(.5,.45),sad=.5*(1-ss(2.4,3.2,u)),smile=-.2+1.0*ss(2.4,3.3,u),mouth=.25*ss(3.0,3.6,u),blink=max(bl(u,1.2,4.6),.5*ss(2.2,2.35,u)*(1-ss(2.8,3.0,u))),open_=1.1)
+    play('kid',KP,KY,u,0,head_=(sw*1.6,.05-.14*ss(2.2,3.0,u),.20+sw*.8),gaze=(-.05,.45),sad=.5*(1-ss(2.4,3.2,u)),smile=-.2+1.0*ss(2.4,3.3,u),mouth=.25*ss(3.0,3.6,u),blink=max(bl(u,1.2,4.6),.5*ss(2.2,2.35,u)*(1-ss(2.8,3.0,u))),open_=1.1)
     dust(u,(.1,1.2,1.1),(1.3,.9,1.0),50);cam(key(u,[(0,(-.30,-1.70,1.22)),(5.4,(-.10,-1.25,1.16))]),(-.02,1.2,.95),44,(.2,1.1,1.0),2.4)
 def ghost(k,u,loc,yaw):   # his father, made of the same light as the music
     def mk():doll('papa',**{**seat('papa'),'handR':(.30,-.12,.34),'handL':(.30,.14,.34)},lean=.08,head_=(0,.06,-.22),gaze=(-.3,-.1),smile=.75,open_=.8,vox=.02)
@@ -323,7 +326,7 @@ def f(u):
             if t0<=min(u,10.55):note_(e,u-t0,i+150,3.6,way=(-.13+.10*((i%3)-1),-.05,.03),swirl=1+.4*(i%4==0)+.7*ss(2,5,u),r=.022)
         if u>10.6:   # the last note
             a=u-10.6;p=e+Vector((-.10*a,.25*a,.10+.75*a+.25*a*a));ball(p,(.050,)*3,GOLD);[ball(p-Vector((-.10,.25,.75))*.05*j,(.040-.005*j,)*3,GOLD2) for j in range(1,7)];gold_light(p,14)
-        lk=.4*wob(u,.9);doll('kid',KP,KY,lean=.10,**{**seat('kid'),'handR':(.24,-.10,.22),'handL':(.24,.10,.22)},head_=(.05*wob(u,.9),-.16-.14*ss(10.6,11.2,u),.25+.2*lk),gaze=(.35+.4*lk,.55),open_=1.24,smile=.85,mouth=.30,blink=bl(u,1.4,3.6,5.2,9.9),brow=.6)
+        lk=.4*wob(u,.9);doll('kid',KP,KY,lean=.10,**{**seat('kid'),'handR':(.24,-.10,.22),'handL':(.24,.10,.22)},head_=(.05*wob(u,.9),-.16-.14*ss(10.6,11.2,u),.10+.2*lk),gaze=(-.10+.3*lk,.55),open_=1.24,smile=.85,mouth=.30,blink=bl(u,1.4,3.6,5.2,9.9),brow=.6)
         gold_light((.05,.95,1.2),12+12*ss(1,5,u));dust(u,(.1,1.2,1.2),(1.5,1,1.1),70,(1,.66,.28),2.4)
         if u<6.6:cam(key(u,[(0,(.05,-1.75,1.16)),(3.6,(.45,-3.25,1.26)),(6.6,(.47,-3.0,1.24))]),key(u,[(0,(.15,1.2,.90)),(3.6,(.52,1.4,.95)),(6.6,(.55,1.4,.97))]),47,(.2,1.2,1.0),2.6)
         else:cam(key(u,[(9.4,(.45,-3.2,1.35)),(12,(.45,-3.1,1.45))]),key(u,[(9.4,(.52,1.4,1.0)),(12,(.50,1.6,1.22))]),48,(.2,1.3,1.0),3)
