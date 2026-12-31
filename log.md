@@ -118,3 +118,8 @@ Caption draft: "You used one today. When did you figure it out? 👀" plus sourc
 
 014 v2 falling elevator, about 6.5 hours after posting (Dec 30, Insights recording): 136 views, 114 viewers, 50.9% skip rate (worst yet), 19 s average watch time on 76 s (best yet in seconds), 3 likes, 0 comments, 1 repost, 0 shares, 0 saves, 0 follows. 85% Reels tab, 12% Explore, 3% Feed. Views flat after about 1 hour. The curve drops steeply in the first seconds, then about a quarter stay nearly to the end. Reading: the story holds people, the opening loses them.
 New direction from Landen (Dec 30): short emotional stories told by game pieces, no Mimi, no narrator (reference: a chess reel, 59 s, 31.2K likes, 5.4K shares). What it does: moving in the first second, a few short quoted lines instead of narration, music throughout, one glow color per character, red for danger, silence before the climax, last line answers a question asked early. Make our own stories and look, never copy its plot, lines or pieces. Do not use its song.
+
+## 015-domino (The last domino), finished Dec 30 2026, not posted
+- First story film: no voice, no Mimi, 42.5 s. `episodes/015-domino`: `film.py` (3D, `--still`, resumable, every other frame plus all frames in FAST), `music.py` (original score, recordings from VSCO 2 Community Edition, CC0, kept outside the repo in /root/smp), `post.py` (glow, mist, words, sound, final file).
+- Test in this post: danger and words on screen in frame one (014 lost 51% there). Compare skip rate, average watch time and shares with 007 and 008.
+- Learned: do a rough low-size version of the whole film before the long render, it showed the push needed a side camera. Simple characters with glowing eyes look far better than people here.

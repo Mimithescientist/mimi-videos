@@ -9,7 +9,7 @@ seg=lambda t:max(i for i,c in enumerate(CUT) if t>=c-1e-6)
 FT='/usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf'
 TEAL=(150,255,238);GOLD=(255,214,140)
 # start, end, words, color, x, y (center), size
-TX=[(.12,3.0,["It's","coming."],TEAL,300,900,112),(6.45,8.85,["There's nowhere","left to go."],TEAL,560,215,84),(10.55,12.85,["I'll always be","in front of you."],GOLD,540,250,88),(15.4,16.66,["If I just stand here…"],GOLD,540,250,84),(19.0,21.1,["Close your eyes."],GOLD,540,290,92),(36.9,41.4,["Then I'll always be","behind you."],TEAL,540,270,88)]
+TX=[(-.5,2.55,["It's","coming."],TEAL,232,900,92),(6.45,8.85,["There's nowhere","left to go."],TEAL,560,215,84),(10.55,12.85,["I'll always be","in front of you."],GOLD,540,250,88),(15.4,16.66,["If I just stand here…"],GOLD,540,250,84),(19.0,21.1,["Close your eyes."],GOLD,540,290,92),(36.9,41.4,["Then I'll always be","behind you."],TEAL,540,270,88)]
 def card(lines,c,x,y,sz):
     f=ImageFont.truetype(FT,sz);f.set_variation_by_axes([600]);m=Image.new('L',(W,H),0);d=ImageDraw.Draw(m)
     for i,l in enumerate(lines):d.text((x,y+(i-(len(lines)-1)/2)*sz*1.18),l,font=f,fill=255,anchor='mm')
@@ -46,6 +46,6 @@ if '--still' in A:
     for q in A[A.index('--still')+1].split(','):cv2.imwrite('/tmp/ins/ps_%06.2f.jpg'%float(q),fin(int(round(float(q)*FPS))))
 else:
     from concurrent.futures import ThreadPoolExecutor
-    p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-i',H_+'/work/mix.wav','-c:v','libx264','-crf','18','-maxrate','9M','-bufsize','18M','-preset','medium','-pix_fmt','yuv420p','-af','loudnorm=I=-14:TP=-1.2:LRA=20','-ar','48000','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',A[1]],stdin=subprocess.PIPE)
+    p=subprocess.Popen(['ffmpeg','-y','-v','error','-f','rawvideo','-pix_fmt','bgr24','-s',f'{W}x{H}','-r','30','-i','-','-i',H_+'/work/mix.wav','-c:v','libx264','-crf','18','-maxrate','9M','-bufsize','18M','-preset','medium','-pix_fmt','yuv420p','-af','loudnorm=I=-14:TP=-1.5:LRA=20,alimiter=limit=0.84:level=false','-ar','48000','-c:a','aac','-b:a','256k','-movflags','+faststart','-shortest',A[1]],stdin=subprocess.PIPE)
     for k in range(int(END*FPS)):p.stdin.write(fin(k).tobytes());(k%150==0) and print(k,flush=True)
     p.stdin.close();p.wait();print('VIDEO DONE')

@@ -6,7 +6,7 @@ A=sys.argv[1:];OUT=A.pop(0);ST=None;RG=None
 if '--still' in A:i=A.index('--still');ST=[float(q) for q in A[i+1].split(',')];A=A[:i]+A[i+2:]
 if '--range' in A:i=A.index('--range');RG=(float(A[i+1]),float(A[i+2]));A=A[:i]+A[i+3:]
 RW,RH,SPP=[int(q) for q in A[:3]] if len(A)>=3 else (720,1280,6)
-FAST=[(0,6),(13,15.2),(16.6,18.7),(21.2,28.2)];FPS=30;END=42.5;os.makedirs(OUT,exist_ok=True)
+FAST=[(0,6),(13,15.2),(16.6,18.7),(21.2,28.2),(39.6,42.5)];FPS=30;END=42.5;os.makedirs(OUT,exist_ok=True)
 sm=lambda x:(lambda x:x*x*(3-2*x))(max(0,min(1,x)));cl=lambda x:max(0,min(1,x));lerp=lambda a,b,k:a+(b-a)*k
 def key(t,K,e=sm):
     if t<=K[0][0]:return K[0][1]
