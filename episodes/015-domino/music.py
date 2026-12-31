@@ -31,8 +31,10 @@ def add(bus,x,t,g=1,pan=0):
     if i<0:x=x[-i:];i=0
     n=min(len(x),len(bus)-i)
     if n>0:bus[i:i+n]+=x[:n]*g*np.array([math.cos((pan+1)*math.pi/4),math.sin((pan+1)*math.pi/4)])*1.414
+FXONLY='--fx' in sys.argv   # sound effects without the score, for posts that use a song from Instagram's own library
 def note(ins,m,t,d,v=1,a=.02,r=.35,sw=None,wet=.5):
     """sw=(from,to): swell"""
+    if FXONLY:return
     mm,p=min(B[ins],key=lambda q:abs(q[0]-m)+(.1 if q[0]<m else 0));x=shift(load(p),m-mm);n=min(len(x),int((d+r)*SR));x=x[:n].copy();e=np.ones(n);k=min(n,max(1,int(a*SR)));e[:k]=np.linspace(0,1,k)**1.3;q=min(n,int(r*SR));e[-q:]*=np.linspace(1,0,q)**1.6
     if sw:e*=np.interp(np.arange(n)/SR,[0,d],sw)
     x*=(e*v)[:,None];add(DRY,x,t,1-wet*.5,PAN.get(ins,0));add(WET,x,t,wet,PAN.get(ins,0))
@@ -113,10 +115,10 @@ for t in(10.48,11.55,12.0,22.1):hop(t)
 hop(36.75,.13)
 bd=lambda v,k=1:load(V+f'Percussion/BDrumNewhit_v{v}_rr1_Sum.wav')
 def drum(t,v,g,bus=DRY):x=bd(v);add(bus,x,t,g);add(WET,x,t,g*.5)
-for t in(0,1.6,3.2,4.6,13,14.1,21.2,22.2,23.2):drum(t,5,.8)
+for t in(0,1.6,3.2,4.6,13,14.1,21.2,22.2,23.2):FXONLY or drum(t,5,.8)
 for t,g in((15.4,.5),(15.62,.35),(16.3,.55),(16.52,.38),(18.75,.45),(18.97,.3),(19.75,.45),(19.97,.3),(20.75,.42),(20.97,.28)):drum(t,2,g)   # heartbeat
-for k in range(22):drum(23.9+k*.075,3 if k<12 else 5,.15+.030*k)
-cr=load(V+'Percussion/susCymb1-cresc-Median_v1.wav');pk=int(np.argmax(np.convolve(np.abs(cr).mean(1),np.ones(4800)/4800,'same')));x=cr[:pk+2000].copy();x[-2000:]*=np.linspace(1,0,2000)[:,None];add(DRY,x,25.56-pk/SR,.42);add(WET,x,25.56-pk/SR,.2)
+for k in range(0 if FXONLY else 22):drum(23.9+k*.075,3 if k<12 else 5,.15+.030*k)
+cr=load(V+'Percussion/susCymb1-cresc-Median_v1.wav');pk=int(np.argmax(np.convolve(np.abs(cr).mean(1),np.ones(4800)/4800,'same')));x=cr[:pk+2000].copy();x[-2000:]*=np.linspace(1,0,2000)[:,None];x*=0 if FXONLY else 1;add(DRY,x,25.56-pk/SR,.42);add(WET,x,25.56-pk/SR,.2)
 # he falls in the vision, she drops away
 n=int(1.3*SR);tt=np.arange(n)/SR;x=bp(rg.normal(0,1,n),180,1400)*np.sin(np.pi*tt/1.3)**2*.35;add(FX,st(x),17.3,.5);add(FX,clack(2.2,1,5),17.02,.9);add(WET,clack(2.2,1,5),17.02,.5)
 # impact
@@ -140,5 +142,5 @@ def duck(x,a,b,g,f=.03):
     e=np.interp(np.arange(N)/SR,[a-f,a,b,b+.004],[1,g,g,1]);return x*e[:,None]
 for q in('DRY','RV'):globals()[q]=duck(globals()[q],25.53,25.695,.02);globals()[q]=duck(globals()[q],18.50,18.62,.0,.02)
 FX=duck(FX,25.53,25.695,.05);mix=DRY*1.0+RV*.62+FX*1.0;mix=mix[:int(END*SR)];mix*=(10**(np.interp(np.arange(len(mix))/SR,[0,6,6.5,12.8,13,25.5,29,30,35.5,36.2,42.5],[0,0,3,2.5,0,0,1,6,6,3.5,3.5])/20))[:,None];mix[-int(.7*SR):]*=np.linspace(1,0,int(.7*SR))[:,None]**1.2
-mix/=np.percentile(np.abs(mix),99.7)*1.35;k=np.abs(mix)>.6;mix=np.where(k,np.sign(mix)*(.6+.38*np.tanh((np.abs(mix)-.6)/.38)),mix);sf.write(sys.argv[1],mix,SR);print('ok',np.abs(mix).max(),{k:len(v) for k,v in B.items()})
+mix/=np.percentile(np.abs(mix),99.7)*(2.6 if FXONLY else 1.35);k=np.abs(mix)>.6;mix=np.where(k,np.sign(mix)*(.6+.38*np.tanh((np.abs(mix)-.6)/.38)),mix);sf.write(sys.argv[1],mix,SR);print('ok',np.abs(mix).max(),{k:len(v) for k,v in B.items()})
 r=[round(20*np.log10(np.sqrt((mix[i*SR:(i+1)*SR]**2).mean())+1e-6)) for i in range(42)];print(r)
