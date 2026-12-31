@@ -124,3 +124,7 @@ New direction from Landen (Dec 30): short emotional stories told by game pieces,
 - Test in this post: danger and words on screen in frame one (014 lost 51% there). Compare skip rate, average watch time and shares with 007 and 008.
 - Learned: do a rough low-size version of the whole film before the long render, it showed the push needed a side camera. Simple characters with glowing eyes look far better than people here.
 015 music choice (Landen, Dec 30): wants "Pluto Projector" by Rex Orange County. Never put the recording in our files. Made `015-domino-effects-only.mp4` (sound effects, no score) so he can add the song from Instagram's own music library when posting. Waiting for his choice.
+
+## 016-song (The song his father taught him), started Dec 31 2026
+Landen: longer history film, Khmer Rouge, a kid as the main character. NO shadow puppets, real characters people can get attached to, take up to 24 hours, he adds the music, 2 s of black at the end (do that on every story film), he gives feedback after he sees it. Paused idea: the last candle (old melted candle, small unlit one, "You'll never be in the dark").
+Rules for this one: fictional boy (Dara), say so on screen; no gore, no named real people; facts with sources in the caption; under 3 minutes (longer Reels are not recommended to non-followers, Buffer). Music is shown as gold sparks from the flute, never heard, so any song fits.
