@@ -131,3 +131,9 @@ Rules for this one: fictional boy (Dara), say so on screen; no gore, no named re
 016 finished Dec 31: `videos/016-song.mp4`, 167.2 s, effects only, 2 s of black from 2:45. Waiting for Landen's feedback, NOT approved to post. Every frame is kept only in the workspace (`work/f`, not in git), so single shots can be redrawn cheaply while it lives.
 - How: `render.sh` (720x1280, 3 samples, fast denoise), `sfx.py`, `asm.sh 0 14` plus 150-167.2 in `post.py`, then joined with ffmpeg. The workspace can restart: always resumable, always check the worker is alive.
 - Learned: check white text over white hair and stars, name a character on screen before a card uses the name, a stranger walking into the lens needs something to carry.
+
+## 017-last-note (The Last Note), opening test, Dec 31 2026
+Landen, after the first cut of 016, sent a boxer story reel (1M likes, 101K shares, blocky toy people, narrated): "this is what I love most. this video should be used as a guide for your storytelling and the character figures that should be used". So this style replaces 016's characters and its no-voice rule.
+- `kit/toy.py` + `kit/toyface.py`: our own chunky toy people with painted anime faces, sculpted hair, real fabric. Do not copy the reel's figures (Roblox avatars), its story or its lines.
+- `episodes/017-last-note`: `story.md` (Part 1 and 2 plan), `film.py`/`shots.py`, `sound.py` (narrator am_michael, our own flute tune that stops one note short), `post.py` (one word at a time). `videos/017-last-note-opening.mp4` is 28 s, a test. NOT approved to post. Waiting on his verdict before building the full Part 1.
+- Speed: about 18 s a frame with two workers, so a 2 minute Part 1 is roughly 9 hours of drawing.
